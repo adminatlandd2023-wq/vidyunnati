@@ -1,0 +1,27 @@
+:root {
+  color-scheme: dark;
+  --page: #0b090d;
+  --surface: #141118;
+  --surface-raised: #1a151f;
+  --text: #f5eff5;
+  --muted: #988e9b;
+  --muted-2: #746b79;
+  --accent: #ef5c91;
+  --accent-strong: #d63873;
+  --accent-soft: #f3a3c0;
+  --border: rgba(255,255,255,.075);
+  font-family: 'DM Sans', sans-serif;
+  background: var(--page);
+  color: var(--text);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--page)}
+body{margin:0;min-width:320px;background:var(--page);color:var(--text);font-family:'DM Sans',sans-serif;font-size:14px;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+button,input,textarea,select{font:inherit}
+button,a{-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #f083aa;outline-offset:3px}
+img{max-width:100%}
+::selection{background:rgba(239,92,145,.34);color:#fff}
+body::-webkit-scrollbar{width:10px}body::-webkit-scrollbar-track{background:#0c0a0e}body::-webkit-scrollbar-thumb{background:#352533;border-radius:10px;border:2px solid #0c0a0e}
+
+section[id]{scroll-margin-top:100px}

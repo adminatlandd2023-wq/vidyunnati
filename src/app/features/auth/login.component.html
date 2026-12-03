@@ -1,0 +1,22 @@
+<main class="login-page">
+  <a class="login-back" routerLink="/">← <span>Back to Vidyunnati</span></a>
+  <div class="login-atmosphere"></div>
+  <section class="login-panel">
+    <a class="wordmark" routerLink="/">VIDYUNNATI</a>
+    <div class="login-heading">
+      <p class="eyebrow">YOUR LEARNING SPACE</p>
+      <h1>Welcome <span>back.</span></h1>
+      <p>Sign in to continue where your curiosity left off.</p>
+    </div>
+    <form (ngSubmit)="submit()" #loginForm="ngForm">
+      <label for="username">Username</label>
+      <div class="field-wrap"><span class="field-icon">◎</span><input id="username" name="username" [(ngModel)]="username" autocomplete="username" placeholder="Enter your username" required /></div>
+      <label for="password">Password</label>
+      <div class="field-wrap"><span class="field-icon">⌑</span><input id="password" name="password" [(ngModel)]="password" [type]="showPassword ? 'text' : 'password'" autocomplete="current-password" placeholder="Enter your password" required /><button type="button" class="show-password" (click)="showPassword = !showPassword">{{ showPassword ? 'Hide' : 'Show' }}</button></div>
+      <p class="login-error" *ngIf="errorMessage">{{ errorMessage }}</p>
+      <button class="button button-primary login-submit" type="submit">Login <span>↗</span></button>
+    </form>
+    <div class="login-bottom"><span>PRIVATE LEARNING SPACE</span><span>V1 DEMO EXPERIENCE</span></div>
+  </section>
+  <p class="login-brandline">Elevate lives through the power of shared knowledge.</p>
+</main>

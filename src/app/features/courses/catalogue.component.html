@@ -1,0 +1,15 @@
+<main class="catalogue-page page-container">
+  <div class="catalogue-heading"><div><p class="eyebrow">THE VIDYUNNATI LIBRARY</p><h1>Explore the <span>catalogue.</span></h1><p>Follow a learning path, deepen a skill, or discover an entirely new discipline.</p></div><div class="catalogue-count"><strong>09</strong><span>COURSES<br>AND COUNTING</span></div></div>
+  <div class="catalogue-categories" *ngFor="let category of categories">
+    <div class="category-heading"><div><span class="category-mark"></span><h2>{{ category.title }}</h2></div><p>{{ category.description }}</p></div>
+    <div class="course-grid">
+      <a class="course-card" *ngFor="let course of coursesFor(category.id)" [routerLink]="['/courses',course.id]">
+        <div class="course-image"><img [src]="course.image" [alt]="course.title" loading="lazy"/></div>
+        <div class="course-card-body"><span class="course-eyebrow">{{ course.eyebrow }}</span><h3>{{ course.title }}</h3><p>{{ course.description }}</p>
+          <div class="progress-meta"><span>{{ progressFor(course).completedLessons }} / {{ progressFor(course).totalLessons }} lessons complete</span><strong>{{ progressFor(course).percentage }}%</strong></div><div class="progress-track"><span [style.width.%]="progressFor(course).percentage"></span></div>
+          <div class="card-footer"><span>{{ course.modules.length }} modules</span><span class="card-continue">Open course <b>↗</b></span></div>
+        </div>
+      </a>
+    </div>
+  </div>
+</main>

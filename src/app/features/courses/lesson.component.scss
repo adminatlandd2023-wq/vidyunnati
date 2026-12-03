@@ -1,0 +1,859 @@
+:host {
+    display: block
+}
+
+.lesson-page {
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 20px 26px 90px
+}
+
+.lesson-breadcrumbs {
+    height: 30px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 0 6px 14px;
+    color: #716978;
+    font-size: 9px;
+    white-space: nowrap;
+    overflow: hidden
+}
+
+.lesson-breadcrumbs a {
+    color: #9d93a0;
+    text-decoration: none
+}
+
+.lesson-breadcrumbs a:hover {
+    color: #ec92b2
+}
+
+.lesson-breadcrumbs strong {
+    color: #d9ced9;
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis
+}
+
+.lesson-layout {
+    display: grid;
+    grid-template-columns: 250px minmax(0, 1fr) 220px;
+    gap: 38px;
+    align-items: start;
+    border-top: 1px solid rgba(255, 255, 255, .065);
+    padding-top: 20px
+}
+
+.lesson-sidebar {
+    position: sticky;
+    top: 94px;
+    height: calc(100vh - 118px);
+    overflow: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #493443 transparent
+}
+
+.sidebar-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #bdb1c0;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: .18em;
+    padding: 4px 0 15px;
+    border-bottom: 1px solid rgba(255, 255, 255, .08)
+}
+
+.drawer-close {
+    display: none;
+    background: none;
+    border: 0;
+    color: #cdbbc9;
+    font-size: 22px
+}
+
+.sidebar-course-link {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 17px 0 15px;
+    color: #f0e7f0;
+    text-decoration: none;
+    font: 700 12px Manrope, sans-serif;
+    border-bottom: 1px solid rgba(255, 255, 255, .055)
+}
+
+.sidebar-course-link span {
+    color: #e58dac
+}
+
+.tree-module {
+    margin: 0
+}
+
+.tree-module-toggle {
+    border: 0;
+    background: none;
+    color: #b7acbb;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    text-align: left;
+    padding: 13px 0;
+    font: 600 10px 'DM Sans', sans-serif;
+    cursor: pointer
+}
+
+.tree-module-toggle>span {
+    width: 14px;
+    height: 14px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, .14);
+    border-radius: 3px;
+    color: #e58cab;
+    font-size: 10px
+}
+
+.tree-lessons {
+    display: flex;
+    flex-direction: column;
+    margin-left: 22px;
+    border-left: 1px solid rgba(255, 255, 255, .07)
+}
+
+.tree-lessons a {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    color: #928895;
+    font-size: 9px;
+    line-height: 1.55;
+    padding: 10px 8px 10px 12px;
+    border-radius: 0 5px 5px 0
+}
+
+.tree-lessons a.active {
+    color: #f2c2d5;
+    background: rgba(224, 72, 128, .1)
+}
+
+.tree-lessons a.active:before {
+    content: '';
+    position: absolute;
+    left: -1px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: #ee5a91
+}
+
+.tree-status {
+    color: #766b7b;
+    font-size: 11px
+}
+
+.tree-status--done {
+    color: #e783a8
+}
+
+.lesson-main {
+    min-width: 0;
+    max-width: 880px;
+    width: 100%;
+    margin: 0 auto
+}
+
+.lesson-heading {
+    padding: 8px 0 28px;
+    border-bottom: 1px solid rgba(255, 255, 255, .07);
+    margin-bottom: 30px
+}
+
+.lesson-heading .eyebrow {
+    color: #e37b9f;
+    font-size: 8px;
+    letter-spacing: .19em;
+    font-weight: 700;
+    margin: 0 0 12px
+}
+
+.lesson-heading h1 {
+    font: 700 clamp(32px, 4vw, 48px)/1.08 Manrope, sans-serif;
+    letter-spacing: -.06em;
+    margin: 0;
+    color: #f8f2f7
+}
+
+.lesson-course-name {
+    color: #8f8493;
+    font-size: 10px;
+    margin: 12px 0 0
+}
+
+.markdown-content {
+    font-size: 14px;
+    color: #c9c0cb;
+    line-height: 1.85;
+    min-height: 250px
+}
+
+:host ::ng-deep .markdown-content h1,
+:host ::ng-deep .markdown-content h2,
+:host ::ng-deep .markdown-content h3 {
+    font-family: Manrope, sans-serif;
+    color: #f4edf4;
+    letter-spacing: -.035em;
+    line-height: 1.25
+}
+
+:host ::ng-deep .markdown-content h1 {
+    font-size: 0;
+    margin: 0
+}
+
+:host ::ng-deep .markdown-content h2 {
+    font-size: 24px;
+    margin: 38px 0 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, .07)
+}
+
+:host ::ng-deep .markdown-content h3 {
+    font-size: 18px;
+    margin: 28px 0 10px
+}
+
+:host ::ng-deep .markdown-content p {
+    margin: 12px 0 18px
+}
+
+:host ::ng-deep .markdown-content ul,
+:host ::ng-deep .markdown-content ol {
+    padding-left: 24px;
+    margin: 12px 0 20px
+}
+
+:host ::ng-deep .markdown-content li {
+    padding: 3px 0
+}
+
+:host ::ng-deep .markdown-content strong {
+    color: #f3eaf2
+}
+
+:host ::ng-deep .markdown-content a {
+    color: #f08ab0;
+    text-decoration: underline;
+    text-decoration-color: rgba(240, 138, 176, .35);
+    text-underline-offset: 3px
+}
+
+:host ::ng-deep .markdown-content a[target=_blank]::after {
+    content: ' ↗';
+    font-size: .8em;
+    color: #d8799e
+}
+
+:host ::ng-deep .markdown-content blockquote {
+    margin: 22px 0;
+    padding: 5px 18px;
+    border-left: 2px solid #8b6a83;
+    background: rgba(255, 255, 255, .025);
+    color: #c8bdca
+}
+
+:host ::ng-deep .markdown-content .markdown-table-wrap {
+    max-width: 100%;
+    overflow-x: auto;
+    border: 1px solid rgba(255, 255, 255, .07);
+    border-radius: 7px;
+    margin: 22px 0;
+    scrollbar-width: thin;
+    scrollbar-color: #543448 #15121a
+}
+
+:host ::ng-deep .markdown-content img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 7px
+}
+
+:host ::ng-deep .markdown-content table {
+    border-collapse: collapse;
+    width: 100%;
+    min-width: 520px;
+    font-size: 12px
+}
+
+:host ::ng-deep .markdown-content th {
+    background: #201923;
+    color: #e7d9e5;
+    text-align: left;
+    font-weight: 700
+}
+
+:host ::ng-deep .markdown-content td,
+:host ::ng-deep .markdown-content th {
+    padding: 12px 14px;
+    border: 1px solid rgba(255, 255, 255, .09)
+}
+
+:host ::ng-deep .markdown-content tr:nth-child(even) td {
+    background: rgba(255, 255, 255, .018)
+}
+
+:host ::ng-deep .markdown-content pre {
+    overflow: auto !important;
+    border: 1px solid rgba(255, 255, 255, .08);
+    border-radius: 8px;
+    background: #111017 !important;
+    padding: 18px 16px !important;
+    font-size: 11px;
+    line-height: 1.75;
+    scrollbar-width: thin;
+    scrollbar-color: #543448 #15121a
+}
+
+:host ::ng-deep .markdown-content pre code {
+    white-space: pre !important;
+    overflow-wrap: normal !important;
+    word-break: normal !important
+}
+
+:host ::ng-deep .markdown-content code:not(pre code) {
+    font-family: Consolas, 'Courier New', monospace;
+    font-size: .9em;
+    color: #f3a3c0;
+    background: rgba(237, 90, 145, .09);
+    padding: 2px 5px;
+    border-radius: 3px
+}
+
+:host ::ng-deep .markdown-content .line-numbers .line-numbers-rows {
+    border-right: 1px solid rgba(255, 255, 255, .08)
+}
+
+:host ::ng-deep .markdown-content .line-numbers-rows>span:before {
+    color: #665d6b !important
+}
+
+:host ::ng-deep .markdown-content .markdown-clipboard-toolbar {
+    opacity: .55;
+    transition: opacity .2s
+}
+
+:host ::ng-deep .markdown-content pre:hover .markdown-clipboard-toolbar {
+    opacity: 1
+}
+
+:host ::ng-deep .markdown-content .markdown-clipboard-button {
+    border: 1px solid rgba(255, 255, 255, .13) !important;
+    border-radius: 4px !important;
+    background: #25202a !important;
+    color: #d9cbd8 !important;
+    font-size: 9px !important;
+    padding: 5px 8px !important
+}
+
+:host ::ng-deep .markdown-content .markdown-clipboard-button.copied {
+    color: #f29ab8 !important;
+    border-color: #9b4567 !important
+}
+
+:host ::ng-deep .markdown-content .lesson-callout {
+    padding: 14px 17px 14px 20px;
+    border-radius: 7px;
+    margin: 22px 0;
+    background: rgba(227, 83, 139, .07);
+    border: 1px solid rgba(227, 83, 139, .18);
+    border-left: 3px solid #e45f92
+}
+
+:host ::ng-deep .markdown-content .lesson-callout__label {
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: #f08cb0;
+    margin-bottom: 5px
+}
+
+:host ::ng-deep .markdown-content .lesson-callout p {
+    margin: 5px 0;
+    color: #cdbfcc
+}
+
+:host ::ng-deep .markdown-content .lesson-callout--warning {
+    background: rgba(213, 142, 61, .06);
+    border-color: rgba(213, 142, 61, .2);
+    border-left-color: #dca65e
+}
+
+:host ::ng-deep .markdown-content .lesson-callout--warning .lesson-callout__label {
+    color: #e6b56f
+}
+
+:host ::ng-deep .markdown-content .lesson-callout--important {
+    background: rgba(134, 101, 196, .08);
+    border-color: rgba(134, 101, 196, .22);
+    border-left-color: #a17bd8
+}
+
+:host ::ng-deep .markdown-content .lesson-callout--important .lesson-callout__label {
+    color: #baa0e8
+}
+
+:host ::ng-deep .markdown-content .mermaid {
+    background: #111017;
+    border: 1px solid rgba(255, 255, 255, .07);
+    border-radius: 8px;
+    padding: 18px;
+    overflow-x: auto
+}
+
+:host ::ng-deep .markdown-content .lesson-video {
+    position: relative;
+    aspect-ratio: 16/9;
+    overflow: hidden;
+    border-radius: 9px;
+    background: #17121a;
+    margin: 24px 0;
+    border: 1px solid rgba(255, 255, 255, .08)
+}
+
+:host ::ng-deep .markdown-content .lesson-video img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    opacity: .78
+}
+
+:host ::ng-deep .markdown-content .lesson-video__play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    height: 58px;
+    width: 76px;
+    border: 0;
+    border-radius: 14px;
+    background: #e64c83;
+    color: #fff;
+    font-size: 22px;
+    cursor: pointer;
+    box-shadow: 0 9px 28px rgba(0, 0, 0, .3)
+}
+
+:host ::ng-deep .markdown-content .lesson-video__caption {
+    position: absolute;
+    right: 13px;
+    bottom: 12px;
+    color: #f2dce7;
+    font-size: 8px;
+    letter-spacing: .16em;
+    font-weight: 700
+}
+
+:host ::ng-deep .markdown-content .lesson-video iframe {
+    width: 100%;
+    height: 100%;
+    border: 0
+}
+
+.completion-actions {
+    border-top: 1px solid rgba(255, 255, 255, .07);
+    margin-top: 45px;
+    padding-top: 24px
+}
+
+.button {
+    border: 0;
+    border-radius: 6px;
+    padding: 13px 17px;
+    display: inline-flex;
+    align-items: center;
+    gap: 20px;
+    cursor: pointer;
+    font: 700 10px 'DM Sans', sans-serif
+}
+
+.button-primary {
+    background: linear-gradient(105deg, #d63873, #f06499);
+    color: #fff
+}
+
+.button-secondary {
+    border: 1px solid rgba(255, 255, 255, .12);
+    background: #1d1721;
+    color: #d9cedb
+}
+
+.completion-check {
+    height: 34px;
+    width: 34px;
+    flex: 0 0 34px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: rgba(105, 181, 142, .14);
+    color: #83d3a8;
+    font-size: 17px
+}
+
+.completion-success,
+.completion-block {
+    margin-top: 40px;
+    padding: 19px;
+    border: 1px solid rgba(105, 181, 142, .25);
+    background: rgba(105, 181, 142, .06);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 13px
+}
+
+.completion-success strong,
+.completion-block strong {
+    font: 700 12px Manrope, sans-serif;
+    color: #e0f4e8
+}
+
+.completion-success p,
+.completion-block p {
+    color: #9fac9f;
+    font-size: 10px;
+    margin: 5px 0 0
+}
+
+.completion-buttons {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap
+}
+
+.completion-block>button {
+    margin-left: auto;
+    background: none;
+    border: 0;
+    color: #9be1b6;
+    font-size: 10px;
+    cursor: pointer
+}
+
+.lesson-pager {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 42px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, .07)
+}
+
+.lesson-pager button {
+    border: 1px solid rgba(255, 255, 255, .08);
+    background: #151119;
+    border-radius: 7px;
+    padding: 16px;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    cursor: pointer;
+    min-width: 0
+}
+
+.lesson-pager button:last-child {
+    text-align: right;
+    align-items: flex-end
+}
+
+.lesson-pager button:disabled {
+    opacity: .36;
+    cursor: not-allowed
+}
+
+.lesson-pager button span {
+    color: #d980a3;
+    font-size: 8px;
+    letter-spacing: .14em;
+    font-weight: 700
+}
+
+.lesson-pager button strong {
+    font: 600 11px Manrope, sans-serif;
+    color: #ded4df;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    max-width: 100%
+}
+
+.lesson-sidebar--right .sidebar-heading {
+    margin-bottom: 12px
+}
+
+.lesson-toc {
+    display: flex;
+    flex-direction: column;
+    gap: 2px
+}
+
+.lesson-toc button {
+    border: 0;
+    border-left: 2px solid transparent;
+    background: none;
+    text-align: left;
+    color: #918694;
+    padding: 9px 9px;
+    font: 400 9px/1.5 'DM Sans', sans-serif;
+    cursor: pointer
+}
+
+.lesson-toc button:hover,
+.lesson-toc button.active {
+    color: #f0afc5
+}
+
+.lesson-toc button.active {
+    border-left-color: #ec6b9b;
+    background: rgba(238, 93, 145, .07)
+}
+
+.lesson-toc button.toc-level-3 {
+    padding-left: 20px;
+    font-size: 8px
+}
+
+.toc-empty {
+    color: #716978;
+    font-size: 9px
+}
+
+.sidebar-progress {
+    border-top: 1px solid rgba(255, 255, 255, .08);
+    margin-top: 27px;
+    padding-top: 17px
+}
+
+.progress-label {
+    font-size: 8px;
+    letter-spacing: .15em;
+    color: #d47b9d;
+    font-weight: 700
+}
+
+.side-progress-meta {
+    margin: 13px 0 8px
+}
+
+.side-progress-meta strong {
+    font: 700 10px Manrope, sans-serif;
+    color: #d8ced9
+}
+
+.progress-track {
+    height: 4px;
+    border-radius: 8px;
+    background: #322331;
+    overflow: hidden
+}
+
+.progress-track span {
+    display: block;
+    height: 100%;
+    border-radius: 8px;
+    background: linear-gradient(90deg, #b72e64, #f16b9c)
+}
+
+.progress-caption {
+    display: block;
+    color: #837987;
+    font-size: 8px;
+    margin-top: 7px
+}
+
+.sidebar-progress>a {
+    display: inline-block;
+    color: #dc8bab;
+    text-decoration: none;
+    font-size: 9px;
+    margin-top: 12px
+}
+
+.lesson-mobile-tools,
+.drawer-backdrop {
+    display: none
+}
+
+.loading-state {
+    text-align: center;
+    padding: 120px;
+    color: #9c919f;
+    font-size: 12px
+}
+
+@media(max-width:1199px) {
+    .lesson-page {
+        padding: 18px 22px 70px
+    }
+
+    .lesson-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+        border: 0;
+        padding-top: 6px
+    }
+
+    .lesson-sidebar {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        height: auto;
+        width: min(310px, 86vw);
+        background: #151019;
+        z-index: 111;
+        padding: 22px;
+        overflow: auto;
+        box-shadow: 0 0 50px rgba(0, 0, 0, .45);
+        transition: transform .25s ease
+    }
+
+    .lesson-sidebar--left {
+        left: 0;
+        transform: translateX(-105%)
+    }
+
+    .lesson-sidebar--right {
+        right: 0;
+        transform: translateX(105%)
+    }
+
+    .lesson-sidebar.drawer-open {
+        transform: translateX(0)
+    }
+
+    .drawer-close {
+        display: block
+    }
+
+    .drawer-backdrop {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, .62);
+        z-index: 110
+    }
+
+    .lesson-mobile-tools {
+        display: flex;
+        gap: 10px;
+        padding: 5px 0 14px
+    }
+
+    .lesson-mobile-tools button {
+        background: #1a141e;
+        border: 1px solid rgba(255, 255, 255, .1);
+        border-radius: 5px;
+        color: #e6d7e3;
+        padding: 9px 12px;
+        font-size: 10px;
+        cursor: pointer
+    }
+
+    .lesson-mobile-tools button span {
+        margin-left: 6px
+    }
+
+    .lesson-main {
+        max-width: 900px
+    }
+
+    .lesson-sidebar--right .sidebar-heading,
+    .lesson-sidebar--left .sidebar-heading {
+        padding-bottom: 16px
+    }
+}
+
+@media(max-width:767px) {
+    .lesson-page {
+        padding: 13px 17px 60px
+    }
+
+    .lesson-breadcrumbs {
+        font-size: 8px;
+        padding-left: 0
+    }
+
+    .lesson-heading {
+        padding-top: 15px;
+        margin-bottom: 22px;
+        padding-bottom: 20px
+    }
+
+    .lesson-heading h1 {
+        font-size: 34px
+    }
+
+    .markdown-content {
+        font-size: 12px;
+        line-height: 1.8
+    }
+
+    :host ::ng-deep .markdown-content h2 {
+        font-size: 20px;
+        margin-top: 31px
+    }
+
+    :host ::ng-deep .markdown-content h3 {
+        font-size: 16px
+    }
+
+    :host ::ng-deep .markdown-content pre {
+        font-size: 10px;
+        padding: 14px 11px !important
+    }
+
+    :host ::ng-deep .markdown-content table {
+        font-size: 10px
+    }
+
+    :host ::ng-deep .markdown-content td,
+    :host ::ng-deep .markdown-content th {
+        padding: 9px
+    }
+
+    .completion-success,
+    .completion-block {
+        align-items: flex-start;
+        flex-wrap: wrap
+    }
+
+    .completion-buttons {
+        margin: 12px 0 0 47px
+    }
+
+    .completion-block>button {
+        margin: 10px 0 0 47px
+    }
+
+    .lesson-pager {
+        gap: 8px
+    }
+
+    .lesson-pager button {
+        padding: 12px 10px
+    }
+
+    .lesson-pager button strong {
+        font-size: 9px
+    }
+}

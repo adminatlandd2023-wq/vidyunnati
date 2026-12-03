@@ -1,0 +1,28 @@
+<header class="app-nav">
+  <div class="app-nav-inner">
+    <a class="wordmark" routerLink="/dashboard">VIDYUNNATI</a>
+    <nav class="app-nav-links" aria-label="Member navigation">
+      <a routerLink="/dashboard" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}">Dashboard</a>
+      <a routerLink="/catalogue" routerLinkActive="active">Courses</a>
+      <a *ngIf="auth.isAdmin()" routerLink="/admin/users" routerLinkActive="active">Users</a>
+    </nav>
+    <div class="profile-wrap" *ngIf="auth.currentUser() as user">
+      <button class="profile-trigger" (click)="profileOpen = !profileOpen" [attr.aria-expanded]="profileOpen">
+        <span class="avatar">{{ user.firstName.charAt(0) }}{{ user.lastName.charAt(0) }}</span>
+        <span class="profile-name">{{ user.firstName }}</span><span class="chevron">⌄</span>
+      </button>
+      <div class="profile-menu" *ngIf="profileOpen">
+        <strong>{{ user.firstName }} {{ user.lastName }}</strong><span>{{ user.role }}</span>
+        <button (click)="logout()">Log out <span>↗</span></button>
+      </div>
+    </div>
+    <button class="mobile-menu-toggle" (click)="mobileOpen = !mobileOpen" [attr.aria-label]="mobileOpen ? 'Close navigation' : 'Open navigation'">{{ mobileOpen ? '×' : '☰' }}</button>
+  </div>
+  <nav class="mobile-nav-drawer" [class.mobile-nav-drawer--open]="mobileOpen" aria-label="Mobile member navigation">
+    <a routerLink="/dashboard" (click)="mobileOpen = false">Dashboard</a>
+    <a routerLink="/catalogue" (click)="mobileOpen = false">Courses</a>
+    <a *ngIf="auth.isAdmin()" routerLink="/admin/users" (click)="mobileOpen = false">Users</a>
+    <button (click)="logout()">Log out</button>
+  </nav>
+</header>
+<div class="app-shell-content"><router-outlet /></div>

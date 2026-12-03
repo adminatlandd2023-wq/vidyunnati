@@ -1,0 +1,168 @@
+<header class="public-nav" [class.public-nav--scrolled]="isScrolled">
+  <div class="nav-inner">
+    <a class="wordmark" href="#top" (click)="$event.preventDefault(); scrollTo('top')">VIDYUNNATI</a>
+    <nav class="desktop-links" aria-label="Main navigation">
+      <button (click)="scrollTo('why')">Why Vidyunnati</button>
+      <button (click)="scrollTo('courses')">Courses</button>
+      <button (click)="scrollTo('pricing')">Pricing</button>
+      <button (click)="scrollTo('contact')">Contact</button>
+    </nav>
+    <div class="nav-actions">
+      <a class="nav-login" routerLink="/login">Login <span aria-hidden="true">↗</span></a>
+      <button class="menu-toggle" [attr.aria-label]="mobileMenuOpen ? 'Close navigation' : 'Open navigation'" [attr.aria-expanded]="mobileMenuOpen" (click)="mobileMenuOpen = !mobileMenuOpen">{{ mobileMenuOpen ? '×' : '☰' }}</button>
+    </div>
+  </div>
+  <div id="mobile-nav" class="mobile-links" [class.mobile-links--open]="mobileMenuOpen">
+    <button (click)="scrollTo('why')">Why Vidyunnati</button>
+    <button (click)="scrollTo('courses')">Courses</button>
+    <button (click)="scrollTo('pricing')">Pricing</button>
+    <button (click)="scrollTo('contact')">Contact</button>
+    <a routerLink="/login">Login</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero-section">
+    <div class="hero-orb hero-orb--one"></div>
+    <div class="hero-orb hero-orb--two"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-content page-container">
+      <div class="eyebrow"><span class="eyebrow-line"></span> A WORLD OF KNOWLEDGE, WITHIN REACH</div>
+      <h1>Move forward.<br><span>Know more.</span></h1>
+      <p class="hero-subtitle">A considered learning experience for people who believe growth never stands still.</p>
+      <p class="hero-copy">Explore ideas, develop practical skills, and turn shared knowledge into meaningful progress.</p>
+      <div class="hero-actions">
+        <button class="button button-primary" (click)="scrollTo('pricing')">Start Learning <span>↗</span></button>
+        <button class="button button-quiet" (click)="scrollTo('courses')">Explore the catalogue <span>↓</span></button>
+      </div>
+      <div class="hero-footnote"><span class="pulse-dot"></span> KNOWLEDGE THAT TRAVELS WITH YOU</div>
+    </div>
+    <div class="hero-side-note">LEARN <span>·</span> GROW <span>·</span> ELEVATE</div>
+  </section>
+
+  <section id="why" class="section why-section page-container">
+    <div class="section-heading section-heading--split">
+      <div>
+        <p class="eyebrow">THE VIDYUNNATI IDEA</p>
+        <h2>Knowledge is only<br><span>the beginning.</span></h2>
+      </div>
+      <p class="section-intro">The most powerful learning does more than add information. It changes how you think, what you can do, and what you can share with others.</p>
+    </div>
+    <div class="pillar-grid">
+      <article class="pillar-card pillar-card--one">
+        <div class="pillar-art art-orbit"><span></span><i></i><b></b></div>
+        <div class="pillar-number">01 / POSSIBILITY</div>
+        <h3>Knowledge Without Boundaries</h3>
+        <p>Explore disciplines beyond the limits of a single profession, skill, or point of view.</p>
+      </article>
+      <article class="pillar-card pillar-card--two">
+        <div class="pillar-art art-stack"><span></span><i></i><b></b></div>
+        <div class="pillar-number">02 / CLARITY</div>
+        <h3>Learning With Clarity</h3>
+        <p>Follow thoughtfully structured courses, with practical explanations and clear paths through complex topics.</p>
+      </article>
+      <article class="pillar-card pillar-card--three">
+        <div class="pillar-art art-rise"><span></span><i></i><b></b></div>
+        <div class="pillar-number">03 / IMPACT</div>
+        <h3>Growth Through Knowledge</h3>
+        <p>Turn what you discover into better decisions, stronger capabilities, and progress worth sharing.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section featured-section">
+    <div class="page-container">
+      <div class="section-heading section-heading--row">
+        <div>
+          <p class="eyebrow">A PLACE TO BEGIN</p>
+          <h2>Ideas worth <span>exploring.</span></h2>
+        </div>
+        <p class="section-intro">A few paths from across the catalogue. Find the subject that sparks your curiosity.</p>
+      </div>
+      <div class="featured-grid" *ngIf="featuredCourses.length">
+        <article class="featured-card" *ngFor="let course of featuredCourses; let i = index" [class.featured-card--wide]="i === 0">
+          <div class="featured-image"><img [src]="course.image" [alt]="course.title + ' course visual'"/><span class="image-index">0{{ i + 1 }}</span></div>
+          <div class="featured-meta"><span>{{ course.eyebrow }}</span><span>{{ modulesCount(course) }} MODULES</span></div>
+          <h3>{{ course.title }}</h3>
+          <p>{{ course.description }}</p>
+          <span class="text-link muted-link">Explore Course <span>↗</span></span>
+        </article>
+      </div>
+      <div class="section-link-row"><button class="text-link" (click)="scrollTo('courses')">View the complete catalogue <span>↘</span></button></div>
+    </div>
+  </section>
+
+  <section id="courses" class="section catalogue-section page-container">
+    <div class="section-heading section-heading--row">
+      <div>
+        <p class="eyebrow">THE LEARNING CATALOGUE</p>
+        <h2>Many disciplines.<br><span>One direction: forward.</span></h2>
+      </div>
+      <p class="section-intro">From the digital systems we build to the machines we maintain and the strength we develop, learning belongs everywhere.</p>
+    </div>
+    <div class="category-block" *ngFor="let category of categories">
+      <div class="category-heading">
+        <div><span class="category-mark"></span><h3>{{ category.title }}</h3></div>
+        <p>{{ category.description }}</p>
+      </div>
+      <div class="course-grid">
+        <article class="course-card" *ngFor="let course of coursesFor(category.id)">
+          <div class="course-card-image" [class.course-card-image--abstract]="course.visualType === 'abstract'"><img [src]="course.image" [alt]="course.title + ' visual'" loading="lazy"/></div>
+          <div class="course-card-body">
+            <span class="course-eyebrow">{{ course.eyebrow }}</span>
+            <h4>{{ course.title }}</h4>
+            <p>{{ course.description }}</p>
+            <div class="course-card-footer"><span>{{ modulesCount(course) }} modules</span><span class="text-link muted-link">Explore Course <b>↗</b></span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing" class="section pricing-section">
+    <div class="page-container pricing-layout">
+      <div class="pricing-copy">
+        <p class="eyebrow">ONE MEMBERSHIP. ROOM TO GROW.</p>
+        <h2>Everything you need<br>to <span>keep moving.</span></h2>
+        <p>One straightforward membership gives each learner access to the full Vidyunnati learning experience, with new knowledge added as the platform grows.</p>
+        <div class="pricing-note"><span class="check-icon">✓</span> One learner. Complete access. No course-by-course limits.</div>
+      </div>
+      <div class="pricing-card">
+        <div class="pricing-card-top"><span>VIDYUNNATI MEMBERSHIP</span><span class="pricing-live-dot">●</span></div>
+        <div class="price-line"><strong>$800</strong><span>USD / learner<br>per month</span></div>
+        <div class="price-divider"></div>
+        <ul class="pricing-includes">
+          <li><span>✓</span> Access to all nine current courses</li>
+          <li><span>✓</span> Every new course added in the future</li>
+          <li><span>✓</span> All course updates and additional lessons</li>
+          <li><span>✓</span> Complete access across disciplines</li>
+        </ul>
+        <button class="button button-primary button-full" (click)="scrollTo('contact')">Start Learning <span>↗</span></button>
+        <p class="pricing-footnote">A fixed monthly subscription, per learner.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="section contact-section page-container">
+    <div class="contact-panel">
+      <div class="contact-glow"></div>
+      <div class="contact-content">
+        <p class="eyebrow">YOUR NEXT CHAPTER STARTS HERE</p>
+        <h2>Curiosity is a<br><span>good place to start.</span></h2>
+        <p>Tell us what you would like to learn. Reach out to discuss access to Vidyunnati.</p>
+        <div class="contact-email-row"><span>adminatlandd2023@gmail.com</span><button class="copy-button" (click)="copyEmail()">{{ copied ? 'Copied ✓' : 'Copy email' }}</button></div>
+      </div>
+      <div class="contact-decoration"><div class="decoration-ring decoration-ring--one"></div><div class="decoration-ring decoration-ring--two"></div><div class="decoration-core">V</div></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="page-container footer-main">
+    <div class="footer-brand"><a class="wordmark" href="#top" (click)="$event.preventDefault(); scrollTo('top')">VIDYUNNATI</a><p>Elevate lives through the power<br>of shared knowledge.</p></div>
+    <div class="footer-column"><span>EXPLORE</span><button (click)="scrollTo('why')">Why Vidyunnati</button><button (click)="scrollTo('courses')">Courses</button><button (click)="scrollTo('pricing')">Pricing</button></div>
+    <div class="footer-column"><span>DISCIPLINES</span><button (click)="scrollTo('courses')">Technology & Computing</button><button (click)="scrollTo('courses')">Automotive</button><button (click)="scrollTo('courses')">Communication & Leadership</button><button (click)="scrollTo('courses')">Health & Fitness</button></div>
+    <div class="footer-column"><span>GET IN TOUCH</span><span class="footer-email">adminatlandd2023@gmail.com</span><a routerLink="/login">Member login ↗</a></div>
+  </div>
+  <div class="page-container footer-bottom"><span>© 2026 VIDYUNNATI. ALL RIGHTS RESERVED.</span><span>LEARN <i>·</i> GROW <i>·</i> ELEVATE</span></div>
+</footer>

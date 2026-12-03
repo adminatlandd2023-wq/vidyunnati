@@ -1,0 +1,53 @@
+import { CommonModule } from '@angular/common';
+import { Component, OnInit, inject } from '@angular/core';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { switchMap } from 'rxjs';
+import { AuthService } from '../../core/services/auth.service';
+import { CourseService } from '../../core/services/course.service';
+import { ProgressService } from '../../core/services/progress.service';
+import { Course, CourseModule, CourseProgress, Lesson } from '../../core/models';
+
+@Component({
+  selector: 'app-course-overview',
+  standalone: true,
+  imports: [CommonModule, RouterLink],
+  templateUrl: './course-overview.component.html',
+  styleUrl: './course-overview.component.scss'
+})
+export class CourseOverviewComponent implements OnInit {
+  private readonly route = inject(ActivatedRoute);
+  private readonly router = inject(Router);
+  private readonly courseService = inject(CourseService);
+  private readonly auth = inject(AuthService);
+  private readonly progress = inject(ProgressService);
+  course?: Course;
+  progressValue: CourseProgress = { completedLessons: 0, totalLessons: 0, percentage: 0 };
+  readonly expandedModules = new Set<string>();
+
+  ngOnInit(): void {
+    this.route.paramMap.pipe(switchMap((params) => this.courseService.getCourse(params.get('courseId') ?? ''))).subscribe((course) => {
+      this.course = course;
+      if (!course) return;
+      const username = this.auth.currentUser()?.username ?? '';
+      this.progressValue = this.progress.getCourseProgress(username, course);
+      this.progress.touchCourse(username, course.id);
+      this.expandedModules.clear();
+    });
+  }
+
+  formatIndex(index: number): string { return String(index + 1).padStart(2, '0'); }
+  isExpanded(moduleId: string): boolean { return this.expandedModules.has(moduleId); }
+  toggleModule(moduleId: string): void { this.expandedModules.has(moduleId) ? this.expandedModules.delete(moduleId) : this.expandedModules.add(moduleId); }
+  isComplete(lesson: Lesson): boolean { return this.progress.isLessonComplete(this.auth.currentUser()?.username ?? '', this.course?.id ?? '', lesson.id); }
+
+  continueLearning(): void {
+    if (!this.course) return;
+    const username = this.auth.currentUser()?.username ?? '';
+    const last = this.progress.lastVisited(username, this.course.id);
+    const firstModule = this.course.modules[0];
+    const firstLesson = firstModule?.lessons[0];
+    const targetModule = last ? this.course.modules.find((module) => module.id === last.moduleId) : firstModule;
+    const targetLesson = last && targetModule ? targetModule.lessons.find((lesson) => lesson.id === last.lessonId) : firstLesson;
+    if (targetModule && targetLesson) void this.router.navigate(['/courses', this.course.id, targetModule.id, targetLesson.id]);
+  }
+}

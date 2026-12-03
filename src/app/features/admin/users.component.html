@@ -1,0 +1,9 @@
+<main class="users-page page-container">
+  <div class="users-heading"><div><p class="eyebrow">ADMINISTRATION</p><h1>Platform <span>users.</span></h1><p>A read-only view of the accounts currently seeded in the V1 prototype.</p></div><div class="user-count"><strong>{{ users.length }}</strong><span>REGISTERED<br>ACCOUNTS</span></div></div>
+  <section class="users-table-wrap">
+    <table><thead><tr><th>FIRST NAME</th><th>LAST NAME</th><th>EMAIL</th><th>DATE JOINED</th><th>USERNAME</th><th>ROLE</th></tr></thead>
+      <tbody><tr *ngFor="let user of users"><td><div class="user-cell"><span class="user-avatar">{{ user.firstName.charAt(0) }}{{ user.lastName.charAt(0) }}</span><strong>{{ user.firstName }}</strong></div></td><td>{{ user.lastName }}</td><td>{{ user.email }}</td><td>{{ user.dateJoined }}</td><td><code>{{ user.username }}</code></td><td><span class="role-pill" [class.role-pill--admin]="user.role === 'Admin'">{{ user.role }}</span></td></tr></tbody>
+    </table>
+  </section>
+  <p class="users-note"><span>ⓘ</span> User data is seeded in the frontend for demonstration. It is not connected to a database and is not protected by server-side access control.</p>
+</main>

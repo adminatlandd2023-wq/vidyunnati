@@ -1,0 +1,37 @@
+<main class="lesson-page" *ngIf="course as activeCourse">
+  <div class="lesson-breadcrumbs"><a routerLink="/dashboard">Dashboard</a><span>›</span><a routerLink="/catalogue">Courses</a><span>›</span><a [routerLink]="['/courses',activeCourse.id]">{{ activeCourse.title }}</a><span>›</span><span>{{ currentModule?.title }}</span><span>›</span><strong>{{ lesson?.title }}</strong></div>
+  <div class="lesson-mobile-tools"><button (click)="toggleDrawer('left')">☰ <span>Contents</span></button><button (click)="toggleDrawer('right')">≡ <span>On this page</span></button></div>
+  <div class="drawer-backdrop" *ngIf="leftOpen || rightOpen" (click)="closeDrawers()"></div>
+  <div class="lesson-layout">
+    <aside class="lesson-sidebar lesson-sidebar--left" [class.drawer-open]="leftOpen">
+      <div class="sidebar-heading"><span>COURSE CONTENT</span><button class="drawer-close" (click)="closeDrawers()">×</button></div>
+      <a class="sidebar-course-link" [routerLink]="['/courses',activeCourse.id]">{{ activeCourse.title }} <span>↗</span></a>
+      <div class="course-tree">
+        <section class="tree-module" *ngFor="let module of activeCourse.modules">
+          <button class="tree-module-toggle" (click)="toggleModule(module.id)" [attr.aria-expanded]="isModuleExpanded(module.id)"><span>{{ isModuleExpanded(module.id) ? '−' : '+' }}</span>{{ module.title }}</button>
+          <div class="tree-lessons" *ngIf="isModuleExpanded(module.id)">
+            <a *ngFor="let item of module.lessons" [routerLink]="['/courses',activeCourse.id,module.id,item.id]" [class.active]="item.id === lesson?.id"><span class="tree-status" [class.tree-status--done]="isLessonComplete(item)">{{ isLessonComplete(item) ? '✓' : '○' }}</span>{{ item.title }}</a>
+          </div>
+        </section>
+      </div>
+    </aside>
+
+    <article class="lesson-main">
+      <header class="lesson-heading"><p class="eyebrow">{{ currentModule?.title }}</p><h1>{{ lesson?.title }}</h1><p class="lesson-course-name">{{ activeCourse.title }}</p></header>
+      <div class="markdown-content" #markdownHost>
+        <markdown [src]="markdownUrl" lineNumbers clipboard mermaid (ready)="afterMarkdownReady()"></markdown>
+      </div>
+      <section class="completion-block" *ngIf="isAlreadyComplete && !completeMessage"><span class="completion-check">✓</span><div><strong>Lesson completed</strong><p>This lesson is part of your learning progress.</p></div><button *ngIf="next" (click)="goTo(next)">Next Lesson <span>→</span></button></section>
+      <section class="completion-actions" *ngIf="!isAlreadyComplete"><button class="button button-primary" (click)="markComplete()">Mark as Complete <span>✓</span></button></section>
+      <section class="completion-success" *ngIf="completeMessage"><span class="completion-check">✓</span><div><strong>Lesson completed.</strong><p>Your progress has been updated.</p></div><div class="completion-buttons"><button class="button button-primary" *ngIf="next" (click)="goTo(next)">Next Lesson <span>→</span></button><button class="button button-secondary" (click)="backToCourse()">Back to Course</button></div></section>
+      <nav class="lesson-pager"><button [disabled]="!previous" (click)="goTo(previous)"><span>← PREVIOUS</span><strong>{{ previous?.lesson?.title ?? 'Beginning of course' }}</strong></button><button [disabled]="!next" (click)="goTo(next)"><span>NEXT →</span><strong>{{ next?.lesson?.title ?? 'End of course' }}</strong></button></nav>
+    </article>
+
+    <aside class="lesson-sidebar lesson-sidebar--right" [class.drawer-open]="rightOpen">
+      <div class="sidebar-heading"><span>ON THIS PAGE</span><button class="drawer-close" (click)="closeDrawers()">×</button></div>
+      <nav class="lesson-toc"><button *ngFor="let item of tocItems" [class.active]="activeHeadingId === item.id" [class.toc-level-3]="item.level === 3" (click)="scrollToHeading(item.id)">{{ item.title }}</button><span *ngIf="!tocItems.length" class="toc-empty">Sections will appear here.</span></nav>
+      <div class="sidebar-progress"><span class="progress-label">COURSE PROGRESS</span><div class="side-progress-meta"><strong>{{ activeCourse.title }}</strong></div><div class="progress-track"><span [style.width.%]="getCoursePercentage()"></span></div><span class="progress-caption">{{ getCourseCounts() }}</span><a [routerLink]="['/courses',activeCourse.id]">View course overview ↗</a></div>
+    </aside>
+  </div>
+</main>
+<div class="loading-state" *ngIf="loading">Loading lesson…</div>

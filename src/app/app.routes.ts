@@ -1,0 +1,26 @@
+import { Routes } from '@angular/router';
+import { authGuard, adminGuard } from './core/guards';
+import { PublicHomeComponent } from './features/public/public-home.component';
+import { LoginComponent } from './features/auth/login.component';
+import { WelcomeComponent } from './features/auth/welcome.component';
+import { AuthenticatedLayoutComponent } from './shared/components/authenticated-layout.component';
+
+export const routes: Routes = [
+  { path: '', component: PublicHomeComponent, pathMatch: 'full' },
+  { path: 'login', component: LoginComponent },
+  { path: 'welcome', component: WelcomeComponent, canActivate: [authGuard] },
+  {
+    path: '',
+    component: AuthenticatedLayoutComponent,
+    canActivate: [authGuard],
+    children: [
+      { path: 'dashboard', loadComponent: () => import('./features/dashboard/dashboard.component').then((m) => m.DashboardComponent) },
+      { path: 'catalogue', loadComponent: () => import('./features/courses/catalogue.component').then((m) => m.CatalogueComponent) },
+      { path: 'courses/:courseId', loadComponent: () => import('./features/courses/course-overview.component').then((m) => m.CourseOverviewComponent) },
+      { path: 'courses/:courseId/:moduleId/:lessonId', loadComponent: () => import('./features/courses/lesson.component').then((m) => m.LessonComponent) },
+      { path: 'admin/users', loadComponent: () => import('./features/admin/users.component').then((m) => m.UsersComponent), canActivate: [adminGuard] },
+      { path: '', pathMatch: 'full', redirectTo: 'dashboard' }
+    ]
+  },
+  { path: '**', redirectTo: '' }
+];

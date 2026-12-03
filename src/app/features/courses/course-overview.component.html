@@ -1,0 +1,23 @@
+<main class="overview-page page-container" *ngIf="course as activeCourse; else loadingState">
+  <nav class="breadcrumbs"><a routerLink="/dashboard">Dashboard</a><span>›</span><a routerLink="/catalogue">Courses</a><span>›</span><strong>{{ activeCourse.title }}</strong></nav>
+  <header class="overview-header">
+    <div class="overview-copy"><p class="eyebrow">{{ activeCourse.eyebrow }}</p><h1>{{ activeCourse.title }}</h1><p class="overview-description">{{ activeCourse.description }}</p><div class="overview-actions"><button class="button button-primary" (click)="continueLearning()">Continue Learning <span>↗</span></button><span class="module-count">{{ activeCourse.modules.length }} MODULES <i>·</i> {{ progressValue.totalLessons }} LESSONS</span></div></div>
+    <div class="overview-progress"><div class="progress-circle" [style.--progress]="progressValue.percentage + '%'" ><div><strong>{{ progressValue.percentage }}%</strong><span>COMPLETE</span></div></div><div class="progress-stat"><strong>{{ progressValue.completedLessons }} / {{ progressValue.totalLessons }}</strong><span>Lessons completed</span></div></div>
+  </header>
+  <section class="modules-section">
+    <div class="modules-title"><div><p class="eyebrow">COURSE CONTENT</p><h2>Modules and lessons</h2></div><span>{{ activeCourse.modules.length }} modules</span></div>
+    <article class="module-card" *ngFor="let module of activeCourse.modules; let i = index" [class.module-card--expanded]="isExpanded(module.id)">
+      <button class="module-trigger" (click)="toggleModule(module.id)" [attr.aria-expanded]="isExpanded(module.id)">
+        <span class="module-index">{{ formatIndex(i) }}</span><span class="module-main"><strong>{{ module.title }}</strong><small>{{ module.description }}</small></span><span class="module-lessons">{{ module.lessons.length }} {{ module.lessons.length === 1 ? 'LESSON' : 'LESSONS' }}</span><span class="module-chevron">{{ isExpanded(module.id) ? '−' : '+' }}</span>
+      </button>
+      <ol class="module-lessons-list" *ngIf="isExpanded(module.id)">
+        <li *ngFor="let lesson of module.lessons; let lessonIndex = index">
+          <a class="lesson-row" [routerLink]="['/courses',activeCourse.id,module.id,lesson.id]">
+            <span class="lesson-order">{{ formatIndex(lessonIndex) }}</span><span class="lesson-title">{{ lesson.title }}</span><span class="lesson-status" [class.lesson-status--done]="isComplete(lesson)">{{ isComplete(lesson) ? '✓' : '○' }}</span><span class="lesson-arrow">↗</span>
+          </a>
+        </li>
+      </ol>
+    </article>
+  </section>
+</main>
+<ng-template #loadingState><div class="loading-state">Preparing your course…</div></ng-template>

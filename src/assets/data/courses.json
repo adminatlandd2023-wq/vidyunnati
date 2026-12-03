@@ -1,0 +1,335 @@
+[
+  {
+    "id": "angular",
+    "title": "Angular",
+    "shortTitle": "Angular",
+    "categoryId": "technology-computing",
+    "description": "Build structured, maintainable web applications with components, routing, forms, and modern Angular patterns.",
+    "eyebrow": "Frontend engineering",
+    "image": "assets/courses/angular/cover.webp",
+    "visualType": "abstract",
+    "accent": "coral",
+    "modules": [
+      {
+        "id": "foundations",
+        "title": "Foundations",
+        "description": "Understand the framework and the shape of an Angular application.",
+        "lessons": [
+          {
+            "id": "what-is-angular",
+            "title": "What Angular Is",
+            "contentPath": "assets/content/angular/foundations/what-is-angular.md"
+          }
+        ]
+      },
+      {
+        "id": "components",
+        "title": "Components and Templates",
+        "description": "Compose interfaces using reusable components and declarative templates.",
+        "lessons": [
+          {
+            "id": "components-and-templates",
+            "title": "Components and Templates",
+            "contentPath": "assets/content/angular/components/components-and-templates.md"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "csharp",
+    "title": "C#",
+    "shortTitle": "C#",
+    "categoryId": "technology-computing",
+    "description": "Learn the C# language from types and control flow to object-oriented design and practical application structure.",
+    "eyebrow": ".NET development",
+    "image": "assets/courses/csharp/cover.webp",
+    "visualType": "abstract",
+    "accent": "violet",
+    "modules": [
+      {
+        "id": "language-basics",
+        "title": "Language Basics",
+        "description": "Build a reliable foundation in syntax, types, and control flow.",
+        "lessons": [
+          {
+            "id": "types-and-variables",
+            "title": "Types and Variables",
+            "contentPath": "assets/content/csharp/language-basics/types-and-variables.md"
+          }
+        ]
+      },
+      {
+        "id": "object-oriented-programming",
+        "title": "Object-Oriented Programming",
+        "description": "Organise behaviour and data using classes and objects.",
+        "lessons": [
+          {
+            "id": "classes-and-objects",
+            "title": "Classes and Objects",
+            "contentPath": "assets/content/csharp/object-oriented-programming/classes-and-objects.md"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "toastmasters",
+    "title": "Toastmasters",
+    "shortTitle": "Toastmasters",
+    "categoryId": "communication-leadership",
+    "description": "Develop confident speaking, structured storytelling, active listening, and constructive evaluation through deliberate practice.",
+    "eyebrow": "Communication & leadership",
+    "image": "assets/courses/toastmasters/cover.webp",
+    "visualType": "abstract",
+    "accent": "rose",
+    "modules": [
+      {
+        "id": "speaking-foundations",
+        "title": "Speaking Foundations",
+        "description": "Prepare a message, organise it clearly, and deliver with purpose.",
+        "lessons": [
+          {
+            "id": "building-a-speech",
+            "title": "Building a Speech",
+            "contentPath": "assets/content/toastmasters/speaking-foundations/building-a-speech.md"
+          }
+        ]
+      },
+      {
+        "id": "delivery-and-feedback",
+        "title": "Delivery and Feedback",
+        "description": "Use vocal and physical delivery, then improve through evaluation.",
+        "lessons": [
+          {
+            "id": "delivery-and-evaluation",
+            "title": "Delivery and Evaluation",
+            "contentPath": "assets/content/toastmasters/delivery-and-feedback/delivery-and-evaluation.md"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pc-building",
+    "title": "PC Building",
+    "shortTitle": "PC Building",
+    "categoryId": "technology-computing",
+    "description": "Plan, assemble, and validate a desktop PC while understanding compatibility, airflow, cable management, and first boot.",
+    "eyebrow": "Hardware workshop",
+    "image": "assets/courses/pc-building/cover.webp",
+    "visualType": "photo",
+    "accent": "pink",
+    "modules": [
+      {
+        "id": "planning-the-build",
+        "title": "Planning the Build",
+        "description": "Translate requirements into a balanced and compatible parts list.",
+        "lessons": [
+          {
+            "id": "planning-a-balanced-build",
+            "title": "Planning a Balanced Build",
+            "contentPath": "assets/content/pc-building/planning-the-build/planning-a-balanced-build.md"
+          }
+        ]
+      },
+      {
+        "id": "assembly-and-first-boot",
+        "title": "Assembly and First Boot",
+        "description": "Prepare the workspace, assemble methodically, and verify the system.",
+        "lessons": [
+          {
+            "id": "safe-assembly",
+            "title": "Safe Assembly",
+            "contentPath": "assets/content/pc-building/assembly-and-first-boot/safe-assembly.md"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pc-components",
+    "title": "PC Components in Detail",
+    "shortTitle": "PC Components",
+    "categoryId": "technology-computing",
+    "description": "Understand what each major PC component does, how performance is measured, and where compatibility matters.",
+    "eyebrow": "Computer hardware",
+    "image": "assets/courses/pc-components/cover.webp",
+    "visualType": "photo",
+    "accent": "pink",
+    "modules": [
+      {
+        "id": "processing-and-memory",
+        "title": "Processing and Memory",
+        "description": "Explore CPUs, GPUs, RAM, and the relationships between them.",
+        "lessons": [
+          {
+            "id": "cpu-gpu-and-ram",
+            "title": "CPU, GPU and RAM",
+            "contentPath": "assets/content/pc-components/processing-and-memory/cpu-gpu-and-ram.md"
+          }
+        ]
+      },
+      {
+        "id": "storage-power-and-cooling",
+        "title": "Storage, Power and Cooling",
+        "description": "Understand storage devices, power supplies, and thermal management.",
+        "lessons": [
+          {
+            "id": "storage-psu-and-thermals",
+            "title": "Storage, PSU and Thermals",
+            "contentPath": "assets/content/pc-components/storage-power-and-cooling/storage-psu-and-thermals.md"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r15-v3-maintenance",
+    "title": "Yamaha R15 V3 Maintenance",
+    "shortTitle": "R15 V3 Maintenance",
+    "categoryId": "automotive",
+    "description": "A practical maintenance guide for the 2020 BS6 Yamaha R15 V3, focused on inspection routines, consumables, and safe ownership.",
+    "eyebrow": "Motorcycle care · 2020 BS6",
+    "image": "assets/courses/r15-v3-maintenance/cover.webp",
+    "visualType": "photo",
+    "accent": "blue",
+    "modules": [
+      {
+        "id": "owner-checks",
+        "title": "Owner Checks",
+        "description": "Build a repeatable inspection routine before and after rides.",
+        "lessons": [
+          {
+            "id": "pre-ride-inspection",
+            "title": "Pre-ride Inspection",
+            "contentPath": "assets/content/r15-v3-maintenance/owner-checks/pre-ride-inspection.md"
+          }
+        ]
+      },
+      {
+        "id": "routine-maintenance",
+        "title": "Routine Maintenance",
+        "description": "Understand chain care, tyres, fluids, and service records.",
+        "lessons": [
+          {
+            "id": "chain-tyres-and-fluids",
+            "title": "Chain, Tyres and Fluids",
+            "contentPath": "assets/content/r15-v3-maintenance/routine-maintenance/chain-tyres-and-fluids.md"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tvs-jupiter-maintenance",
+    "title": "TVS Jupiter 110 Maintenance",
+    "shortTitle": "Jupiter 110 Maintenance",
+    "categoryId": "automotive",
+    "description": "Learn practical inspection and upkeep for the 2026 TVS Jupiter 110 Drum Alloy, with model-specific checks verified against its owner documentation.",
+    "eyebrow": "Scooter care · 2026",
+    "image": "assets/courses/tvs-jupiter-maintenance/cover.webp",
+    "visualType": "photo",
+    "accent": "silver",
+    "modules": [
+      {
+        "id": "daily-inspection",
+        "title": "Daily Inspection",
+        "description": "Check the basic systems that affect safe, reliable everyday riding.",
+        "lessons": [
+          {
+            "id": "daily-safety-checks",
+            "title": "Daily Safety Checks",
+            "contentPath": "assets/content/tvs-jupiter-maintenance/daily-inspection/daily-safety-checks.md"
+          }
+        ]
+      },
+      {
+        "id": "service-basics",
+        "title": "Service Basics",
+        "description": "Understand scheduled service items and how to maintain a useful record.",
+        "lessons": [
+          {
+            "id": "service-schedule-and-records",
+            "title": "Service Schedule and Records",
+            "contentPath": "assets/content/tvs-jupiter-maintenance/service-basics/service-schedule-and-records.md"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "creta-maintenance",
+    "title": "Hyundai Creta SX(O) Maintenance",
+    "shortTitle": "Creta Maintenance",
+    "categoryId": "automotive",
+    "description": "A practical care guide for the 2020 Hyundai Creta SX(O) diesel automatic, covering routine checks, service planning, and ownership records.",
+    "eyebrow": "Car care · 2020 diesel automatic",
+    "image": "assets/courses/creta-maintenance/cover.webp",
+    "visualType": "photo",
+    "accent": "silver",
+    "modules": [
+      {
+        "id": "daily-vehicle-checks",
+        "title": "Daily Vehicle Checks",
+        "description": "Build a simple routine for tyres, lights, fluids, and warning indicators.",
+        "lessons": [
+          {
+            "id": "before-the-drive",
+            "title": "Before the Drive",
+            "contentPath": "assets/content/creta-maintenance/daily-vehicle-checks/before-the-drive.md"
+          }
+        ]
+      },
+      {
+        "id": "planned-maintenance",
+        "title": "Planned Maintenance",
+        "description": "Understand service intervals, records, and when to use a qualified workshop.",
+        "lessons": [
+          {
+            "id": "service-planning",
+            "title": "Service Planning",
+            "contentPath": "assets/content/creta-maintenance/planned-maintenance/service-planning.md"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gym-workouts",
+    "title": "Gym Workouts",
+    "shortTitle": "Gym Workouts",
+    "categoryId": "health-fitness",
+    "description": "Build a sustainable training foundation with movement patterns, training structure, recovery, and progression.",
+    "eyebrow": "Strength & conditioning",
+    "image": "assets/courses/gym-workouts/cover.webp",
+    "visualType": "photo",
+    "accent": "rose",
+    "modules": [
+      {
+        "id": "training-foundations",
+        "title": "Training Foundations",
+        "description": "Understand how to structure a session and build consistent habits.",
+        "lessons": [
+          {
+            "id": "building-a-training-session",
+            "title": "Building a Training Session",
+            "contentPath": "assets/content/gym-workouts/training-foundations/building-a-training-session.md"
+          }
+        ]
+      },
+      {
+        "id": "movement-patterns",
+        "title": "Movement Patterns",
+        "description": "Learn the major movement patterns and how to practise them safely.",
+        "lessons": [
+          {
+            "id": "squat-hinge-push-pull",
+            "title": "Squat, Hinge, Push and Pull",
+            "contentPath": "assets/content/gym-workouts/movement-patterns/squat-hinge-push-pull.md"
+          }
+        ]
+      }
+    ]
+  }
+]
