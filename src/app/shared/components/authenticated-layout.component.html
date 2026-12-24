@@ -10,7 +10,8 @@
     <div class="profile-wrap" *ngIf="auth.currentUser() as user">
       <button class="profile-trigger" (click)="profileOpen = !profileOpen" [attr.aria-expanded]="profileOpen">
         <span class="avatar">{{ user.firstName.charAt(0) }}{{ user.lastName.charAt(0) }}</span>
-        <span class="profile-name">{{ user.firstName }}</span><span class="chevron">⌄</span>
+        <span class="profile-name">{{ user.firstName }}</span>
+        <svg class="chevron" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3 3.5-3" /></svg>
       </button>
       <div class="profile-menu" *ngIf="profileOpen">
         <strong>{{ user.firstName }} {{ user.lastName }}</strong><span>{{ user.role }}</span>
