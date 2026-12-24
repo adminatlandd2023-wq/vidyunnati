@@ -27,3 +27,5 @@ Progress can mean adding a small amount of load, performing another repetition, 
 
 > [!WARNING]
 > Stop if an exercise causes sharp pain, dizziness, chest pain, or unusual shortness of breath. Seek appropriate medical advice before starting or changing exercise when a health condition or injury may affect training.
+
+**Further reading:** [ACSM resistance training guidance](https://acsm.org/resistance-training-guidelines-update-2026/). Reviewed 25 December 2026.

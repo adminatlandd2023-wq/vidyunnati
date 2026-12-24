@@ -1,0 +1,15 @@
+# FPGA, ASIC and the Flexibility Tradeoff
+
+**Outcome:** Compare reconfigurable and fixed-function hardware.
+
+An FPGA contains configurable logic that can be wired into different circuits after manufacture. An ASIC is fabricated for a particular design. An FPGA can speed development and serve changing requirements, while a mature ASIC may provide better efficiency or unit economics at high volume. Neither is automatically best for every task.
+
+## Apply the idea
+
+Consider development cost, production quantity, power, performance, latency, and how often the algorithm changes. A proof of concept on an FPGA can test a hardware design before the expense of custom fabrication.
+
+## Try it
+
+If a protocol changes frequently, which technology preserves more flexibility and why?
+
+**Source:** [Further reading](https://www.amd.com/en/products/adaptive-socs-and-fpgas/what-is-an-fpga.html). Reviewed 25 December 2026.

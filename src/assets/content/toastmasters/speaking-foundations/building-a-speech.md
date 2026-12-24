@@ -33,3 +33,5 @@ Practise aloud, not only in your head. Time the talk, listen for unclear transit
 
 > [!TIP]
 > Write the one-sentence message first. If the speech cannot be summarised clearly, its structure probably needs more work.
+
+**Further reading:** [Toastmasters public speaking tips](https://www.toastmasters.org/resources/public-speaking-tips/How-to-Write-and-Deliver-a-Speech). Reviewed 25 December 2026.

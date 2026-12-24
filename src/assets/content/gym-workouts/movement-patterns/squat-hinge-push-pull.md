@@ -32,3 +32,5 @@ Start with a version that allows controlled movement and stable technique. Adjus
 ## Progress with consistency
 
 Repeat a movement long enough to learn it. Increase difficulty gradually when technique is stable and recovery is adequate. A qualified coach can help assess technique and choose appropriate variations.
+
+**Further reading:** [ACE exercise library](https://www.acefitness.org/resources/everyone/exercise-library/). Reviewed 25 December 2026.

@@ -1,0 +1,15 @@
+# Troubleshoot One Variable at a Time
+
+**Outcome:** Separate power, display, memory, storage, and software faults.
+
+Start by naming the symptom precisely: no power, no POST, no display, no boot device, intermittent crash, or poor performance. Record when it began and what changed. A diagnostic LED, firmware status, or event log is evidence; an assumption based on a single symptom is not. Work from reversible, low-risk checks to more invasive ones.
+
+## Apply the idea
+
+For a no-display build, check monitor input, output port, GPU seating and power, memory slots, and firmware diagnostic indicators in the maker?s sequence. If a replacement part is needed, swap only one compatible part at a time. Keep warranty procedures in mind rather than opening sealed hardware.
+
+## Try it
+
+Write a two-step hypothesis for a system that powers on but never reaches a display.
+
+**Source:** [Manufacturer or standards guidance](https://www.intel.com/content/www/us/en/support/articles/000021605/processors.html). Reviewed 25 December 2026.

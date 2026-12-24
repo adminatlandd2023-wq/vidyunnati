@@ -1,0 +1,9 @@
+# Understand Warning Lights
+
+Watch the instrument cluster at startup and after moving. Consult the manual for each symbol and its prescribed response. A brake, oil pressure, charging or overheating warning may require stopping safely and professional help. Do not clear or ignore a warning merely because the car still drives. Record the conditions when it appeared for the workshop.
+
+## Five-minute check
+
+Add one observation or due item to your vehicle log.
+
+Source: [Official Hyundai Creta owner manual, Sep 2020?Jan 2024](https://www.hyundai.com/content/dam/hyundai/in/en/data/connect-to-service/owners-manual/new/Cretasep2020-Jan2024.pdf). Confirm details for your VIN and service booklet with an authorized Hyundai centre.

@@ -1,0 +1,15 @@
+# Single-Leg Work
+
+**Outcome:** Use a stable variation to train each leg.
+
+Step-ups, split squats, and supported lunges place more work on one leg at a time. Balance can limit the movement before strength does. Begin with a low step or use a support; increase difficulty after the same range and control are repeatable.
+
+## In practice
+
+For a step-up, place the whole foot on a low platform and stand without pushing strongly from the trailing foot. Step down slowly.
+
+## Try it
+
+Try two low step-ups per side while holding a stable rail. Compare control between sides.
+
+**Source:** [ACE Exercise Library](https://www.acefitness.org/resources/everyone/exercise-library/). Reviewed 25 December 2026.

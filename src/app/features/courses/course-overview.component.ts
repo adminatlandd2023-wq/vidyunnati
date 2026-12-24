@@ -46,8 +46,12 @@ export class CourseOverviewComponent implements OnInit {
     const last = this.progress.lastVisited(username, this.course.id);
     const firstModule = this.course.modules[0];
     const firstLesson = firstModule?.lessons[0];
-    const targetModule = last ? this.course.modules.find((module) => module.id === last.moduleId) : firstModule;
-    const targetLesson = last && targetModule ? targetModule.lessons.find((lesson) => lesson.id === last.lessonId) : firstLesson;
+    const targetModule = last
+      ? this.course.modules.find((module) => module.lessons.some((lesson) => lesson.id === last.lessonId)) ?? firstModule
+      : firstModule;
+    const targetLesson = last
+      ? targetModule?.lessons.find((lesson) => lesson.id === last.lessonId) ?? firstLesson
+      : firstLesson;
     if (targetModule && targetLesson) void this.router.navigate(['/courses', this.course.id, targetModule.id, targetLesson.id]);
   }
 }

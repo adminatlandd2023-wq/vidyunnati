@@ -26,3 +26,5 @@ Constructive evaluation identifies a specific behaviour, explains its effect, an
 ## Practise with one focus
 
 For the next speech, choose one delivery behaviour to practise deliberately. Review the recording or ask for feedback on that specific behaviour before adding another focus.
+
+**Further reading:** [Toastmasters evaluation advice](https://toastmasters.org/Magazine/Magazine%20Issues/2018/July2018/Sidebars/Evaluate%20Effectively). Reviewed 25 December 2026.

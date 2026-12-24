@@ -1,0 +1,17 @@
+# Introduce a Speaker
+
+**Outcome:** Make the next speaker feel welcome.
+
+## The idea
+
+Say the speaker?s name clearly, give the speech title or purpose, and invite the audience?s attention. Avoid summarizing the speech or telling its punch line. A smooth handoff leaves the speaker ready to begin.
+
+## In practice
+
+?Our next speaker will explore a lesson from a difficult project. Please welcome Maya and ?The Second Draft.??
+
+## Try it
+
+Practice a concise introduction without reading a full biography.
+
+**Further reading:** [Toastmasters club meeting roles](https://www.toastmasters.org/membership/club-meeting-roles). Reviewed 25 December 2026.

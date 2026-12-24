@@ -438,7 +438,7 @@
     "title": "C#",
     "shortTitle": "C#",
     "categoryId": "technology-computing",
-    "description": "Learn the C# language from types and control flow to object-oriented design and practical application structure.",
+    "description": "Learn C# in focused five-minute lessons across Beginner, Intermediate, and Advanced sections, from syntax and types to asynchronous code, APIs, testing, and architecture.",
     "eyebrow": ".NET development",
     "image": "assets/courses/csharp/cover.webp",
     "visualType": "abstract",
@@ -446,25 +446,287 @@
     "modules": [
       {
         "id": "language-basics",
-        "title": "Language Basics",
-        "description": "Build a reliable foundation in syntax, types, and control flow.",
+        "title": "Beginner",
+        "description": "Write and reason about your first C# programs.",
         "lessons": [
           {
-            "id": "types-and-variables",
             "title": "Types and Variables",
+            "id": "types-and-variables",
             "contentPath": "assets/content/csharp/language-basics/types-and-variables.md"
+          },
+          {
+            "title": "Install the SDK and Create a Project",
+            "id": "sdk-and-first-project",
+            "contentPath": "assets/content/csharp/language-basics/sdk-and-first-project.md"
+          },
+          {
+            "title": "Read a Console Program",
+            "id": "program-flow",
+            "contentPath": "assets/content/csharp/language-basics/program-flow.md"
+          },
+          {
+            "title": "Expressions and Operators",
+            "id": "expressions-and-operators",
+            "contentPath": "assets/content/csharp/language-basics/expressions-and-operators.md"
+          },
+          {
+            "title": "Strings and Interpolation",
+            "id": "strings-and-interpolation",
+            "contentPath": "assets/content/csharp/language-basics/strings-and-interpolation.md"
+          },
+          {
+            "title": "Convert User Input Safely",
+            "id": "parse-user-input",
+            "contentPath": "assets/content/csharp/language-basics/parse-user-input.md"
+          },
+          {
+            "title": "Choose with if and else",
+            "id": "conditions",
+            "contentPath": "assets/content/csharp/language-basics/conditions.md"
+          },
+          {
+            "title": "Use switch for Clear Alternatives",
+            "id": "switch-patterns",
+            "contentPath": "assets/content/csharp/language-basics/switch-patterns.md"
+          },
+          {
+            "title": "Repeat Work with Loops",
+            "id": "loops",
+            "contentPath": "assets/content/csharp/language-basics/loops.md"
+          },
+          {
+            "title": "Arrays and Lists",
+            "id": "arrays-and-lists",
+            "contentPath": "assets/content/csharp/language-basics/arrays-and-lists.md"
+          },
+          {
+            "title": "Extract a Method",
+            "id": "methods-and-parameters",
+            "contentPath": "assets/content/csharp/language-basics/methods-and-parameters.md"
+          },
+          {
+            "title": "Represent Missing Values",
+            "id": "nullable-values",
+            "contentPath": "assets/content/csharp/language-basics/nullable-values.md"
+          },
+          {
+            "title": "Handle Failure at the Right Boundary",
+            "id": "exceptions",
+            "contentPath": "assets/content/csharp/language-basics/exceptions.md"
+          },
+          {
+            "title": "Read a Small File Safely",
+            "id": "files-and-paths",
+            "contentPath": "assets/content/csharp/language-basics/files-and-paths.md"
+          },
+          {
+            "title": "Beginner Checkpoint",
+            "id": "beginner-checkpoint",
+            "contentPath": "assets/content/csharp/language-basics/beginner-checkpoint.md"
           }
         ]
       },
       {
         "id": "object-oriented-programming",
-        "title": "Object-Oriented Programming",
-        "description": "Organise behaviour and data using classes and objects.",
+        "title": "Intermediate",
+        "description": "Use objects, collections, asynchronous code, and tests in practical applications.",
         "lessons": [
           {
-            "id": "classes-and-objects",
             "title": "Classes and Objects",
+            "id": "classes-and-objects",
             "contentPath": "assets/content/csharp/object-oriented-programming/classes-and-objects.md"
+          },
+          {
+            "title": "Properties and Invariants",
+            "id": "properties-and-invariants",
+            "contentPath": "assets/content/csharp/object-oriented-programming/properties-and-invariants.md"
+          },
+          {
+            "title": "Records and Value Equality",
+            "id": "records-and-value-equality",
+            "contentPath": "assets/content/csharp/object-oriented-programming/records-and-value-equality.md"
+          },
+          {
+            "title": "Inheritance or Composition",
+            "id": "inheritance-and-composition",
+            "contentPath": "assets/content/csharp/object-oriented-programming/inheritance-and-composition.md"
+          },
+          {
+            "title": "Interfaces as Contracts",
+            "id": "interfaces-and-contracts",
+            "contentPath": "assets/content/csharp/object-oriented-programming/interfaces-and-contracts.md"
+          },
+          {
+            "title": "Pass Behavior and Publish Events",
+            "id": "delegates-and-events",
+            "contentPath": "assets/content/csharp/object-oriented-programming/delegates-and-events.md"
+          },
+          {
+            "title": "Reuse Logic with Generics",
+            "id": "generics",
+            "contentPath": "assets/content/csharp/object-oriented-programming/generics.md"
+          },
+          {
+            "title": "Choose a Collection by Access Pattern",
+            "id": "dictionaries-and-sets",
+            "contentPath": "assets/content/csharp/object-oriented-programming/dictionaries-and-sets.md"
+          },
+          {
+            "title": "Filter and Project with LINQ",
+            "id": "linq-filter-project",
+            "contentPath": "assets/content/csharp/object-oriented-programming/linq-filter-project.md"
+          },
+          {
+            "title": "Group and Aggregate",
+            "id": "linq-group-aggregate",
+            "contentPath": "assets/content/csharp/object-oriented-programming/linq-group-aggregate.md"
+          },
+          {
+            "title": "Nullable Reference Flow",
+            "id": "nullable-reference-flow",
+            "contentPath": "assets/content/csharp/object-oriented-programming/nullable-reference-flow.md"
+          },
+          {
+            "title": "Await Asynchronous Work",
+            "id": "async-await",
+            "contentPath": "assets/content/csharp/object-oriented-programming/async-await.md"
+          },
+          {
+            "title": "Cooperate with Cancellation",
+            "id": "cancellation",
+            "contentPath": "assets/content/csharp/object-oriented-programming/cancellation.md"
+          },
+          {
+            "title": "Dispose Owned Resources",
+            "id": "resource-lifetimes",
+            "contentPath": "assets/content/csharp/object-oriented-programming/resource-lifetimes.md"
+          },
+          {
+            "title": "Read and Write JSON",
+            "id": "json-serialization",
+            "contentPath": "assets/content/csharp/object-oriented-programming/json-serialization.md"
+          },
+          {
+            "title": "Call an HTTP API Safely",
+            "id": "httpclient",
+            "contentPath": "assets/content/csharp/object-oriented-programming/httpclient.md"
+          },
+          {
+            "title": "Dependency Injection at the Boundary",
+            "id": "dependency-injection",
+            "contentPath": "assets/content/csharp/object-oriented-programming/dependency-injection.md"
+          },
+          {
+            "title": "Test a Rule without Infrastructure",
+            "id": "unit-tests",
+            "contentPath": "assets/content/csharp/object-oriented-programming/unit-tests.md"
+          },
+          {
+            "title": "Intermediate Checkpoint",
+            "id": "intermediate-checkpoint",
+            "contentPath": "assets/content/csharp/object-oriented-programming/intermediate-checkpoint.md"
+          }
+        ]
+      },
+      {
+        "id": "advanced",
+        "title": "Advanced",
+        "description": "Design reliable, maintainable applications and diagnose production behavior.",
+        "lessons": [
+          {
+            "title": "Draw Application Boundaries",
+            "id": "architecture-boundaries",
+            "contentPath": "assets/content/csharp/advanced/architecture-boundaries.md"
+          },
+          {
+            "title": "Expose a Small HTTP Endpoint",
+            "id": "http-endpoints",
+            "contentPath": "assets/content/csharp/advanced/http-endpoints.md"
+          },
+          {
+            "title": "Query Data with EF Core",
+            "id": "ef-core-queries",
+            "contentPath": "assets/content/csharp/advanced/ef-core-queries.md"
+          },
+          {
+            "title": "Run Independent I/O Concurrently",
+            "id": "concurrent-io",
+            "contentPath": "assets/content/csharp/advanced/concurrent-io.md"
+          },
+          {
+            "title": "Process Results as They Arrive",
+            "id": "async-streams",
+            "contentPath": "assets/content/csharp/advanced/async-streams.md"
+          },
+          {
+            "title": "Queue Work with Channels",
+            "id": "channels-and-backpressure",
+            "contentPath": "assets/content/csharp/advanced/channels-and-backpressure.md"
+          },
+          {
+            "title": "Understand Allocation and Garbage Collection",
+            "id": "memory-and-gc",
+            "contentPath": "assets/content/csharp/advanced/memory-and-gc.md"
+          },
+          {
+            "title": "Use Span for Measured Hot Paths",
+            "id": "span-and-memory",
+            "contentPath": "assets/content/csharp/advanced/span-and-memory.md"
+          },
+          {
+            "title": "Profile before Optimizing",
+            "id": "profiles-and-benchmarks",
+            "contentPath": "assets/content/csharp/advanced/profiles-and-benchmarks.md"
+          },
+          {
+            "title": "Validate at the Trust Boundary",
+            "id": "input-validation",
+            "contentPath": "assets/content/csharp/advanced/input-validation.md"
+          },
+          {
+            "title": "Enforce Authorization on the Server",
+            "id": "authorization",
+            "contentPath": "assets/content/csharp/advanced/authorization.md"
+          },
+          {
+            "title": "Keep Secrets out of Source",
+            "id": "secrets-and-configuration",
+            "contentPath": "assets/content/csharp/advanced/secrets-and-configuration.md"
+          },
+          {
+            "title": "Keep Multi-Step Updates Consistent",
+            "id": "database-transactions",
+            "contentPath": "assets/content/csharp/advanced/database-transactions.md"
+          },
+          {
+            "title": "Test the Real Boundary",
+            "id": "integration-tests",
+            "contentPath": "assets/content/csharp/advanced/integration-tests.md"
+          },
+          {
+            "title": "Log Outcomes, Not Secrets",
+            "id": "observability",
+            "contentPath": "assets/content/csharp/advanced/observability.md"
+          },
+          {
+            "title": "Publish for the Target Runtime",
+            "id": "publish-and-runtime",
+            "contentPath": "assets/content/csharp/advanced/publish-and-runtime.md"
+          },
+          {
+            "title": "Evaluate Trimming and Native AOT",
+            "id": "trimming-aot",
+            "contentPath": "assets/content/csharp/advanced/trimming-aot.md"
+          },
+          {
+            "title": "Plan an Upgrade",
+            "id": "upgrade-and-compatibility",
+            "contentPath": "assets/content/csharp/advanced/upgrade-and-compatibility.md"
+          },
+          {
+            "title": "Capstone: One Learning Hub Slice",
+            "id": "capstone-slice",
+            "contentPath": "assets/content/csharp/advanced/capstone-slice.md"
           }
         ]
       }
@@ -475,7 +737,7 @@
     "title": "Toastmasters",
     "shortTitle": "Toastmasters",
     "categoryId": "communication-leadership",
-    "description": "Develop confident speaking, structured storytelling, active listening, and constructive evaluation through deliberate practice.",
+    "description": "Practice speaking, feedback, impromptu answers, meeting leadership, and advanced presentations in focused five-minute lessons.",
     "eyebrow": "Communication & leadership",
     "image": "assets/courses/toastmasters/cover.webp",
     "visualType": "abstract",
@@ -484,24 +746,360 @@
       {
         "id": "speaking-foundations",
         "title": "Speaking Foundations",
-        "description": "Prepare a message, organise it clearly, and deliver with purpose.",
+        "description": "Plan, structure, rehearse, and time a clear short speech for a specific audience.",
         "lessons": [
           {
             "id": "building-a-speech",
             "title": "Building a Speech",
             "contentPath": "assets/content/toastmasters/speaking-foundations/building-a-speech.md"
+          },
+          {
+            "id": "choose-one-audience",
+            "title": "Choose One Audience",
+            "contentPath": "assets/content/toastmasters/speaking-foundations/choose-one-audience.md"
+          },
+          {
+            "id": "find-a-focused-topic",
+            "title": "Find a Focused Topic",
+            "contentPath": "assets/content/toastmasters/speaking-foundations/find-a-focused-topic.md"
+          },
+          {
+            "id": "define-your-message",
+            "title": "Define Your Main Message",
+            "contentPath": "assets/content/toastmasters/speaking-foundations/define-your-message.md"
+          },
+          {
+            "id": "choose-a-purpose",
+            "title": "Choose a Speaking Purpose",
+            "contentPath": "assets/content/toastmasters/speaking-foundations/choose-a-purpose.md"
+          },
+          {
+            "id": "outline-three-moves",
+            "title": "Outline Three Moves",
+            "contentPath": "assets/content/toastmasters/speaking-foundations/outline-three-moves.md"
+          },
+          {
+            "id": "write-an-opening",
+            "title": "Write an Opening",
+            "contentPath": "assets/content/toastmasters/speaking-foundations/write-an-opening.md"
+          },
+          {
+            "id": "use-a-concrete-example",
+            "title": "Use a Concrete Example",
+            "contentPath": "assets/content/toastmasters/speaking-foundations/use-a-concrete-example.md"
+          },
+          {
+            "id": "explain-with-analogy",
+            "title": "Explain With Analogy",
+            "contentPath": "assets/content/toastmasters/speaking-foundations/explain-with-analogy.md"
+          },
+          {
+            "id": "make-transitions-clear",
+            "title": "Make Transitions Clear",
+            "contentPath": "assets/content/toastmasters/speaking-foundations/make-transitions-clear.md"
+          },
+          {
+            "id": "finish-with-purpose",
+            "title": "Finish With Purpose",
+            "contentPath": "assets/content/toastmasters/speaking-foundations/finish-with-purpose.md"
+          },
+          {
+            "id": "edit-for-the-ear",
+            "title": "Edit for the Ear",
+            "contentPath": "assets/content/toastmasters/speaking-foundations/edit-for-the-ear.md"
+          },
+          {
+            "id": "rehearse-in-stages",
+            "title": "Rehearse in Stages",
+            "contentPath": "assets/content/toastmasters/speaking-foundations/rehearse-in-stages.md"
+          },
+          {
+            "id": "time-your-speech",
+            "title": "Time Your Speech",
+            "contentPath": "assets/content/toastmasters/speaking-foundations/time-your-speech.md"
+          },
+          {
+            "id": "manage-speaking-nerves",
+            "title": "Manage Speaking Nerves",
+            "contentPath": "assets/content/toastmasters/speaking-foundations/manage-speaking-nerves.md"
+          },
+          {
+            "id": "use-visual-aids",
+            "title": "Use Visual Aids",
+            "contentPath": "assets/content/toastmasters/speaking-foundations/use-visual-aids.md"
           }
         ]
       },
       {
         "id": "delivery-and-feedback",
         "title": "Delivery and Feedback",
-        "description": "Use vocal and physical delivery, then improve through evaluation.",
+        "description": "Use voice and physical delivery deliberately, then give and use specific feedback.",
         "lessons": [
           {
             "id": "delivery-and-evaluation",
             "title": "Delivery and Evaluation",
             "contentPath": "assets/content/toastmasters/delivery-and-feedback/delivery-and-evaluation.md"
+          },
+          {
+            "id": "speak-at-a-useful-pace",
+            "title": "Speak at a Useful Pace",
+            "contentPath": "assets/content/toastmasters/delivery-and-feedback/speak-at-a-useful-pace.md"
+          },
+          {
+            "id": "use-deliberate-pauses",
+            "title": "Use Deliberate Pauses",
+            "contentPath": "assets/content/toastmasters/delivery-and-feedback/use-deliberate-pauses.md"
+          },
+          {
+            "id": "make-your-voice-clear",
+            "title": "Make Your Voice Clear",
+            "contentPath": "assets/content/toastmasters/delivery-and-feedback/make-your-voice-clear.md"
+          },
+          {
+            "id": "stand-with-purpose",
+            "title": "Stand With Purpose",
+            "contentPath": "assets/content/toastmasters/delivery-and-feedback/stand-with-purpose.md"
+          },
+          {
+            "id": "gesture-for-meaning",
+            "title": "Gesture for Meaning",
+            "contentPath": "assets/content/toastmasters/delivery-and-feedback/gesture-for-meaning.md"
+          },
+          {
+            "id": "make-eye-contact",
+            "title": "Make Eye Contact",
+            "contentPath": "assets/content/toastmasters/delivery-and-feedback/make-eye-contact.md"
+          },
+          {
+            "id": "read-the-room",
+            "title": "Read the Room",
+            "contentPath": "assets/content/toastmasters/delivery-and-feedback/read-the-room.md"
+          },
+          {
+            "id": "recover-after-a-slip",
+            "title": "Recover After a Slip",
+            "contentPath": "assets/content/toastmasters/delivery-and-feedback/recover-after-a-slip.md"
+          },
+          {
+            "id": "listen-before-evaluating",
+            "title": "Listen Before Evaluating",
+            "contentPath": "assets/content/toastmasters/delivery-and-feedback/listen-before-evaluating.md"
+          },
+          {
+            "id": "give-specific-praise",
+            "title": "Give Specific Praise",
+            "contentPath": "assets/content/toastmasters/delivery-and-feedback/give-specific-praise.md"
+          },
+          {
+            "id": "offer-one-next-step",
+            "title": "Offer One Next Step",
+            "contentPath": "assets/content/toastmasters/delivery-and-feedback/offer-one-next-step.md"
+          },
+          {
+            "id": "ask-for-feedback",
+            "title": "Ask for Feedback",
+            "contentPath": "assets/content/toastmasters/delivery-and-feedback/ask-for-feedback.md"
+          },
+          {
+            "id": "use-recordings-well",
+            "title": "Use Recordings Well",
+            "contentPath": "assets/content/toastmasters/delivery-and-feedback/use-recordings-well.md"
+          },
+          {
+            "id": "evaluate-online-speaking",
+            "title": "Evaluate Online Speaking",
+            "contentPath": "assets/content/toastmasters/delivery-and-feedback/evaluate-online-speaking.md"
+          }
+        ]
+      },
+      {
+        "id": "impromptu-speaking",
+        "title": "Impromptu Speaking",
+        "description": "Answer unexpected prompts with a clear point, compact structure, and purposeful close.",
+        "lessons": [
+          {
+            "id": "pause-before-answering",
+            "title": "Pause Before Answering",
+            "contentPath": "assets/content/toastmasters/impromptu-speaking/pause-before-answering.md"
+          },
+          {
+            "id": "answer-the-question",
+            "title": "Answer the Question",
+            "contentPath": "assets/content/toastmasters/impromptu-speaking/answer-the-question.md"
+          },
+          {
+            "id": "use-point-reason-example",
+            "title": "Use Point Reason Example",
+            "contentPath": "assets/content/toastmasters/impromptu-speaking/use-point-reason-example.md"
+          },
+          {
+            "id": "tell-a-mini-story",
+            "title": "Tell a Mini Story",
+            "contentPath": "assets/content/toastmasters/impromptu-speaking/tell-a-mini-story.md"
+          },
+          {
+            "id": "compare-two-options",
+            "title": "Compare Two Options",
+            "contentPath": "assets/content/toastmasters/impromptu-speaking/compare-two-options.md"
+          },
+          {
+            "id": "use-past-present-future",
+            "title": "Use Past Present Future",
+            "contentPath": "assets/content/toastmasters/impromptu-speaking/use-past-present-future.md"
+          },
+          {
+            "id": "bridge-an-unfamiliar-prompt",
+            "title": "Bridge an Unfamiliar Prompt",
+            "contentPath": "assets/content/toastmasters/impromptu-speaking/bridge-an-unfamiliar-prompt.md"
+          },
+          {
+            "id": "handle-surprise",
+            "title": "Handle a Surprising Prompt",
+            "contentPath": "assets/content/toastmasters/impromptu-speaking/handle-surprise.md"
+          },
+          {
+            "id": "close-an-impromptu-answer",
+            "title": "Close an Impromptu Answer",
+            "contentPath": "assets/content/toastmasters/impromptu-speaking/close-an-impromptu-answer.md"
+          },
+          {
+            "id": "practice-with-constraints",
+            "title": "Practice With Constraints",
+            "contentPath": "assets/content/toastmasters/impromptu-speaking/practice-with-constraints.md"
+          },
+          {
+            "id": "listen-as-a-table-topics-speaker",
+            "title": "Listen as a Table Topics Speaker",
+            "contentPath": "assets/content/toastmasters/impromptu-speaking/listen-as-a-table-topics-speaker.md"
+          }
+        ]
+      },
+      {
+        "id": "meeting-leadership",
+        "title": "Meeting Leadership",
+        "description": "Run meeting roles, manage handoffs and timing, evaluate, and mentor with clarity.",
+        "lessons": [
+          {
+            "id": "understand-meeting-flow",
+            "title": "Understand Meeting Flow",
+            "contentPath": "assets/content/toastmasters/meeting-leadership/understand-meeting-flow.md"
+          },
+          {
+            "id": "prepare-as-meeting-host",
+            "title": "Prepare as Meeting Host",
+            "contentPath": "assets/content/toastmasters/meeting-leadership/prepare-as-meeting-host.md"
+          },
+          {
+            "id": "introduce-a-speaker",
+            "title": "Introduce a Speaker",
+            "contentPath": "assets/content/toastmasters/meeting-leadership/introduce-a-speaker.md"
+          },
+          {
+            "id": "manage-time-signals",
+            "title": "Manage Time Signals",
+            "contentPath": "assets/content/toastmasters/meeting-leadership/manage-time-signals.md"
+          },
+          {
+            "id": "lead-impromptu-round",
+            "title": "Lead an Impromptu Round",
+            "contentPath": "assets/content/toastmasters/meeting-leadership/lead-impromptu-round.md"
+          },
+          {
+            "id": "serve-as-evaluator",
+            "title": "Serve as Evaluator",
+            "contentPath": "assets/content/toastmasters/meeting-leadership/serve-as-evaluator.md"
+          },
+          {
+            "id": "observe-language",
+            "title": "Observe Language",
+            "contentPath": "assets/content/toastmasters/meeting-leadership/observe-language.md"
+          },
+          {
+            "id": "track-filler-words",
+            "title": "Track Filler Words",
+            "contentPath": "assets/content/toastmasters/meeting-leadership/track-filler-words.md"
+          },
+          {
+            "id": "give-a-general-evaluation",
+            "title": "Give a General Evaluation",
+            "contentPath": "assets/content/toastmasters/meeting-leadership/give-a-general-evaluation.md"
+          },
+          {
+            "id": "chair-a-short-discussion",
+            "title": "Chair a Short Discussion",
+            "contentPath": "assets/content/toastmasters/meeting-leadership/chair-a-short-discussion.md"
+          },
+          {
+            "id": "handle-agenda-changes",
+            "title": "Handle Agenda Changes",
+            "contentPath": "assets/content/toastmasters/meeting-leadership/handle-agenda-changes.md"
+          },
+          {
+            "id": "mentor-a-new-member",
+            "title": "Mentor a New Member",
+            "contentPath": "assets/content/toastmasters/meeting-leadership/mentor-a-new-member.md"
+          }
+        ]
+      },
+      {
+        "id": "advanced-speaking",
+        "title": "Advanced Speaking",
+        "description": "Persuade, handle questions, adapt to audiences, teach, moderate, and plan a speaking challenge.",
+        "lessons": [
+          {
+            "id": "persuade-with-a-claim",
+            "title": "Persuade With a Claim",
+            "contentPath": "assets/content/toastmasters/advanced-speaking/persuade-with-a-claim.md"
+          },
+          {
+            "id": "support-a-claim",
+            "title": "Support a Claim",
+            "contentPath": "assets/content/toastmasters/advanced-speaking/support-a-claim.md"
+          },
+          {
+            "id": "handle-questions",
+            "title": "Handle Audience Questions",
+            "contentPath": "assets/content/toastmasters/advanced-speaking/handle-questions.md"
+          },
+          {
+            "id": "adapt-to-different-audiences",
+            "title": "Adapt to Different Audiences",
+            "contentPath": "assets/content/toastmasters/advanced-speaking/adapt-to-different-audiences.md"
+          },
+          {
+            "id": "tell-stories-ethically",
+            "title": "Tell Stories Ethically",
+            "contentPath": "assets/content/toastmasters/advanced-speaking/tell-stories-ethically.md"
+          },
+          {
+            "id": "use-humor-with-care",
+            "title": "Use Humor With Care",
+            "contentPath": "assets/content/toastmasters/advanced-speaking/use-humor-with-care.md"
+          },
+          {
+            "id": "design-a-workshop",
+            "title": "Design a Mini Workshop",
+            "contentPath": "assets/content/toastmasters/advanced-speaking/design-a-workshop.md"
+          },
+          {
+            "id": "lead-a-panel",
+            "title": "Lead a Panel",
+            "contentPath": "assets/content/toastmasters/advanced-speaking/lead-a-panel.md"
+          },
+          {
+            "id": "speak-in-a-crisis",
+            "title": "Speak in a Difficult Moment",
+            "contentPath": "assets/content/toastmasters/advanced-speaking/speak-in-a-crisis.md"
+          },
+          {
+            "id": "build-a-speaking-portfolio",
+            "title": "Build a Speaking Portfolio",
+            "contentPath": "assets/content/toastmasters/advanced-speaking/build-a-speaking-portfolio.md"
+          },
+          {
+            "id": "plan-your-next-challenge",
+            "title": "Plan Your Next Challenge",
+            "contentPath": "assets/content/toastmasters/advanced-speaking/plan-your-next-challenge.md"
           }
         ]
       }
@@ -512,33 +1110,170 @@
     "title": "PC Building",
     "shortTitle": "PC Building",
     "categoryId": "technology-computing",
-    "description": "Plan, assemble, and validate a desktop PC while understanding compatibility, airflow, cable management, and first boot.",
+    "description": "Build a PC through short Beginner, Intermediate, and Advanced lessons, from planning and compatibility to assembly, validation, and recovery.",
     "eyebrow": "Hardware workshop",
     "image": "assets/courses/pc-building/cover.webp",
     "visualType": "photo",
     "accent": "pink",
     "modules": [
       {
-        "id": "planning-the-build",
-        "title": "Planning the Build",
-        "description": "Translate requirements into a balanced and compatible parts list.",
+        "id": "beginner",
+        "title": "Beginner",
+        "description": "Define PC workloads and budget, read compatibility evidence, and prepare safe tools and a viable parts list.",
         "lessons": [
           {
             "id": "planning-a-balanced-build",
             "title": "Planning a Balanced Build",
             "contentPath": "assets/content/pc-building/planning-the-build/planning-a-balanced-build.md"
+          },
+          {
+            "id": "workload-first",
+            "title": "Workload Before Parts",
+            "contentPath": "assets/content/pc-building/beginner/workload-first.md"
+          },
+          {
+            "id": "budget-and-upgrade-horizon",
+            "title": "Budget and Upgrade Horizon",
+            "contentPath": "assets/content/pc-building/beginner/budget-and-upgrade-horizon.md"
+          },
+          {
+            "id": "parts-list-evidence",
+            "title": "Build a Verified Parts List",
+            "contentPath": "assets/content/pc-building/beginner/parts-list-evidence.md"
+          },
+          {
+            "id": "cpu-board-socket",
+            "title": "CPU and Motherboard Fit",
+            "contentPath": "assets/content/pc-building/beginner/cpu-board-socket.md"
+          },
+          {
+            "id": "memory-fit",
+            "title": "Choose a Compatible Memory Kit",
+            "contentPath": "assets/content/pc-building/beginner/memory-fit.md"
+          },
+          {
+            "id": "case-clearances",
+            "title": "Case Size and Clearance",
+            "contentPath": "assets/content/pc-building/beginner/case-clearances.md"
+          },
+          {
+            "id": "power-plan",
+            "title": "Power Supply Plan",
+            "contentPath": "assets/content/pc-building/beginner/power-plan.md"
+          },
+          {
+            "id": "tools-and-esd",
+            "title": "Tools, Workspace, and ESD",
+            "contentPath": "assets/content/pc-building/beginner/tools-and-esd.md"
+          },
+          {
+            "id": "beginner-build-checkpoint",
+            "title": "Beginner Parts Checkpoint",
+            "contentPath": "assets/content/pc-building/beginner/beginner-build-checkpoint.md"
           }
         ]
       },
       {
-        "id": "assembly-and-first-boot",
-        "title": "Assembly and First Boot",
-        "description": "Prepare the workspace, assemble methodically, and verify the system.",
+        "id": "intermediate",
+        "title": "Intermediate",
+        "description": "Install components safely, connect power and I/O, and reach a verified first boot.",
         "lessons": [
           {
             "id": "safe-assembly",
             "title": "Safe Assembly",
             "contentPath": "assets/content/pc-building/assembly-and-first-boot/safe-assembly.md"
+          },
+          {
+            "id": "board-preparation",
+            "title": "Prepare the Motherboard",
+            "contentPath": "assets/content/pc-building/intermediate/board-preparation.md"
+          },
+          {
+            "id": "install-cpu",
+            "title": "Install the CPU Carefully",
+            "contentPath": "assets/content/pc-building/intermediate/install-cpu.md"
+          },
+          {
+            "id": "install-memory",
+            "title": "Seat the Memory Kit",
+            "contentPath": "assets/content/pc-building/intermediate/install-memory.md"
+          },
+          {
+            "id": "m2-and-sata",
+            "title": "Install Storage Without Guessing",
+            "contentPath": "assets/content/pc-building/intermediate/m2-and-sata.md"
+          },
+          {
+            "id": "cooler-and-thermal-interface",
+            "title": "Mount the CPU Cooler",
+            "contentPath": "assets/content/pc-building/intermediate/cooler-and-thermal-interface.md"
+          },
+          {
+            "id": "case-power-and-front-panel",
+            "title": "Connect Case and Power Leads",
+            "contentPath": "assets/content/pc-building/intermediate/case-power-and-front-panel.md"
+          },
+          {
+            "id": "gpu-and-display",
+            "title": "Seat the GPU and Attach the Display",
+            "contentPath": "assets/content/pc-building/intermediate/gpu-and-display.md"
+          },
+          {
+            "id": "first-post",
+            "title": "First Power-On and POST",
+            "contentPath": "assets/content/pc-building/intermediate/first-post.md"
+          },
+          {
+            "id": "intermediate-assembly-checkpoint",
+            "title": "Assembly Checkpoint",
+            "contentPath": "assets/content/pc-building/intermediate/intermediate-assembly-checkpoint.md"
+          }
+        ]
+      },
+      {
+        "id": "advanced",
+        "title": "Advanced",
+        "description": "Install firmware, operating system, and drivers; validate stability, tune cooling, and isolate failures.",
+        "lessons": [
+          {
+            "id": "firmware-update-decision",
+            "title": "When to Update Firmware",
+            "contentPath": "assets/content/pc-building/advanced/firmware-update-decision.md"
+          },
+          {
+            "id": "os-install-plan",
+            "title": "Plan an Operating System Install",
+            "contentPath": "assets/content/pc-building/advanced/os-install-plan.md"
+          },
+          {
+            "id": "driver-order",
+            "title": "Install Drivers Deliberately",
+            "contentPath": "assets/content/pc-building/advanced/driver-order.md"
+          },
+          {
+            "id": "validation-baseline",
+            "title": "Create a Stability Baseline",
+            "contentPath": "assets/content/pc-building/advanced/validation-baseline.md"
+          },
+          {
+            "id": "thermal-airflow-tuning",
+            "title": "Observe Airflow and Noise",
+            "contentPath": "assets/content/pc-building/advanced/thermal-airflow-tuning.md"
+          },
+          {
+            "id": "backup-and-recovery",
+            "title": "Set Up Backup and Recovery",
+            "contentPath": "assets/content/pc-building/advanced/backup-and-recovery.md"
+          },
+          {
+            "id": "fault-isolation",
+            "title": "Troubleshoot One Variable at a Time",
+            "contentPath": "assets/content/pc-building/advanced/fault-isolation.md"
+          },
+          {
+            "id": "build-capstone",
+            "title": "PC Build Handover",
+            "contentPath": "assets/content/pc-building/advanced/build-capstone.md"
           }
         ]
       }
@@ -549,33 +1284,193 @@
     "title": "PC Components in Detail",
     "shortTitle": "PC Components",
     "categoryId": "technology-computing",
-    "description": "Understand what each major PC component does, how performance is measured, and where compatibility matters.",
+    "description": "Understand PC components and their history in Building Blocks, then explore advanced designs including ASIC miners, accelerators, and quantum computers.",
     "eyebrow": "Computer hardware",
     "image": "assets/courses/pc-components/cover.webp",
     "visualType": "photo",
     "accent": "pink",
     "modules": [
       {
-        "id": "processing-and-memory",
-        "title": "Processing and Memory",
-        "description": "Explore CPUs, GPUs, RAM, and the relationships between them.",
+        "id": "building-blocks",
+        "title": "Building Blocks",
+        "description": "Trace how computing components evolved and understand the roles, interfaces, and constraints of each major PC part.",
         "lessons": [
+          {
+            "id": "computing-layers",
+            "title": "From Switches to a Computer",
+            "contentPath": "assets/content/pc-components/building-blocks/computing-layers.md"
+          },
+          {
+            "id": "transistors-and-logic",
+            "title": "Transistors, Gates and Integrated Circuits",
+            "contentPath": "assets/content/pc-components/building-blocks/transistors-and-logic.md"
+          },
+          {
+            "id": "cpu-evolution",
+            "title": "CPU: From Instructions to Cores",
+            "contentPath": "assets/content/pc-components/building-blocks/cpu-evolution.md"
+          },
+          {
+            "id": "cache-hierarchy",
+            "title": "CPU Cache: Keeping Data Close",
+            "contentPath": "assets/content/pc-components/building-blocks/cache-hierarchy.md"
+          },
+          {
+            "id": "dram-history",
+            "title": "DRAM: The History of Working Memory",
+            "contentPath": "assets/content/pc-components/building-blocks/dram-history.md"
+          },
+          {
+            "id": "ddr-dimms",
+            "title": "DDR Generations and DIMM Fit",
+            "contentPath": "assets/content/pc-components/building-blocks/ddr-dimms.md"
+          },
+          {
+            "id": "memory-channels",
+            "title": "Memory Channels and Bandwidth",
+            "contentPath": "assets/content/pc-components/building-blocks/memory-channels.md"
+          },
+          {
+            "id": "gpu-history",
+            "title": "GPU: From Display to Parallel Compute",
+            "contentPath": "assets/content/pc-components/building-blocks/gpu-history.md"
+          },
           {
             "id": "cpu-gpu-and-ram",
             "title": "CPU, GPU and RAM",
             "contentPath": "assets/content/pc-components/processing-and-memory/cpu-gpu-and-ram.md"
-          }
-        ]
-      },
-      {
-        "id": "storage-power-and-cooling",
-        "title": "Storage, Power and Cooling",
-        "description": "Understand storage devices, power supplies, and thermal management.",
-        "lessons": [
+          },
+          {
+            "id": "motherboard-and-chipset",
+            "title": "Motherboard, Chipset and Connectors",
+            "contentPath": "assets/content/pc-components/building-blocks/motherboard-and-chipset.md"
+          },
+          {
+            "id": "pcie-lanes",
+            "title": "PCI Express Lanes and Versions",
+            "contentPath": "assets/content/pc-components/building-blocks/pcie-lanes.md"
+          },
+          {
+            "id": "hdd-history",
+            "title": "Hard Drives: Moving Heads and Magnetic Bits",
+            "contentPath": "assets/content/pc-components/building-blocks/hdd-history.md"
+          },
+          {
+            "id": "flash-and-ssd",
+            "title": "Flash Memory and Solid-State Drives",
+            "contentPath": "assets/content/pc-components/building-blocks/flash-and-ssd.md"
+          },
+          {
+            "id": "nvme-sata",
+            "title": "NVMe, SATA and M.2 Are Different Things",
+            "contentPath": "assets/content/pc-components/building-blocks/nvme-sata.md"
+          },
           {
             "id": "storage-psu-and-thermals",
             "title": "Storage, PSU and Thermals",
             "contentPath": "assets/content/pc-components/storage-power-and-cooling/storage-psu-and-thermals.md"
+          },
+          {
+            "id": "psu-basics",
+            "title": "Power Supply: AC In, DC Out",
+            "contentPath": "assets/content/pc-components/building-blocks/psu-basics.md"
+          },
+          {
+            "id": "cooling-basics",
+            "title": "Heat, Coolers and Airflow",
+            "contentPath": "assets/content/pc-components/building-blocks/cooling-basics.md"
+          },
+          {
+            "id": "networking-nic",
+            "title": "Network Hardware and the NIC",
+            "contentPath": "assets/content/pc-components/building-blocks/networking-nic.md"
+          },
+          {
+            "id": "audio-usb-io",
+            "title": "Audio, USB and External I/O",
+            "contentPath": "assets/content/pc-components/building-blocks/audio-usb-io.md"
+          },
+          {
+            "id": "firmware-uefi",
+            "title": "Firmware, UEFI and the Boot Path",
+            "contentPath": "assets/content/pc-components/building-blocks/firmware-uefi.md"
+          },
+          {
+            "id": "blocks-checkpoint",
+            "title": "Building Blocks Checkpoint",
+            "contentPath": "assets/content/pc-components/building-blocks/blocks-checkpoint.md"
+          }
+        ]
+      },
+      {
+        "id": "advanced",
+        "title": "Advanced",
+        "description": "Compare specialized processors, reliability features, virtualization, clusters, and quantum computing against real workloads.",
+        "lessons": [
+          {
+            "id": "heterogeneous-compute",
+            "title": "Heterogeneous Compute: Match the Processor to the Job",
+            "contentPath": "assets/content/pc-components/advanced/heterogeneous-compute.md"
+          },
+          {
+            "id": "gpu-compute",
+            "title": "GPU Compute Beyond Games",
+            "contentPath": "assets/content/pc-components/advanced/gpu-compute.md"
+          },
+          {
+            "id": "asic-miners",
+            "title": "ASIC Miners and Proof of Work",
+            "contentPath": "assets/content/pc-components/advanced/asic-miners.md"
+          },
+          {
+            "id": "fpga-versus-asic",
+            "title": "FPGA, ASIC and the Flexibility Tradeoff",
+            "contentPath": "assets/content/pc-components/advanced/fpga-versus-asic.md"
+          },
+          {
+            "id": "ai-accelerators",
+            "title": "AI Accelerators and Matrix Work",
+            "contentPath": "assets/content/pc-components/advanced/ai-accelerators.md"
+          },
+          {
+            "id": "ecc-memory",
+            "title": "ECC Memory and Error Detection",
+            "contentPath": "assets/content/pc-components/advanced/ecc-memory.md"
+          },
+          {
+            "id": "ssd-endurance",
+            "title": "SSD Endurance, Wear and Data Protection",
+            "contentPath": "assets/content/pc-components/advanced/ssd-endurance.md"
+          },
+          {
+            "id": "virtualization-iommu",
+            "title": "Virtual Machines and I/O Isolation",
+            "contentPath": "assets/content/pc-components/advanced/virtualization-iommu.md"
+          },
+          {
+            "id": "clusters-and-hpc",
+            "title": "Clusters and the Cost of Communication",
+            "contentPath": "assets/content/pc-components/advanced/clusters-and-hpc.md"
+          },
+          {
+            "id": "network-offload",
+            "title": "Network Offload and SmartNICs",
+            "contentPath": "assets/content/pc-components/advanced/network-offload.md"
+          },
+          {
+            "id": "quantum-basics",
+            "title": "Quantum Bits and Gates",
+            "contentPath": "assets/content/pc-components/advanced/quantum-basics.md"
+          },
+          {
+            "id": "quantum-limits",
+            "title": "Noise, Error Correction and Quantum Limits",
+            "contentPath": "assets/content/pc-components/advanced/quantum-limits.md"
+          },
+          {
+            "id": "advanced-components-capstone",
+            "title": "Advanced Components Capstone",
+            "contentPath": "assets/content/pc-components/advanced/advanced-components-capstone.md"
           }
         ]
       }
@@ -586,7 +1481,7 @@
     "title": "Yamaha R15 V3 Maintenance",
     "shortTitle": "R15 V3 Maintenance",
     "categoryId": "automotive",
-    "description": "A practical maintenance guide for the 2020 BS6 Yamaha R15 V3, focused on inspection routines, consumables, and safe ownership.",
+    "description": "Short lessons for the 2020 BS6 Yamaha R15 V3: safe owner checks, authorized workshop care, and service planning with the exact model booklet.",
     "eyebrow": "Motorcycle care · 2020 BS6",
     "image": "assets/courses/r15-v3-maintenance/cover.webp",
     "visualType": "photo",
@@ -594,25 +1489,107 @@
     "modules": [
       {
         "id": "owner-checks",
-        "title": "Owner Checks",
-        "description": "Build a repeatable inspection routine before and after rides.",
+        "title": "Easy Self-Service",
+        "description": "Learn safe pre-ride checks and simple care.",
         "lessons": [
           {
             "id": "pre-ride-inspection",
             "title": "Pre-ride Inspection",
             "contentPath": "assets/content/r15-v3-maintenance/owner-checks/pre-ride-inspection.md"
+          },
+          {
+            "id": "cold-tyre-check",
+            "title": "Cold Tyre and Wheel Check",
+            "contentPath": "assets/content/r15-v3-maintenance/owner-checks/cold-tyre-check.md"
+          },
+          {
+            "id": "chain-visual-check",
+            "title": "Inspect the Final Drive Chain",
+            "contentPath": "assets/content/r15-v3-maintenance/owner-checks/chain-visual-check.md"
+          },
+          {
+            "id": "oil-coolant-levels",
+            "title": "Oil and Coolant: Safe Checks",
+            "contentPath": "assets/content/r15-v3-maintenance/owner-checks/oil-coolant-levels.md"
+          },
+          {
+            "id": "controls-and-lights",
+            "title": "Controls, Lights and Brakes",
+            "contentPath": "assets/content/r15-v3-maintenance/owner-checks/controls-and-lights.md"
+          },
+          {
+            "id": "washing-and-storage",
+            "title": "Washing and Short-Term Storage",
+            "contentPath": "assets/content/r15-v3-maintenance/owner-checks/washing-and-storage.md"
           }
         ]
       },
       {
         "id": "routine-maintenance",
-        "title": "Routine Maintenance",
-        "description": "Understand chain care, tyres, fluids, and service records.",
+        "title": "Yamaha Workshop Service",
+        "description": "Prepare for authorized service and understand specialist work.",
         "lessons": [
           {
             "id": "chain-tyres-and-fluids",
             "title": "Chain, Tyres and Fluids",
             "contentPath": "assets/content/r15-v3-maintenance/routine-maintenance/chain-tyres-and-fluids.md"
+          },
+          {
+            "id": "workshop-service-brief",
+            "title": "Prepare a Yamaha Service Brief",
+            "contentPath": "assets/content/r15-v3-maintenance/routine-maintenance/workshop-service-brief.md"
+          },
+          {
+            "id": "brake-system-service",
+            "title": "Brake Service Boundaries",
+            "contentPath": "assets/content/r15-v3-maintenance/routine-maintenance/brake-system-service.md"
+          },
+          {
+            "id": "chain-sprocket-service",
+            "title": "Chain and Sprocket Care",
+            "contentPath": "assets/content/r15-v3-maintenance/routine-maintenance/chain-sprocket-service.md"
+          },
+          {
+            "id": "cooling-air-intake",
+            "title": "Cooling and Air Intake",
+            "contentPath": "assets/content/r15-v3-maintenance/routine-maintenance/cooling-air-intake.md"
+          },
+          {
+            "id": "post-service-r15",
+            "title": "Check the Bike After Service",
+            "contentPath": "assets/content/r15-v3-maintenance/routine-maintenance/post-service-r15.md"
+          }
+        ]
+      },
+      {
+        "id": "service-intervals",
+        "title": "Periodic Maintenance",
+        "description": "Track distance, time, wear, and service history.",
+        "lessons": [
+          {
+            "id": "r15-service-booklet",
+            "title": "Read the Exact Service Booklet",
+            "contentPath": "assets/content/r15-v3-maintenance/service-intervals/r15-service-booklet.md"
+          },
+          {
+            "id": "r15-distance-time",
+            "title": "Distance or Time: Which Comes First?",
+            "contentPath": "assets/content/r15-v3-maintenance/service-intervals/r15-distance-time.md"
+          },
+          {
+            "id": "r15-regular-log",
+            "title": "Keep a Service and Wear Log",
+            "contentPath": "assets/content/r15-v3-maintenance/service-intervals/r15-regular-log.md"
+          },
+          {
+            "id": "r15-severe-use",
+            "title": "Adjust for Severe Use",
+            "contentPath": "assets/content/r15-v3-maintenance/service-intervals/r15-severe-use.md"
+          },
+          {
+            "id": "r15-annual-review",
+            "title": "Annual Ownership Review",
+            "contentPath": "assets/content/r15-v3-maintenance/service-intervals/r15-annual-review.md"
           }
         ]
       }
@@ -623,7 +1600,7 @@
     "title": "TVS Jupiter 110 Maintenance",
     "shortTitle": "Jupiter 110 Maintenance",
     "categoryId": "automotive",
-    "description": "Learn practical inspection and upkeep for the 2026 TVS Jupiter 110 Drum Alloy, with model-specific checks verified against its owner documentation.",
+    "description": "Short lessons for the 2026 TVS Jupiter 110 Drum Alloy: easy owner checks, authorized TVS workshop care, and official service milestones.",
     "eyebrow": "Scooter care · 2026",
     "image": "assets/courses/tvs-jupiter-maintenance/cover.webp",
     "visualType": "photo",
@@ -631,25 +1608,107 @@
     "modules": [
       {
         "id": "daily-inspection",
-        "title": "Daily Inspection",
-        "description": "Check the basic systems that affect safe, reliable everyday riding.",
+        "title": "Easy Self-Service",
+        "description": "Build a safe daily inspection and care routine.",
         "lessons": [
           {
             "id": "daily-safety-checks",
             "title": "Daily Safety Checks",
             "contentPath": "assets/content/tvs-jupiter-maintenance/daily-inspection/daily-safety-checks.md"
+          },
+          {
+            "id": "jupiter-cold-tyres",
+            "title": "Cold Tyres and Wheels",
+            "contentPath": "assets/content/tvs-jupiter-maintenance/daily-inspection/jupiter-cold-tyres.md"
+          },
+          {
+            "id": "jupiter-brake-check",
+            "title": "Drum Brake Feel",
+            "contentPath": "assets/content/tvs-jupiter-maintenance/daily-inspection/jupiter-brake-check.md"
+          },
+          {
+            "id": "jupiter-lights-controls",
+            "title": "Lights, Horn and Controls",
+            "contentPath": "assets/content/tvs-jupiter-maintenance/daily-inspection/jupiter-lights-controls.md"
+          },
+          {
+            "id": "jupiter-leaks-storage",
+            "title": "Leaks and Storage Area",
+            "contentPath": "assets/content/tvs-jupiter-maintenance/daily-inspection/jupiter-leaks-storage.md"
+          },
+          {
+            "id": "jupiter-wash-care",
+            "title": "Cleaning and Parking",
+            "contentPath": "assets/content/tvs-jupiter-maintenance/daily-inspection/jupiter-wash-care.md"
           }
         ]
       },
       {
         "id": "service-basics",
-        "title": "Service Basics",
-        "description": "Understand scheduled service items and how to maintain a useful record.",
+        "title": "TVS Workshop Service",
+        "description": "Plan authorized service and review completed work.",
         "lessons": [
           {
             "id": "service-schedule-and-records",
             "title": "Service Schedule and Records",
             "contentPath": "assets/content/tvs-jupiter-maintenance/service-basics/service-schedule-and-records.md"
+          },
+          {
+            "id": "jupiter-workshop-brief",
+            "title": "Prepare a TVS Service Visit",
+            "contentPath": "assets/content/tvs-jupiter-maintenance/service-basics/jupiter-workshop-brief.md"
+          },
+          {
+            "id": "jupiter-engine-oil",
+            "title": "Engine Oil and Drivetrain Service",
+            "contentPath": "assets/content/tvs-jupiter-maintenance/service-basics/jupiter-engine-oil.md"
+          },
+          {
+            "id": "jupiter-brake-tyre-service",
+            "title": "Brake and Tyre Workshop Checks",
+            "contentPath": "assets/content/tvs-jupiter-maintenance/service-basics/jupiter-brake-tyre-service.md"
+          },
+          {
+            "id": "jupiter-air-filter-battery",
+            "title": "Air Filter and Battery",
+            "contentPath": "assets/content/tvs-jupiter-maintenance/service-basics/jupiter-air-filter-battery.md"
+          },
+          {
+            "id": "jupiter-post-service",
+            "title": "Check the Scooter After Service",
+            "contentPath": "assets/content/tvs-jupiter-maintenance/service-basics/jupiter-post-service.md"
+          }
+        ]
+      },
+      {
+        "id": "service-intervals",
+        "title": "Periodic Maintenance",
+        "description": "Follow the official distance and time windows.",
+        "lessons": [
+          {
+            "id": "jupiter-first-service",
+            "title": "First Scheduled Service",
+            "contentPath": "assets/content/tvs-jupiter-maintenance/service-intervals/jupiter-first-service.md"
+          },
+          {
+            "id": "jupiter-second-third",
+            "title": "Second and Third Services",
+            "contentPath": "assets/content/tvs-jupiter-maintenance/service-intervals/jupiter-second-third.md"
+          },
+          {
+            "id": "jupiter-paid-services",
+            "title": "Later Paid Services",
+            "contentPath": "assets/content/tvs-jupiter-maintenance/service-intervals/jupiter-paid-services.md"
+          },
+          {
+            "id": "jupiter-severe-use",
+            "title": "Dust, Rain and Heavy Use",
+            "contentPath": "assets/content/tvs-jupiter-maintenance/service-intervals/jupiter-severe-use.md"
+          },
+          {
+            "id": "jupiter-service-log",
+            "title": "A Simple Service Log",
+            "contentPath": "assets/content/tvs-jupiter-maintenance/service-intervals/jupiter-service-log.md"
           }
         ]
       }
@@ -660,7 +1719,7 @@
     "title": "Hyundai Creta SX(O) Maintenance",
     "shortTitle": "Creta Maintenance",
     "categoryId": "automotive",
-    "description": "A practical care guide for the 2020 Hyundai Creta SX(O) diesel automatic, covering routine checks, service planning, and ownership records.",
+    "description": "Short lessons for the 2020 Hyundai Creta SX(O) diesel automatic: owner checks, authorized workshop service, and model-specific intervals.",
     "eyebrow": "Car care · 2020 diesel automatic",
     "image": "assets/courses/creta-maintenance/cover.webp",
     "visualType": "photo",
@@ -668,25 +1727,112 @@
     "modules": [
       {
         "id": "daily-vehicle-checks",
-        "title": "Daily Vehicle Checks",
-        "description": "Build a simple routine for tyres, lights, fluids, and warning indicators.",
+        "title": "Easy Self-Service",
+        "description": "Inspect the car safely before driving.",
         "lessons": [
           {
             "id": "before-the-drive",
             "title": "Before the Drive",
             "contentPath": "assets/content/creta-maintenance/daily-vehicle-checks/before-the-drive.md"
+          },
+          {
+            "id": "creta-cold-tyres",
+            "title": "Tyres, Pressure and Spare",
+            "contentPath": "assets/content/creta-maintenance/daily-vehicle-checks/creta-cold-tyres.md"
+          },
+          {
+            "id": "creta-lights-visibility",
+            "title": "Lights and Visibility",
+            "contentPath": "assets/content/creta-maintenance/daily-vehicle-checks/creta-lights-visibility.md"
+          },
+          {
+            "id": "creta-fluid-checks",
+            "title": "Owner-Checkable Fluids",
+            "contentPath": "assets/content/creta-maintenance/daily-vehicle-checks/creta-fluid-checks.md"
+          },
+          {
+            "id": "creta-dashboard-warnings",
+            "title": "Understand Warning Lights",
+            "contentPath": "assets/content/creta-maintenance/daily-vehicle-checks/creta-dashboard-warnings.md"
+          },
+          {
+            "id": "creta-cleaning-storage",
+            "title": "Cleaning and Longer Parking",
+            "contentPath": "assets/content/creta-maintenance/daily-vehicle-checks/creta-cleaning-storage.md"
           }
         ]
       },
       {
         "id": "planned-maintenance",
-        "title": "Planned Maintenance",
-        "description": "Understand service intervals, records, and when to use a qualified workshop.",
+        "title": "Hyundai Workshop Service",
+        "description": "Plan and review authorized workshop work.",
         "lessons": [
           {
             "id": "service-planning",
             "title": "Service Planning",
             "contentPath": "assets/content/creta-maintenance/planned-maintenance/service-planning.md"
+          },
+          {
+            "id": "creta-workshop-brief",
+            "title": "Prepare an Authorized Service Visit",
+            "contentPath": "assets/content/creta-maintenance/planned-maintenance/creta-workshop-brief.md"
+          },
+          {
+            "id": "creta-diesel-fuel-system",
+            "title": "Diesel Fuel System Boundaries",
+            "contentPath": "assets/content/creta-maintenance/planned-maintenance/creta-diesel-fuel-system.md"
+          },
+          {
+            "id": "creta-brakes-steering",
+            "title": "Brake, Steering and Suspension Checks",
+            "contentPath": "assets/content/creta-maintenance/planned-maintenance/creta-brakes-steering.md"
+          },
+          {
+            "id": "creta-cooling-battery",
+            "title": "Cooling and Electrical Health",
+            "contentPath": "assets/content/creta-maintenance/planned-maintenance/creta-cooling-battery.md"
+          },
+          {
+            "id": "creta-automatic-care",
+            "title": "Automatic Transmission Care",
+            "contentPath": "assets/content/creta-maintenance/planned-maintenance/creta-automatic-care.md"
+          },
+          {
+            "id": "creta-post-service",
+            "title": "Review the Completed Job",
+            "contentPath": "assets/content/creta-maintenance/planned-maintenance/creta-post-service.md"
+          }
+        ]
+      },
+      {
+        "id": "service-intervals",
+        "title": "Periodic Maintenance",
+        "description": "Track the diesel automatic service schedule.",
+        "lessons": [
+          {
+            "id": "creta-initial-check",
+            "title": "Initial Inspection",
+            "contentPath": "assets/content/creta-maintenance/service-intervals/creta-initial-check.md"
+          },
+          {
+            "id": "creta-diesel-oil",
+            "title": "Diesel Oil and Filter Interval",
+            "contentPath": "assets/content/creta-maintenance/service-intervals/creta-diesel-oil.md"
+          },
+          {
+            "id": "creta-brake-fluid",
+            "title": "Brake Fluid and Coolant Milestones",
+            "contentPath": "assets/content/creta-maintenance/service-intervals/creta-brake-fluid.md"
+          },
+          {
+            "id": "creta-transmission-interval",
+            "title": "Automatic Transmission Schedule",
+            "contentPath": "assets/content/creta-maintenance/service-intervals/creta-transmission-interval.md"
+          },
+          {
+            "id": "creta-severe-use",
+            "title": "Severe Use and Service Planning",
+            "contentPath": "assets/content/creta-maintenance/service-intervals/creta-severe-use.md"
           }
         ]
       }
@@ -697,7 +1843,7 @@
     "title": "Gym Workouts",
     "shortTitle": "Gym Workouts",
     "categoryId": "health-fitness",
-    "description": "Build a sustainable training foundation with movement patterns, training structure, recovery, and progression.",
+    "description": "Build safe gym skills in short lessons on muscle groups, warm-ups, exercise form, targeted workouts, load progression, and advanced training methods.",
     "eyebrow": "Strength & conditioning",
     "image": "assets/courses/gym-workouts/cover.webp",
     "visualType": "photo",
@@ -706,24 +1852,288 @@
       {
         "id": "training-foundations",
         "title": "Training Foundations",
-        "description": "Understand how to structure a session and build consistent habits.",
+        "description": "Learn muscle groups, warmups, safe starting effort, recovery, and steady progression.",
         "lessons": [
           {
             "id": "building-a-training-session",
             "title": "Building a Training Session",
             "contentPath": "assets/content/gym-workouts/training-foundations/building-a-training-session.md"
+          },
+          {
+            "id": "muscle-groups-map",
+            "title": "Map the Major Muscle Groups",
+            "contentPath": "assets/content/gym-workouts/training-foundations/muscle-groups-map.md"
+          },
+          {
+            "id": "warmup-ramp",
+            "title": "Warm Up Gradually",
+            "contentPath": "assets/content/gym-workouts/training-foundations/warmup-ramp.md"
+          },
+          {
+            "id": "movement-specific-warmups",
+            "title": "Rehearse the First Exercise",
+            "contentPath": "assets/content/gym-workouts/training-foundations/movement-specific-warmups.md"
+          },
+          {
+            "id": "choose-starting-load",
+            "title": "Choose a Starting Load",
+            "contentPath": "assets/content/gym-workouts/training-foundations/choose-starting-load.md"
+          },
+          {
+            "id": "effort-and-repetitions",
+            "title": "Judge Effort Without Guessing",
+            "contentPath": "assets/content/gym-workouts/training-foundations/effort-and-repetitions.md"
+          },
+          {
+            "id": "training-log",
+            "title": "Keep a Useful Training Log",
+            "contentPath": "assets/content/gym-workouts/training-foundations/training-log.md"
+          },
+          {
+            "id": "progress-one-variable",
+            "title": "Progress One Variable at a Time",
+            "contentPath": "assets/content/gym-workouts/training-foundations/progress-one-variable.md"
+          },
+          {
+            "id": "recovery-basics",
+            "title": "Recovery Is Part of Training",
+            "contentPath": "assets/content/gym-workouts/training-foundations/recovery-basics.md"
+          },
+          {
+            "id": "cooldown-and-notes",
+            "title": "Finish and Review a Session",
+            "contentPath": "assets/content/gym-workouts/training-foundations/cooldown-and-notes.md"
+          },
+          {
+            "id": "stop-signs",
+            "title": "Know When to Stop",
+            "contentPath": "assets/content/gym-workouts/training-foundations/stop-signs.md"
           }
         ]
       },
       {
         "id": "movement-patterns",
         "title": "Movement Patterns",
-        "description": "Learn the major movement patterns and how to practise them safely.",
+        "description": "Practise squats, hinges, pushes, pulls, single-leg balance, bracing, and setup.",
         "lessons": [
           {
             "id": "squat-hinge-push-pull",
             "title": "Squat, Hinge, Push and Pull",
             "contentPath": "assets/content/gym-workouts/movement-patterns/squat-hinge-push-pull.md"
+          },
+          {
+            "id": "squat-balance",
+            "title": "Squat Balance and Depth",
+            "contentPath": "assets/content/gym-workouts/movement-patterns/squat-balance.md"
+          },
+          {
+            "id": "hinge-control",
+            "title": "The Hip Hinge",
+            "contentPath": "assets/content/gym-workouts/movement-patterns/hinge-control.md"
+          },
+          {
+            "id": "horizontal-push",
+            "title": "Horizontal Pushing",
+            "contentPath": "assets/content/gym-workouts/movement-patterns/horizontal-push.md"
+          },
+          {
+            "id": "horizontal-pull",
+            "title": "Horizontal Pulling",
+            "contentPath": "assets/content/gym-workouts/movement-patterns/horizontal-pull.md"
+          },
+          {
+            "id": "vertical-push",
+            "title": "Overhead Pressing",
+            "contentPath": "assets/content/gym-workouts/movement-patterns/vertical-push.md"
+          },
+          {
+            "id": "vertical-pull",
+            "title": "Vertical Pulling",
+            "contentPath": "assets/content/gym-workouts/movement-patterns/vertical-pull.md"
+          },
+          {
+            "id": "single-leg-balance",
+            "title": "Single-Leg Work",
+            "contentPath": "assets/content/gym-workouts/movement-patterns/single-leg-balance.md"
+          },
+          {
+            "id": "trunk-bracing",
+            "title": "Trunk Stability",
+            "contentPath": "assets/content/gym-workouts/movement-patterns/trunk-bracing.md"
+          },
+          {
+            "id": "range-of-motion",
+            "title": "Choose a Comfortable Range",
+            "contentPath": "assets/content/gym-workouts/movement-patterns/range-of-motion.md"
+          },
+          {
+            "id": "exercise-setup",
+            "title": "Set Up Before Loading",
+            "contentPath": "assets/content/gym-workouts/movement-patterns/exercise-setup.md"
+          }
+        ]
+      },
+      {
+        "id": "targeted-workouts",
+        "title": "Targeted Workouts",
+        "description": "Train chest, biceps, back, triceps, shoulders, abs, quads, glutes, hamstrings, and calves with controlled form.",
+        "lessons": [
+          {
+            "id": "chest-map",
+            "title": "Chest Muscles in a Workout",
+            "contentPath": "assets/content/gym-workouts/targeted-workouts/chest-map.md"
+          },
+          {
+            "id": "chest-press",
+            "title": "Dumbbell Chest Press",
+            "contentPath": "assets/content/gym-workouts/targeted-workouts/chest-press.md"
+          },
+          {
+            "id": "chest-fly",
+            "title": "Chest Fly as an Accessory",
+            "contentPath": "assets/content/gym-workouts/targeted-workouts/chest-fly.md"
+          },
+          {
+            "id": "biceps-map",
+            "title": "What Biceps Training Does",
+            "contentPath": "assets/content/gym-workouts/targeted-workouts/biceps-map.md"
+          },
+          {
+            "id": "biceps-curl",
+            "title": "Controlled Dumbbell Curl",
+            "contentPath": "assets/content/gym-workouts/targeted-workouts/biceps-curl.md"
+          },
+          {
+            "id": "back-map",
+            "title": "Back Muscles and Pulling",
+            "contentPath": "assets/content/gym-workouts/targeted-workouts/back-map.md"
+          },
+          {
+            "id": "back-row",
+            "title": "Supported Row",
+            "contentPath": "assets/content/gym-workouts/targeted-workouts/back-row.md"
+          },
+          {
+            "id": "back-pulldown",
+            "title": "Pulldown Setup and Form",
+            "contentPath": "assets/content/gym-workouts/targeted-workouts/back-pulldown.md"
+          },
+          {
+            "id": "triceps-map",
+            "title": "Triceps and Pressing",
+            "contentPath": "assets/content/gym-workouts/targeted-workouts/triceps-map.md"
+          },
+          {
+            "id": "triceps-pushdown",
+            "title": "Cable Triceps Pushdown",
+            "contentPath": "assets/content/gym-workouts/targeted-workouts/triceps-pushdown.md"
+          },
+          {
+            "id": "shoulders-map",
+            "title": "Shoulder Training Directions",
+            "contentPath": "assets/content/gym-workouts/targeted-workouts/shoulders-map.md"
+          },
+          {
+            "id": "shoulder-raise",
+            "title": "Lateral Raise",
+            "contentPath": "assets/content/gym-workouts/targeted-workouts/shoulder-raise.md"
+          },
+          {
+            "id": "abs-map",
+            "title": "Abdominals and Trunk Control",
+            "contentPath": "assets/content/gym-workouts/targeted-workouts/abs-map.md"
+          },
+          {
+            "id": "dead-bug",
+            "title": "Dead Bug Basics",
+            "contentPath": "assets/content/gym-workouts/targeted-workouts/dead-bug.md"
+          },
+          {
+            "id": "quadriceps",
+            "title": "Quads: Squats and Steps",
+            "contentPath": "assets/content/gym-workouts/targeted-workouts/quadriceps.md"
+          },
+          {
+            "id": "glutes",
+            "title": "Glutes: Bridge and Hinge",
+            "contentPath": "assets/content/gym-workouts/targeted-workouts/glutes.md"
+          },
+          {
+            "id": "hamstrings",
+            "title": "Hamstrings: Hinge and Curl",
+            "contentPath": "assets/content/gym-workouts/targeted-workouts/hamstrings.md"
+          },
+          {
+            "id": "calves",
+            "title": "Calves: Controlled Raises",
+            "contentPath": "assets/content/gym-workouts/targeted-workouts/calves.md"
+          }
+        ]
+      },
+      {
+        "id": "advanced-methods",
+        "title": "Advanced Methods",
+        "description": "Use circuits, supersets, drop sets, and volume decisions only when basic technique and recovery are reliable.",
+        "lessons": [
+          {
+            "id": "advanced-methods-optional",
+            "title": "Advanced Methods Are Optional",
+            "contentPath": "assets/content/gym-workouts/advanced-methods/advanced-methods-optional.md"
+          },
+          {
+            "id": "circuit-basics",
+            "title": "Circuit Training Basics",
+            "contentPath": "assets/content/gym-workouts/advanced-methods/circuit-basics.md"
+          },
+          {
+            "id": "circuit-pacing",
+            "title": "Pace a Circuit",
+            "contentPath": "assets/content/gym-workouts/advanced-methods/circuit-pacing.md"
+          },
+          {
+            "id": "superset-basics",
+            "title": "Supersets",
+            "contentPath": "assets/content/gym-workouts/advanced-methods/superset-basics.md"
+          },
+          {
+            "id": "superset-interference",
+            "title": "Manage Superset Fatigue",
+            "contentPath": "assets/content/gym-workouts/advanced-methods/superset-interference.md"
+          },
+          {
+            "id": "drop-set-basics",
+            "title": "Drop Sets",
+            "contentPath": "assets/content/gym-workouts/advanced-methods/drop-set-basics.md"
+          },
+          {
+            "id": "tempo-control",
+            "title": "Control the Lowering Phase",
+            "contentPath": "assets/content/gym-workouts/advanced-methods/tempo-control.md"
+          },
+          {
+            "id": "strength-vs-growth",
+            "title": "Strength and Muscle Growth",
+            "contentPath": "assets/content/gym-workouts/advanced-methods/strength-vs-growth.md"
+          },
+          {
+            "id": "weekly-volume",
+            "title": "Count Weekly Work",
+            "contentPath": "assets/content/gym-workouts/advanced-methods/weekly-volume.md"
+          },
+          {
+            "id": "plateau-review",
+            "title": "Review a Plateau",
+            "contentPath": "assets/content/gym-workouts/advanced-methods/plateau-review.md"
+          },
+          {
+            "id": "deload-decisions",
+            "title": "When to Reduce Training Stress",
+            "contentPath": "assets/content/gym-workouts/advanced-methods/deload-decisions.md"
+          },
+          {
+            "id": "advanced-checkpoint",
+            "title": "Advanced Methods Checkpoint",
+            "contentPath": "assets/content/gym-workouts/advanced-methods/advanced-checkpoint.md"
           }
         ]
       }

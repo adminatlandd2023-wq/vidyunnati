@@ -53,6 +53,13 @@ export class LessonComponent implements OnInit, OnDestroy {
       const lessonId = params.get('lessonId') ?? '';
       const module = course?.modules.find((item) => item.id === moduleId);
       const lesson = module?.lessons.find((item) => item.id === lessonId);
+      if (course && !lesson) {
+        const currentModule = course.modules.find((item) => item.lessons.some((entry) => entry.id === lessonId));
+        if (currentModule) {
+          void this.router.navigate(['/courses', course.id, currentModule.id, lessonId], { replaceUrl: true });
+          return;
+        }
+      }
       if (!course || !module || !lesson) {
         void this.router.navigateByUrl('/catalogue');
         return;
