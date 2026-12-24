@@ -3,7 +3,7 @@ import { getApp, getApps, initializeApp } from 'firebase/app';
 import type { FirebaseApp } from 'firebase/app';
 import {
   GoogleAuthProvider,
-  browserSessionPersistence,
+  browserLocalPersistence,
   getAuth,
   onAuthStateChanged,
   setPersistence,
@@ -14,6 +14,8 @@ import type { Auth, User } from 'firebase/auth';
 import { firebaseConfig, isFirebaseConfigured } from './firebase.config';
 
 type FirebaseClientStatus = 'loading' | 'ready' | 'unconfigured' | 'error';
+const SESSION_KEY = 'vidyunnati.auth.expires';
+const SESSION_LENGTH_MS = 7 * 24 * 60 * 60 * 1000;
 
 /**
  * Small Firebase adapter. The rest of Vidyunnati depends on AuthService,
@@ -30,6 +32,7 @@ export class FirebaseAuthClient {
   private app: FirebaseApp | null = null;
   private resolveReady!: () => void;
   private readyResolved = false;
+  private expiryTimer?: ReturnType<typeof setTimeout>;
   readonly ready = new Promise<void>((resolve) => {
     this.resolveReady = resolve;
   });
@@ -45,19 +48,18 @@ export class FirebaseAuthClient {
       this.app = getApps().length > 0 ? getApp() : initializeApp(firebaseConfig);
       this.auth = getAuth(this.app);
 
-      // Preserve the existing product preference: a login survives refreshes,
-      // but is cleared when the browser tab/window session ends.
-      void setPersistence(this.auth, browserSessionPersistence)
+      // Keep the Firebase identity available when a push notification opens a new tab.
+      void setPersistence(this.auth, browserLocalPersistence)
         .then(() => {
           const auth = this.auth;
           if (!auth) return;
           onAuthStateChanged(
             auth,
-            (user) => {
-              this.user.set(user);
-              this.status.set('ready');
+            (user) => void this.restoreUser(auth, user).catch((error: unknown) => {
+              this.error.set(this.toMessage(error));
+              this.status.set('error');
               this.resolveReadyOnce();
-            },
+            }),
             (error: unknown) => {
               this.error.set(this.toMessage(error));
               this.status.set('error');
@@ -86,6 +88,7 @@ export class FirebaseAuthClient {
     provider.setCustomParameters({ prompt: 'select_account' });
 
     const credential = await signInWithPopup(this.auth, provider);
+    this.setExpiry(credential.user.uid, Date.now() + SESSION_LENGTH_MS);
     this.user.set(credential.user);
     this.status.set('ready');
     return credential.user;
@@ -94,7 +97,46 @@ export class FirebaseAuthClient {
   async signOut(): Promise<void> {
     if (!this.auth) return;
     await signOut(this.auth);
+    this.clearExpiry();
     this.user.set(null);
+  }
+
+  private async restoreUser(auth: Auth, user: User | null): Promise<void> {
+    clearTimeout(this.expiryTimer);
+    if (!user) {
+      this.clearExpiry();
+      this.user.set(null);
+    } else {
+      const saved = this.readExpiry();
+      if (saved?.uid === user.uid && saved.expiresAt <= Date.now()) {
+        await signOut(auth);
+        this.clearExpiry();
+        this.user.set(null);
+      } else {
+        const expiresAt = saved?.uid === user.uid && Number.isFinite(saved.expiresAt)
+          ? saved.expiresAt : Date.now() + SESSION_LENGTH_MS;
+        this.setExpiry(user.uid, expiresAt);
+        this.user.set(user);
+      }
+    }
+    this.status.set('ready');
+    this.resolveReadyOnce();
+  }
+
+  private readExpiry(): { uid: string; expiresAt: number } | null {
+    try { return JSON.parse(localStorage.getItem(SESSION_KEY) ?? 'null'); }
+    catch { return null; }
+  }
+
+  private setExpiry(uid: string, expiresAt: number): void {
+    localStorage.setItem(SESSION_KEY, JSON.stringify({ uid, expiresAt }));
+    clearTimeout(this.expiryTimer);
+    this.expiryTimer = setTimeout(() => { if (this.auth?.currentUser?.uid === uid) void this.signOut(); }, Math.max(0, expiresAt - Date.now()));
+  }
+
+  private clearExpiry(): void {
+    clearTimeout(this.expiryTimer);
+    localStorage.removeItem(SESSION_KEY);
   }
 
   private resolveReadyOnce(): void {

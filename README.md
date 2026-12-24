@@ -22,7 +22,7 @@ Google sign-in now uses Firebase Authentication. New Google accounts receive the
 
 This release does **not** yet include a server-side user profile directory, Firestore-backed progress, payment processing or subscription enforcement. Advisor conversations are stored in Firestore and delivered through the isolated messaging functions. Browser push requires each recipient to opt in on their device. Course lessons are shipped as static assets through GitHub Pages and can be retrieved by URL; client-side route guards do not make static files private. Do not use client-side role checks as the security boundary for private or paid content.
 
-The learner's course progress and recently accessed courses are stored in browser `localStorage`. Firebase Auth uses browser session persistence: a refresh preserves the session, while ending the browser tab/window session clears it.
+The learner's course progress and recently accessed courses are stored in browser `localStorage`. Firebase Auth keeps sign-in across browser tabs and restarts for up to seven days on that device. Explicit logout ends the session sooner.
 
 ## Requirements
 

@@ -456,7 +456,7 @@ A production-grade private membership system would require an authentication/bac
 - Added Firebase JavaScript SDK 13.5.1 and isolated provider logic in `src/app/core/firebase/`.
 - `AuthService` remains the application-facing auth facade; course and dashboard components do not import Firebase.
 - Google sign-in uses Firebase Authentication popup flow, because the app is hosted on GitHub Pages rather than Firebase Hosting.
-- Auth persistence is `browserSessionPersistence`: survives refresh, ends with the browser tab/window session.
+- Auth persistence now uses `browserLocalPersistence` with a seven-day application expiry so push notifications can open Messages in a new tab. This supersedes the earlier tab-session preference. Explicit logout still ends the session.
 - Firebase UID is used as the learner progress key.
 - All new Google accounts default to Learner. Admin and Advisor roles come only from Firebase Auth custom claims.
 - Added a trusted local Firebase Admin SDK utility in `tools/firebase-admin/` to assign roles; service-account JSON is explicitly gitignored.

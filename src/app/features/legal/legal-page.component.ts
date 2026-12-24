@@ -214,7 +214,7 @@ const LEGAL_PAGES: Record<LegalDocumentKey, LegalPage> = {
         'To meet legal obligations and establish, exercise or defend legal claims where necessary.'
       ]},
       { id: 'browser-storage', heading: '4. Browser storage and cookies', paragraphs: [
-        'Firebase Authentication uses browser session storage to keep you signed in across refreshes in the same tab. Learning progress remains in local storage until you or your browser clear it.',
+        'Firebase Authentication keeps you signed in on this device across browser tabs and restarts for up to seven days, unless you sign out sooner. Learning progress remains in local storage until you or your browser clear it.',
         'The current source code does not include an advertising-cookie system or analytics tracker. It uses browser storage for the functions described above. Browser settings may allow you to clear or restrict storage, although some features may stop working.'
       ]},
       { id: 'service-providers', heading: '5. Hosting and third-party services', paragraphs: [
@@ -227,7 +227,7 @@ const LEGAL_PAGES: Record<LegalDocumentKey, LegalPage> = {
         'We will take reasonable steps to limit disclosures to what is necessary for the relevant purpose and to use appropriate contractual or other safeguards where required by law.'
       ]},
       { id: 'retention', heading: '7. Retention and deletion', paragraphs: [
-        'Browser session information is generally removed when the relevant browser session ends. Learning progress stored in local storage may remain on your device until you clear the website’s local storage or it is otherwise removed.',
+        'Sign-in information remains on this device until you sign out or the seven-day application session expires. Learning progress stored in local storage may remain on your device until you clear the website’s local storage or it is otherwise removed.',
         'Advisor conversations and notification device records are stored in Firebase. Signing out does not delete them. Contact us to request access to or deletion of your conversation data. Browser notification permission can be changed in your browser settings.',
         'Emails and related correspondence may be retained for as long as needed to respond, maintain business records, resolve disputes or meet legal obligations. Hosting and service-provider logs are handled according to the relevant provider’s retention practices.'
       ]},

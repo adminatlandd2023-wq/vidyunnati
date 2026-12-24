@@ -5,7 +5,7 @@ This project uses the Firebase JavaScript modular SDK directly. Angular componen
 ## What is implemented
 
 - Google Account sign-in using Firebase Authentication.
-- Firebase session persistence scoped to the browser tab/window session. Refreshing the page preserves the session; closing the browser session clears it.
+- Firebase local persistence with a seven-day application session. Notifications can open a new tab without requiring an immediate sign-in. Explicit logout ends the session sooner.
 - Auth-state restoration before protected routes are evaluated.
 - User profile mapping from the Firebase identity (display name, email and Firebase UID).
 - Default role is `Learner`.
