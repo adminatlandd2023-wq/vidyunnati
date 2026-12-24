@@ -6,17 +6,31 @@
     <div class="login-heading">
       <p class="eyebrow">YOUR LEARNING SPACE</p>
       <h1>Welcome <span>back.</span></h1>
-      <p>Sign in to continue where your curiosity left off.</p>
+      <p>Sign in securely to continue where your curiosity left off.</p>
     </div>
-    <form (ngSubmit)="submit()" #loginForm="ngForm">
-      <label for="username">Username</label>
-      <div class="field-wrap"><span class="field-icon">◎</span><input id="username" name="username" [(ngModel)]="username" autocomplete="username" placeholder="Enter your username" required /></div>
-      <label for="password">Password</label>
-      <div class="field-wrap"><span class="field-icon">⌑</span><input id="password" name="password" [(ngModel)]="password" [type]="showPassword ? 'text' : 'password'" autocomplete="current-password" placeholder="Enter your password" required /><button type="button" class="show-password" (click)="showPassword = !showPassword">{{ showPassword ? 'Hide' : 'Show' }}</button></div>
-      <p class="login-error" *ngIf="errorMessage">{{ errorMessage }}</p>
-      <button class="button button-primary login-submit" type="submit">Login <span>↗</span></button>
-    </form>
-    <div class="login-bottom"><span>PRIVATE LEARNING SPACE</span><span>V1 DEMO EXPERIENCE</span></div>
+
+    <button
+      class="google-signin"
+      type="button"
+      (click)="signInWithGoogle()"
+      [disabled]="auth.firebaseStatus() !== 'ready' || googleSignInBusy()"
+      [attr.aria-busy]="googleSignInBusy()">
+      <span class="google-mark" aria-hidden="true">G</span>
+      <span>{{ googleSignInBusy() ? 'Connecting to Google…' : 'Continue with Google' }}</span>
+      <span class="google-arrow" aria-hidden="true">↗</span>
+    </button>
+
+    <p class="login-setup-note" *ngIf="!auth.isGoogleSignInConfigured">
+      Google sign-in is not configured yet. Add your Firebase Web App settings to
+      <code>src/app/core/firebase/firebase.config.ts</code> to enable it.
+    </p>
+    <p class="login-setup-note login-setup-note--error" *ngIf="auth.firebaseStatus() === 'error'">
+      Firebase could not initialise. Check the Firebase configuration and network connection.
+      <span *ngIf="auth.firebaseError()">{{ auth.firebaseError() }}</span>
+    </p>
+
+    <p class="login-error" *ngIf="errorMessage()" role="alert">{{ errorMessage() }}</p>
+    <div class="login-bottom"><span>SECURE ACCOUNT ACCESS</span><span>VIDYUNNATI</span></div>
   </section>
   <p class="login-brandline">Elevate lives through the power of shared knowledge.</p>
 </main>

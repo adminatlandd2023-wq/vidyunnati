@@ -4,6 +4,7 @@
     <nav class="app-nav-links" aria-label="Member navigation">
       <a routerLink="/dashboard" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}">Dashboard</a>
       <a routerLink="/catalogue" routerLinkActive="active">Courses</a>
+      <a routerLink="/messages" routerLinkActive="active">Messages</a>
       <a *ngIf="auth.isAdmin()" routerLink="/admin/users" routerLinkActive="active">Users</a>
     </nav>
     <div class="profile-wrap" *ngIf="auth.currentUser() as user">
@@ -21,6 +22,7 @@
   <nav class="mobile-nav-drawer" [class.mobile-nav-drawer--open]="mobileOpen" aria-label="Mobile member navigation">
     <a routerLink="/dashboard" (click)="mobileOpen = false">Dashboard</a>
     <a routerLink="/catalogue" (click)="mobileOpen = false">Courses</a>
+    <a routerLink="/messages" (click)="mobileOpen = false">Messages</a>
     <a *ngIf="auth.isAdmin()" routerLink="/admin/users" (click)="mobileOpen = false">Users</a>
     <button (click)="logout()">Log out</button>
   </nav>

@@ -1,0 +1,43 @@
+﻿<main class="messaging-page">
+  <header class="page-heading">
+    <div><p class="eyebrow">LEARN TOGETHER</p><h1>Your <span>conversations.</span></h1><p>Ask a question. Get guidance. Keep moving forward.</p></div>
+    <button class="secondary" (click)="push.enable()" [disabled]="push.busy()">Enable notifications</button>
+  </header>
+  <p class="notice" role="status" *ngIf="push.status()">{{ push.status() }}</p>
+  <p class="notice" role="status" *ngIf="notice()">{{ notice() }}</p>
+  <section class="start-bar">
+    <label for="course">Get help with a course</label>
+    <select id="course" [(ngModel)]="courseId"><option value="">Choose a course</option><option *ngFor="let course of courses()" [value]="course.id">{{ course.title }}</option></select>
+    <button (click)="start()" [disabled]="!courseId || busy()">Ask an advisor</button>
+    <button class="secondary" *ngIf="auth.isAdmin()" (click)="adminPanel.set(!adminPanel())" [attr.aria-expanded]="adminPanel()">Manage advisors</button>
+  </section>
+  <section class="assignment" *ngIf="adminPanel() && auth.isAdmin()">
+    <h2>Assign a course advisor</h2>
+    <p>Select a course above and enter the email of an existing Advisor or Admin account. Existing conversations retain their current advisor.</p>
+    <label for="advisor">Advisor email</label><input id="advisor" type="email" [(ngModel)]="advisorEmail" placeholder="advisor@example.com">
+    <button (click)="assign()" [disabled]="!courseId || !advisorEmail || busy()">Save assignment</button>
+  </section>
+  <p class="notice error" role="alert" *ngIf="chat.error()">{{ chat.error() }} Your courses are still available.</p>
+  <div class="workspace" [class.conversation-open]="selected()">
+    <aside class="inbox">
+      <div class="inbox-heading"><h2>Inbox</h2><span>{{ chat.conversations().length }}</span></div>
+      <p class="empty-copy" *ngIf="chat.loading()">Loading conversations...</p>
+      <p class="empty-copy" *ngIf="!chat.loading() && !chat.conversations().length">Your conversations will appear here. Choose a course to get started.</p>
+      <button class="conversation" *ngFor="let conversation of chat.conversations()" (click)="select(conversation)" [class.active]="selected()?.id === conversation.id">
+        <strong>{{ conversation.courseTitle }}</strong><span>{{ conversation.learnerName }} · {{ conversation.advisorName }}</span>
+      </button>
+    </aside>
+    <section class="thread" *ngIf="selected() as conversation; else welcome">
+      <header class="thread-heading"><button class="back secondary" (click)="selected.set(null)">Back to inbox</button><h2>{{ conversation.courseTitle }}</h2><p>{{ conversation.learnerName }} &amp; {{ conversation.advisorName }}</p></header>
+      <div class="messages" aria-label="Conversation messages" aria-live="polite">
+        <p class="empty-copy" *ngIf="!chat.messages().length">Start with your question and a little context.</p>
+        <article *ngFor="let message of chat.messages()" [class.own]="message.senderId === auth.currentUser()?.username">
+          <strong>{{ message.senderName }}</strong><p>{{ message.text }}</p><time>{{ message.createdAt?.toDate() | date:'short' }}</time>
+        </article>
+        <p class="history-note" *ngIf="chat.messages().length === 100">Showing the latest 100 messages.</p>
+      </div>
+      <form class="composer" (ngSubmit)="send()"><label for="message">Your message</label><textarea id="message" name="message" [(ngModel)]="draft" maxlength="4000" rows="3" placeholder="What would you like help with?"></textarea><div><span>{{ draft.length }}/4000</span><button type="submit" [disabled]="!draft.trim() || busy()">{{ busy() ? 'Sending...' : 'Send message' }}</button></div></form>
+    </section>
+    <ng-template #welcome><section class="welcome"><div class="chat-symbol" aria-hidden="true">↗</div><p class="eyebrow">A LITTLE GUIDANCE GOES A LONG WAY</p><h2>Space for your next question.</h2><p>Connect with a course advisor and keep your learning conversations in one place.</p></section></ng-template>
+  </div>
+</main>

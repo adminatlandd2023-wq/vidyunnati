@@ -450,3 +450,18 @@ A production-grade private membership system would require an authentication/bac
 - **GitHub Pages:** `.github/workflows/deploy.yml` builds and deploys on pushes to `main` and supports manual `workflow_dispatch`. It chooses a repository subpath base URL by default and switches to `/` when `public/CNAME` is added for the later custom-domain setup.
 - **Prototype state:** The three demo accounts are hardcoded in the client; login state uses `sessionStorage`; course progress and recently accessed courses use account-keyed `localStorage`. No backend, database, secure access control, payment processing, subscription enforcement, cross-device sync, or activity logging has been added.
 - **Build verification note:** The project source and content metadata were created and statically checked for TypeScript syntax, JSON validity, and asset-path completeness. A full Angular dependency install/build was not run in this environment: its installed Node.js runtime is `22.16.0`, below Angular 22's required Node `22.22.3` line, and npm registry requests from the container did not complete. Run `nvm use` (or install Node `22.22.3`), then `npm install` and `npm run build` before publishing.
+
+## Firebase Google sign-in integration (Dec 2026)
+
+- Added Firebase JavaScript SDK 13.5.1 and isolated provider logic in `src/app/core/firebase/`.
+- `AuthService` remains the application-facing auth facade; course and dashboard components do not import Firebase.
+- Google sign-in uses Firebase Authentication popup flow, because the app is hosted on GitHub Pages rather than Firebase Hosting.
+- Auth persistence is `browserSessionPersistence`: survives refresh, ends with the browser tab/window session.
+- Firebase UID is used as the learner progress key.
+- All new Google accounts default to Learner. Admin and Advisor roles come only from Firebase Auth custom claims.
+- Added a trusted local Firebase Admin SDK utility in `tools/firebase-admin/` to assign roles; service-account JSON is explicitly gitignored.
+- Removed hardcoded demo credentials from the application bundle.
+- The Vidyunnati Firebase web configuration is present. Live Google sign-in still needs verification.
+- `FIREBASE_GOOGLE_SIGNIN_SETUP.md` contains setup and deployment steps.
+- This change integrates authentication only; it does not secure static course assets on GitHub Pages or add Firestore, messaging, advisor assignment or push notifications.
+- The application lockfile includes Firebase 13.5.1.

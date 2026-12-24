@@ -6,3 +6,15 @@
 !.vscode/extensions.json
 npm-debug.log*
 .DS_Store
+
+# Firebase Admin SDK credentials must never be committed.
+tools/firebase-admin/*.json
+!tools/firebase-admin/package.json
+!tools/firebase-admin/package-lock.json
+tools/firebase-admin/node_modules/
+**/service-account*.json
+**/*firebase-adminsdk*.json
+
+/functions/node_modules/
+/firebase-debug.log*
+/firestore-debug.log*

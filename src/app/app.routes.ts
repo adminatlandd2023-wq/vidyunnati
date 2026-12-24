@@ -4,16 +4,22 @@ import { PublicHomeComponent } from './features/public/public-home.component';
 import { LoginComponent } from './features/auth/login.component';
 import { WelcomeComponent } from './features/auth/welcome.component';
 import { AuthenticatedLayoutComponent } from './shared/components/authenticated-layout.component';
+import { LegalPageComponent } from './features/legal/legal-page.component';
 
 export const routes: Routes = [
   { path: '', component: PublicHomeComponent, pathMatch: 'full' },
   { path: 'login', component: LoginComponent },
+  { path: 'terms', component: LegalPageComponent, data: { legalPage: 'terms' } },
+  { path: 'acceptable-use', component: LegalPageComponent, data: { legalPage: 'acceptable-use' } },
+  { path: 'disclaimer', component: LegalPageComponent, data: { legalPage: 'disclaimer' } },
+  { path: 'privacy', component: LegalPageComponent, data: { legalPage: 'privacy' } },
   { path: 'welcome', component: WelcomeComponent, canActivate: [authGuard] },
   {
     path: '',
     component: AuthenticatedLayoutComponent,
     canActivate: [authGuard],
     children: [
+      { path: 'messages', loadComponent: () => import('./features/advisor-messaging/messaging.component').then(m => m.MessagingComponent) },
       { path: 'dashboard', loadComponent: () => import('./features/dashboard/dashboard.component').then((m) => m.DashboardComponent) },
       { path: 'catalogue', loadComponent: () => import('./features/courses/catalogue.component').then((m) => m.CatalogueComponent) },
       { path: 'courses/:courseId', loadComponent: () => import('./features/courses/course-overview.component').then((m) => m.CourseOverviewComponent) },

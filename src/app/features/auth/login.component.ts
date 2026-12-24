@@ -1,34 +1,52 @@
 import { CommonModule } from '@angular/common';
-import { Component, inject } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import { Component, inject, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../core/services/auth.service';
 
 @Component({
   selector: 'app-login',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink],
+  imports: [CommonModule, RouterLink],
   templateUrl: './login.component.html',
   styleUrl: './login.component.scss'
 })
 export class LoginComponent {
-  private readonly auth = inject(AuthService);
+  readonly auth = inject(AuthService);
   private readonly router = inject(Router);
-  username = '';
-  password = '';
-  showPassword = false;
-  errorMessage = '';
+  readonly errorMessage = signal('');
+  readonly googleSignInBusy = signal(false);
 
-  submit(): void {
-    this.errorMessage = '';
-    if (!this.username.trim() || !this.password) {
-      this.errorMessage = 'Enter your username and password to continue.';
-      return;
+  async signInWithGoogle(): Promise<void> {
+    this.errorMessage.set('');
+    this.googleSignInBusy.set(true);
+
+    try {
+      await this.auth.signInWithGoogle();
+      await this.router.navigateByUrl('/welcome');
+    } catch (error: unknown) {
+      this.errorMessage.set(this.toUserMessage(error));
+    } finally {
+      this.googleSignInBusy.set(false);
     }
-    if (!this.auth.login(this.username, this.password)) {
-      this.errorMessage = 'Those credentials do not match a Vidyunnati demo account.';
-      return;
+  }
+
+  private toUserMessage(error: unknown): string {
+    const code = typeof error === 'object' && error !== null && 'code' in error
+      ? String((error as { code?: unknown }).code)
+      : '';
+
+    switch (code) {
+      case 'auth/popup-closed-by-user': return 'The Google sign-in window was closed before sign-in completed.';
+      case 'auth/popup-blocked': return 'Your browser blocked the sign-in window. Allow pop-ups for vidyunnati.in and try again.';
+      case 'auth/cancelled-popup-request': return 'A sign-in request is already open. Complete it or close it before trying again.';
+      case 'auth/unauthorized-domain': return 'This website domain is not authorised in Firebase Authentication. Add vidyunnati.in to Firebase Authorized domains.';
+      case 'auth/operation-not-allowed': return 'Google sign-in is not enabled in the Firebase project yet.';
+      case 'auth/network-request-failed': return 'A network error interrupted Google sign-in. Check your connection and try again.';
+      case 'auth/too-many-requests': return 'Too many sign-in attempts were made. Please try again later.';
+      case 'auth/account-exists-with-different-credential': return 'An account already exists with this email using another sign-in method. Contact support.';
+      default:
+        if (error instanceof Error && error.message) return error.message;
+        return 'Google sign-in could not be completed. Please try again.';
     }
-    void this.router.navigateByUrl('/welcome');
   }
 }

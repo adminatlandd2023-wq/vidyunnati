@@ -16,8 +16,8 @@ export class AuthenticatedLayoutComponent {
   profileOpen = false;
   mobileOpen = false;
 
-  logout(): void {
-    this.auth.logout();
-    void this.router.navigateByUrl('/');
+  async logout(): Promise<void> {
+    await this.auth.logout();
+    await this.router.navigateByUrl('/');
   }
 }

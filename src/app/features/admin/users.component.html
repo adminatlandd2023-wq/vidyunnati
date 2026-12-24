@@ -1,9 +1,10 @@
 <main class="users-page page-container">
-  <div class="users-heading"><div><p class="eyebrow">ADMINISTRATION</p><h1>Platform <span>users.</span></h1><p>A read-only view of the accounts currently seeded in the V1 prototype.</p></div><div class="user-count"><strong>{{ users.length }}</strong><span>REGISTERED<br>ACCOUNTS</span></div></div>
-  <section class="users-table-wrap">
-    <table><thead><tr><th>FIRST NAME</th><th>LAST NAME</th><th>EMAIL</th><th>DATE JOINED</th><th>USERNAME</th><th>ROLE</th></tr></thead>
-      <tbody><tr *ngFor="let user of users"><td><div class="user-cell"><span class="user-avatar">{{ user.firstName.charAt(0) }}{{ user.lastName.charAt(0) }}</span><strong>{{ user.firstName }}</strong></div></td><td>{{ user.lastName }}</td><td>{{ user.email }}</td><td>{{ user.dateJoined }}</td><td><code>{{ user.username }}</code></td><td><span class="role-pill" [class.role-pill--admin]="user.role === 'Admin'">{{ user.role }}</span></td></tr></tbody>
-    </table>
+  <div class="users-heading"><div><p class="eyebrow">ADMINISTRATION</p><h1>Platform <span>users.</span></h1><p>Account identity and sign-in are managed by Firebase Authentication.</p></div></div>
+  <section class="users-table-wrap users-empty-state">
+    <span class="users-empty-icon">◎</span>
+    <h2>User identities are managed securely</h2>
+    <p>The public Angular app does not list or administer every Firebase account. Privileged account-management operations must remain outside the browser.</p>
+    <p>Use the Firebase Console for account inspection. Assign Admin or Advisor roles through the trusted Admin SDK utility included with this project.</p>
   </section>
-  <p class="users-note"><span>ⓘ</span> User data is seeded in the frontend for demonstration. It is not connected to a database and is not protected by server-side access control.</p>
+  <p class="users-note"><span>ⓘ</span> Production roles are read from Firebase Authentication custom claims. A user cannot grant themselves Admin or Advisor access from the browser.</p>
 </main>

@@ -1,0 +1,92 @@
+<div class="legal-page">
+  <header class="legal-topbar">
+    <div class="legal-topbar__inner">
+      <a class="legal-wordmark" routerLink="/" aria-label="Vidyunnati home">VIDYUNNATI<span>.</span></a>
+      <div class="legal-topbar__right">
+        <span class="legal-topbar__label">LEGAL &amp; POLICIES</span>
+        <a routerLink="/" class="legal-back-link"><span aria-hidden="true">←</span> Back to Vidyunnati</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="legal-layout">
+    <article class="legal-article">
+      <div class="legal-eyebrow"><span></span>{{ page.eyebrow }}</div>
+      <h1>{{ page.title }}</h1>
+      <p class="legal-intro">{{ page.intro }}</p>
+
+      <div class="legal-meta">
+        <span><i></i> EFFECTIVE DATE</span>
+        <strong>{{ lastUpdated }}</strong>
+        <span class="legal-meta__separator">/</span>
+        <span>INDIA</span>
+      </div>
+
+      <section class="operator-card" aria-label="Platform operator details">
+        <div class="operator-card__icon">V</div>
+        <div>
+          <span class="operator-card__label">PLATFORM OPERATOR</span>
+          <strong>[FULL HUF NAME AS SHOWN ON THE HUF PAN]</strong>
+          <p>Hindu Undivided Family · Acting through its Karta, [FULL LEGAL NAME OF KARTA]</p>
+          <p class="operator-card__contact">Legal correspondence: <a [href]="'mailto:' + contactEmail">{{ contactEmail }}</a></p>
+          <p>Business address: [BUSINESS ADDRESS]</p>
+          <p>Grievance Officer: [NAME AND DESIGNATION TO BE INSERTED]</p>
+        </div>
+      </section>
+
+      <div class="legal-review-note">
+        <span class="legal-review-note__mark">!</span>
+        <p><strong>Publication details to complete:</strong> replace the bracketed HUF name, Karta name, business address and Grievance Officer details before publishing these policies as final.</p>
+      </div>
+
+      <nav class="legal-mobile-toc" aria-label="Policy contents">
+        <span>ON THIS PAGE</span>
+        <div>
+          <button *ngFor="let section of page.sections" (click)="scrollTo(section.id)">{{ section.heading }}</button>
+        </div>
+      </nav>
+
+      <div class="legal-content">
+        <section class="legal-section" *ngFor="let section of page.sections" [id]="section.id">
+          <h2>{{ section.heading }}</h2>
+          <p *ngFor="let paragraph of section.paragraphs">{{ paragraph }}</p>
+          <ul *ngIf="section.bullets?.length">
+            <li *ngFor="let bullet of section.bullets">{{ bullet }}</li>
+          </ul>
+          <aside class="legal-callout" *ngIf="section.note">
+            <span>{{ section.note.label }}</span>
+            <p>{{ section.note.text }}</p>
+          </aside>
+        </section>
+      </div>
+
+      <div class="legal-endnote">
+        <span class="legal-endnote__line"></span>
+        <p>Vidyunnati <i>·</i> Learn. Grow. Elevate.</p>
+        <span class="legal-endnote__line"></span>
+      </div>
+    </article>
+
+    <aside class="legal-sidebar">
+      <div class="legal-sidebar__card">
+        <span class="legal-sidebar__eyebrow">IN THIS DOCUMENT</span>
+        <button *ngFor="let section of page.sections" (click)="scrollTo(section.id)">{{ section.heading }}</button>
+        <div class="legal-sidebar__divider"></div>
+        <a [href]="'mailto:' + contactEmail">Questions? Contact us <span>↗</span></a>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="legal-footer">
+    <div class="legal-footer__inner">
+      <a class="legal-wordmark" routerLink="/">VIDYUNNATI<span>.</span></a>
+      <nav aria-label="Legal pages">
+        <a routerLink="/terms" routerLinkActive="is-active">Terms</a>
+        <a routerLink="/acceptable-use" routerLinkActive="is-active">Acceptable Use</a>
+        <a routerLink="/disclaimer" routerLinkActive="is-active">Disclaimer</a>
+        <a routerLink="/privacy" routerLinkActive="is-active">Privacy</a>
+      </nav>
+      <span class="legal-footer__copy">© 2026 VIDYUNNATI</span>
+    </div>
+  </footer>
+</div>

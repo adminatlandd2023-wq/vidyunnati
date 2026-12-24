@@ -1,26 +1,31 @@
 # VIDYUNNATI
 
-A premium, documentation-first learning platform prototype built with Angular and designed for GitHub Pages.
+A premium, documentation-first learning platform built with Angular and hosted on GitHub Pages.
 
 > Elevate lives through the power of shared knowledge.
 
-## V1 scope
+## Current V1 scope
 
-- Public one-page landing site with course catalogue, pricing, and contact information.
-- Three seeded demo accounts, simulated role-aware navigation, and a read-only admin Users page.
-- Learning dashboard, nine course paths, module/lesson navigation, and local lesson progress.
+- Public landing page, course catalogue, pricing and contact information.
+- Firebase Authentication with Google Account sign-in.
+- Role-aware navigation using trusted Firebase custom claims (`Learner`, `Advisor`, `Admin`).
+- Learning dashboard and nine course paths with module/lesson navigation.
 - Markdown lessons loaded on demand from `src/assets/content`.
-- GitHub Flavoured Markdown, Prism syntax highlighting, line numbers, copy-code buttons, Mermaid diagrams, and standardised callouts.
-- Hash-based routing for GitHub Pages.
-- Automatic deployment on pushes to `main`, with a manual workflow trigger.
+- GitHub Flavoured Markdown, Prism syntax highlighting, Mermaid diagrams and standardised callouts.
+- Legal pages: Terms of Use, Acceptable Use, Disclaimer and Privacy Policy.
+- GitHub Pages deployment on pushes to `main`, plus a manual workflow trigger.
 
-## Important prototype limitation
+## Important production boundaries
 
-This is a **static prototype**, not a secure subscription platform. Demo credentials, user records, course content, and role checks are shipped to the browser and can be inspected or bypassed. Progress and recent-course state are stored in the current browser only. There is no real authentication, database, server-side authorisation, payment processing, or subscription enforcement. Do not use real passwords or confidential content in this V1.
+Google sign-in now uses Firebase Authentication. New Google accounts receive the least-privileged `Learner` role by default. Admin and Advisor roles must be assigned using the trusted Admin SDK utility in `tools/firebase-admin`; never grant these roles from browser code or based on an email address.
+
+This release does **not** yet include a server-side user profile directory, Firestore-backed progress, messaging, advisor assignment, push notifications, payment processing or subscription enforcement. Course lessons are shipped as static assets through GitHub Pages and can be retrieved by URL; client-side route guards do not make static files private. Do not use client-side role checks as the security boundary for private or paid content.
+
+The learner's course progress and recently accessed courses are stored in browser `localStorage`. Firebase Auth uses browser session persistence: a refresh preserves the session, while ending the browser tab/window session clears it.
 
 ## Requirements
 
-- Node.js `22.22.3` (see `.nvmrc`; Angular 22 also supports the documented Node 24 line).
+- Node.js `22.22.3` (see `.nvmrc`; use the project's pinned version for reproducible local builds).
 - npm 10 or later.
 
 ## Run locally
@@ -30,42 +35,32 @@ npm install
 npm start
 ```
 
-Open the local URL printed by Angular CLI, normally `http://localhost:4200`. Commit the generated `package-lock.json` to the repository so GitHub Actions can use `npm ci` for reproducible installs.
+Open the local URL printed by Angular CLI, normally `http://localhost:4200`. To test Google sign-in locally, use a staging Firebase project where possible and authorise `localhost` in that project's Authentication settings.
 
-## Demo accounts
+## Firebase Google Account sign-in
 
-| Role | Username | Password |
-|---|---|---|
-| Learner | `kshitiz` | `kshitiz` |
-| Learner | `ksaroj` | `ksaroj` |
-| Admin | `sahuf` | `sahuf` |
+The Firebase Web App configuration for project `vidyunnati` is populated in `src/app/core/firebase/firebase.config.ts`. The Firebase browser config contains public project identifiers, not service-account credentials. Never put a service-account JSON file, Admin SDK private key or other server credential in `src/`, `public/` or a browser bundle.
 
-The account list is intentionally hardcoded for this prototype. The session survives page refreshes in the same tab and ends when the tab is closed. Course progress and recently accessed courses are stored in `localStorage`, keyed by username.
+Before login can work, enable the Google provider in Firebase Authentication and add `vidyunnati.in` (and `www.vidyunnati.in` if it serves the login page) to Authentication's Authorized domains. See [FIREBASE_GOOGLE_SIGNIN_SETUP.md](./FIREBASE_GOOGLE_SIGNIN_SETUP.md) for the complete setup, role assignment and production checklist.
+
+All Google accounts can currently create a Learner account by signing in. If registration should be invitation-only, implement a trusted server-side admission check before opening sign-in to the public.
+
+## Trusted role assignment
+
+Sign in once with the intended administrator account, then use the Firebase Admin SDK script under `tools/firebase-admin` to assign the `Admin` custom claim. Keep the service-account JSON outside the repository and set `GOOGLE_APPLICATION_CREDENTIALS` to its secure path. See the setup guide for exact steps.
 
 ## Course content authoring
 
-- Course/module/lesson titles, ordering, and Markdown paths are in `src/assets/data/courses.json`.
+- Course/module/lesson titles, ordering and Markdown paths are in `src/assets/data/courses.json`.
 - Individual Markdown files are under `src/assets/content/<course>/<module>/<lesson>.md`.
 - Course-specific card visuals and images belong in `src/assets/courses/<course-id>/`.
 - Shared reusable assets belong in `src/assets/shared/`.
 
 ### Supported Markdown conventions
 
-- GitHub Flavoured Markdown: headings, links, lists, tables, task lists, and fenced code blocks.
-- Code fence languages: C#, TypeScript, JavaScript, HTML, CSS, SQL, JSON, Bash, PowerShell.
-- Callouts:
-
-  ```markdown
-  > [!TIP]
-  > A useful tip.
-
-  > [!WARNING]
-  > A safety warning.
-
-  > [!IMPORTANT]
-  > A key point.
-  ```
-
+- GitHub Flavoured Markdown: headings, links, lists, tables, task lists and fenced code blocks.
+- Code fence languages: C#, TypeScript, JavaScript, HTML, CSS, SQL, JSON, Bash and PowerShell.
+- Callouts: `> [!TIP]`, `> [!WARNING]` and `> [!IMPORTANT]`.
 - Mermaid: use a fenced code block with `mermaid` as the language.
 - YouTube: use a fenced block with `youtube` and an 11-character YouTube video ID on the next line. The thumbnail is shown first; the iframe is created only when the reader presses Play.
 
@@ -73,13 +68,10 @@ Do not add arbitrary HTML or Angular component tags to lesson Markdown. Angular'
 
 ## GitHub Pages deployment
 
-1. Create a GitHub repository and push this project to its `main` branch.
-2. In **Settings → Pages**, set **Build and deployment → Source** to **GitHub Actions**.
-3. The workflow in `.github/workflows/deploy.yml` builds and deploys after every push to `main`; it can also be started manually from the Actions tab.
-4. Before adding a custom domain, the workflow automatically uses the repository subpath as Angular's base URL.
-5. After the site is reviewed and the custom domain is ready, add `public/CNAME` containing `vidyunnati.in` (one line), configure the custom domain under GitHub Pages, and complete the DNS records at your registrar. The workflow will then build with `/` as the base URL.
-
-The chosen domain is a project decision, not confirmation that it has been registered or that DNS is configured.
+1. In repository Settings → Pages, set **Build and deployment → Source** to **GitHub Actions**.
+2. Keep `public/CNAME` containing `vidyunnati.in`.
+3. The workflow detects the CNAME and builds Angular with base href `/`.
+4. Before pushing a dependency change, run `npm install` locally and commit both `package.json` and the regenerated `package-lock.json`. The workflow uses `npm ci` when a lockfile exists, so the lockfile must match `package.json`.
 
 ## Build
 
@@ -88,10 +80,3 @@ npm run build
 ```
 
 The deployable static site is written to `dist/vidyunnati/browser`.
-
-## Notes for review
-
-- The initial course material is starter content for review, not a fully validated final curriculum.
-- Vehicle maintenance notes deliberately defer exact model-specific capacities, pressures, intervals, and procedures to the correct owner manuals or official service information.
-- Generated course-card visuals are illustrative, not exact representations of every year/variant.
-- No estimated reading times, global search, bookmarks, quizzes, interactive exercises, light mode, self-registration, user management, activity logging, or payment features are included in V1.

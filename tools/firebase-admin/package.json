@@ -1,0 +1,11 @@
+{
+  "name": "vidyunnati-firebase-admin-tools",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "set-role": "node set-role.mjs"
+  },
+  "dependencies": {
+    "firebase-admin": "14.7.0"
+  }
+}

@@ -1,0 +1,18 @@
+﻿rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function admin() { return signedIn() && (request.auth.token.get('admin', false) == true || request.auth.token.get('role', '') == 'Admin'); }
+    function member(data) { return signedIn() && (admin() || request.auth.uid in data.participants); }
+    match /conversations/{id} {
+      allow read: if member(resource.data);
+      allow write: if false;
+      match /messages/{messageId} {
+        allow read: if member(get(/databases/$(database)/documents/conversations/$(id)).data);
+        allow write: if false;
+      }
+    }
+    match /courseAdvisorAssignments/{id} { allow read: if signedIn(); allow write: if false; }
+    match /{document=**} { allow read, write: if false; }
+  }
+}
