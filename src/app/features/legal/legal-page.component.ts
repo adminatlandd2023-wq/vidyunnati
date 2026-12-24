@@ -202,12 +202,14 @@ const LEGAL_PAGES: Record<LegalDocumentKey, LegalPage> = {
         'When you first sign in with Google, Firebase Authentication creates an account for Vidyunnati. The website has no integrated checkout or payment gateway.',
         'The application uses your Firebase user ID, display name, email address, account creation date and role to identify you and display the appropriate navigation. Google handles your Google password.',
         'The browser stores completed lessons, recently accessed courses and the last lesson visited under your Firebase user ID. This progress does not sync across devices.',
+        'If you use advisor messaging, Firebase stores your course conversations, message text, sender identity and timestamps. Assigned advisors and administrators can access those conversations. If you enable browser notifications, a device notification token is stored so a new-message alert can be sent without message text.',
         'If you email us, we receive the email address and the contents and attachments you choose to send. The hosting provider and other service providers may also process technical information needed to deliver, secure and operate the website.'
       ], note: { label: 'Account records', text: 'Signing out ends your session. It does not delete your Firebase account or the learning progress saved on this browser.' }},
       { id: 'purposes', heading: '3. Why information is handled', bullets: [
         'To display the website and deliver course pages and learning resources.',
         'To sign you in, display your account and role, and preserve learning progress within the browser.',
         'To respond to messages and support requests that you send to us.',
+        'To route course questions to assigned advisors and, if you opt in, alert your device when a new message arrives.',
         'To maintain service reliability, diagnose faults and protect the website from misuse.',
         'To meet legal obligations and establish, exercise or defend legal claims where necessary.'
       ]},
@@ -216,7 +218,7 @@ const LEGAL_PAGES: Record<LegalDocumentKey, LegalPage> = {
         'The current source code does not include an advertising-cookie system or analytics tracker. It uses browser storage for the functions described above. Browser settings may allow you to clear or restrict storage, although some features may stop working.'
       ]},
       { id: 'service-providers', heading: '5. Hosting and third-party services', paragraphs: [
-        'Google and Firebase provide sign-in and account services. The website is hosted through GitHub Pages. The website loads font resources from Google Fonts. Some lesson pages may load video content from YouTube’s privacy-enhanced embed domain when a learner chooses to play a video. These providers may receive technical information such as an IP address, browser information and request details when your browser connects to their services.',
+        'Google and Firebase provide sign-in, account, messaging database and optional push notification services. The website is hosted through GitHub Pages. The website loads font resources from Google Fonts. Some lesson pages may load video content from YouTube’s privacy-enhanced embed domain when a learner chooses to play a video. These providers may receive technical information such as an IP address, browser information and request details when your browser connects to their services.',
         'Those providers process information under their own terms and privacy notices. We do not control their independent practices. Review the relevant provider notices before using externally hosted content.',
         'The current website source does not integrate a payment processor. If payment, email marketing, analytics, customer-support or other services are added later, this Policy must be updated before those services are used to collect or share personal information.'
       ]},
@@ -226,6 +228,7 @@ const LEGAL_PAGES: Record<LegalDocumentKey, LegalPage> = {
       ]},
       { id: 'retention', heading: '7. Retention and deletion', paragraphs: [
         'Browser session information is generally removed when the relevant browser session ends. Learning progress stored in local storage may remain on your device until you clear the website’s local storage or it is otherwise removed.',
+        'Advisor conversations and notification device records are stored in Firebase. Signing out does not delete them. Contact us to request access to or deletion of your conversation data. Browser notification permission can be changed in your browser settings.',
         'Emails and related correspondence may be retained for as long as needed to respond, maintain business records, resolve disputes or meet legal obligations. Hosting and service-provider logs are handled according to the relevant provider’s retention practices.'
       ]},
       { id: 'security', heading: '8. Security', paragraphs: [

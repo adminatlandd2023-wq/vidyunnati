@@ -13,13 +13,14 @@ A premium, documentation-first learning platform built with Angular and hosted o
 - Markdown lessons loaded on demand from `src/assets/content`.
 - GitHub Flavoured Markdown, Prism syntax highlighting, Mermaid diagrams and standardised callouts.
 - Legal pages: Terms of Use, Acceptable Use, Disclaimer and Privacy Policy.
+- Course advisor conversations, admin advisor assignments and optional browser push notifications.
 - GitHub Pages deployment on pushes to `main`, plus a manual workflow trigger.
 
 ## Important production boundaries
 
 Google sign-in now uses Firebase Authentication. New Google accounts receive the least-privileged `Learner` role by default. Admin and Advisor roles must be assigned using the trusted Admin SDK utility in `tools/firebase-admin`; never grant these roles from browser code or based on an email address.
 
-This release does **not** yet include a server-side user profile directory, Firestore-backed progress, messaging, advisor assignment, push notifications, payment processing or subscription enforcement. Course lessons are shipped as static assets through GitHub Pages and can be retrieved by URL; client-side route guards do not make static files private. Do not use client-side role checks as the security boundary for private or paid content.
+This release does **not** yet include a server-side user profile directory, Firestore-backed progress, payment processing or subscription enforcement. Advisor conversations are stored in Firestore and delivered through the isolated messaging functions. Browser push requires each recipient to opt in on their device. Course lessons are shipped as static assets through GitHub Pages and can be retrieved by URL; client-side route guards do not make static files private. Do not use client-side role checks as the security boundary for private or paid content.
 
 The learner's course progress and recently accessed courses are stored in browser `localStorage`. Firebase Auth uses browser session persistence: a refresh preserves the session, while ending the browser tab/window session clears it.
 
