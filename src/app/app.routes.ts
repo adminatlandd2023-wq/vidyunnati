@@ -1,5 +1,5 @@
 import { Routes } from '@angular/router';
-import { authGuard, adminGuard } from './core/guards';
+import { authGuard, adminGuard, guestOnlyGuard } from './core/guards';
 import { PublicHomeComponent } from './features/public/public-home.component';
 import { LoginComponent } from './features/auth/login.component';
 import { WelcomeComponent } from './features/auth/welcome.component';
@@ -7,8 +7,8 @@ import { AuthenticatedLayoutComponent } from './shared/components/authenticated-
 import { LegalPageComponent } from './features/legal/legal-page.component';
 
 export const routes: Routes = [
-  { path: '', component: PublicHomeComponent, pathMatch: 'full' },
-  { path: 'login', component: LoginComponent },
+  { path: '', component: PublicHomeComponent, pathMatch: 'full', canActivate: [guestOnlyGuard] },
+  { path: 'login', component: LoginComponent, canActivate: [guestOnlyGuard] },
   { path: 'terms', component: LegalPageComponent, data: { legalPage: 'terms' } },
   { path: 'acceptable-use', component: LegalPageComponent, data: { legalPage: 'acceptable-use' } },
   { path: 'disclaimer', component: LegalPageComponent, data: { legalPage: 'disclaimer' } },

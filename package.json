@@ -7,9 +7,14 @@
     "node": "^22.22.3 || ^24.15.0 || ^26.0.0"
   },
   "scripts": {
+    "index:search": "node tools/build-search-index.mjs",
+    "prestart": "npm run index:search",
     "start": "ng serve --host 0.0.0.0",
+    "prebuild": "npm run index:search",
     "build": "ng build --configuration production",
+    "prebuild:dev": "npm run index:search",
     "build:dev": "ng build --configuration development",
+    "prewatch": "npm run index:search",
     "watch": "ng build --watch --configuration development"
   },
   "dependencies": {

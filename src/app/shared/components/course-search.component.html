@@ -1,0 +1,22 @@
+<div class="search-box">
+  <label class="visually-hidden" for="course-search-input">Search course lessons</label>
+  <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.7"/><path d="m16 16 5 5"/></svg>
+  <input id="course-search-input" #searchInput type="search" autocomplete="off" [value]="query"
+    [placeholder]="courseId ? 'Search this course' : 'Search all lessons'"
+    [attr.aria-label]="courseId ? 'Search lessons in ' + courseTitle : 'Search all course lessons'"
+    (input)="onInput(searchInput.value)" (focus)="onFocus()"
+    (keydown.enter)="openFirst()" (keydown.escape)="open = false" />
+  <span class="scope" *ngIf="courseId && courseTitle">{{ courseTitle }}</span>
+</div>
+<div class="search-results" *ngIf="open" role="region" aria-label="Lesson search results">
+  <div class="results-heading">{{ courseId ? 'IN THIS COURSE' : 'ALL COURSES' }}</div>
+  <p class="results-state" *ngIf="loading">Searching lessons…</p>
+  <p class="results-state" *ngIf="error">Search is unavailable right now.</p>
+  <p class="results-state" *ngIf="!loading && !error && !results.length">No lessons found for “{{ query }}”.</p>
+  <a class="result" *ngFor="let result of results"
+    [routerLink]="['/courses', result.courseId, result.moduleId, result.lessonId]" (click)="clear()">
+    <strong>{{ result.lessonTitle }}</strong>
+    <span>{{ result.courseTitle }} · {{ result.moduleTitle }}</span>
+    <small>{{ result.snippet }}</small>
+  </a>
+</div>

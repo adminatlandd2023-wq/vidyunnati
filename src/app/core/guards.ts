@@ -9,6 +9,13 @@ export const authGuard: CanActivateFn = async () => {
   return auth.isAuthenticated() ? true : router.createUrlTree(['/login']);
 };
 
+export const guestOnlyGuard: CanActivateFn = async () => {
+  const auth = inject(AuthService);
+  const router = inject(Router);
+  await auth.waitUntilReady();
+  return auth.isAuthenticated() ? router.createUrlTree(['/dashboard']) : true;
+};
+
 export const adminGuard: CanActivateFn = async () => {
   const auth = inject(AuthService);
   const router = inject(Router);
