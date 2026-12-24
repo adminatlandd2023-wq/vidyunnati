@@ -6,7 +6,7 @@ A premium, documentation-first learning platform built with Angular and hosted o
 
 ## Current V1 scope
 
-- Public landing page, course catalogue, pricing and contact information.
+- Public landing page, course catalogue, membership information and contact details.
 - Firebase Authentication with Google Account sign-in.
 - Role-aware navigation using trusted Firebase custom claims (`Learner`, `Advisor`, `Admin`).
 - Learning dashboard and nine course paths with module/lesson navigation.

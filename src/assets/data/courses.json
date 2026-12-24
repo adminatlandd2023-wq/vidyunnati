@@ -4,7 +4,7 @@
     "title": "Angular",
     "shortTitle": "Angular",
     "categoryId": "technology-computing",
-    "description": "Build structured, maintainable web applications with components, routing, forms, and modern Angular patterns.",
+    "description": "Learn Angular in short, focused lessons across Beginner, Intermediate, and Advanced sections. Build from components and signals to forms, APIs, testing, and production design.",
     "eyebrow": "Frontend engineering",
     "image": "assets/courses/angular/cover.webp",
     "visualType": "abstract",
@@ -12,25 +12,422 @@
     "modules": [
       {
         "id": "foundations",
-        "title": "Foundations",
-        "description": "Understand the framework and the shape of an Angular application.",
+        "title": "Beginner",
+        "description": "Start an app, build components, render data, and navigate between pages.",
         "lessons": [
           {
             "id": "what-is-angular",
             "title": "What Angular Is",
             "contentPath": "assets/content/angular/foundations/what-is-angular.md"
+          },
+          {
+            "id": "typescript-readiness",
+            "title": "TypeScript Readiness",
+            "contentPath": "assets/content/angular/foundations/typescript-readiness.md"
+          },
+          {
+            "id": "http-readiness",
+            "title": "HTTP Readiness",
+            "contentPath": "assets/content/angular/foundations/http-readiness.md"
+          },
+          {
+            "id": "first-app",
+            "title": "Create and Run an App",
+            "contentPath": "assets/content/angular/foundations/first-app.md"
+          },
+          {
+            "id": "angular-workspace",
+            "title": "Explore the Workspace",
+            "contentPath": "assets/content/angular/foundations/angular-workspace.md"
+          },
+          {
+            "id": "component-tree",
+            "title": "Think in a Component Tree",
+            "contentPath": "assets/content/angular/foundations/component-tree.md"
+          },
+          {
+            "id": "first-component",
+            "title": "Your First Component",
+            "contentPath": "assets/content/angular/foundations/first-component.md"
+          },
+          {
+            "id": "template-expressions",
+            "title": "Safe Template Expressions",
+            "contentPath": "assets/content/angular/foundations/template-expressions.md"
+          },
+          {
+            "id": "template-bindings",
+            "title": "Template Bindings",
+            "contentPath": "assets/content/angular/foundations/template-bindings.md"
+          },
+          {
+            "id": "events-and-state",
+            "title": "Events and State",
+            "contentPath": "assets/content/angular/foundations/events-and-state.md"
+          },
+          {
+            "id": "control-flow",
+            "title": "Conditional and Repeated Views",
+            "contentPath": "assets/content/angular/foundations/control-flow.md"
+          },
+          {
+            "id": "class-and-style",
+            "title": "Class and Style Bindings",
+            "contentPath": "assets/content/angular/foundations/class-and-style.md"
+          },
+          {
+            "id": "pipes",
+            "title": "Display Values with Pipes",
+            "contentPath": "assets/content/angular/foundations/pipes.md"
+          },
+          {
+            "id": "signals-basics",
+            "title": "Signals and Derived Values",
+            "contentPath": "assets/content/angular/foundations/signals-basics.md"
+          },
+          {
+            "id": "component-styles",
+            "title": "Component Styles",
+            "contentPath": "assets/content/angular/foundations/component-styles.md"
+          },
+          {
+            "id": "empty-states",
+            "title": "Loading and Empty States",
+            "contentPath": "assets/content/angular/foundations/empty-states.md"
+          },
+          {
+            "id": "template-forms",
+            "title": "A First Form",
+            "contentPath": "assets/content/angular/foundations/template-forms.md"
+          },
+          {
+            "id": "shared-services",
+            "title": "Share Logic with a Service",
+            "contentPath": "assets/content/angular/foundations/shared-services.md"
+          },
+          {
+            "id": "router-basics",
+            "title": "First Routes",
+            "contentPath": "assets/content/angular/foundations/router-basics.md"
+          },
+          {
+            "id": "route-links",
+            "title": "Navigation Links",
+            "contentPath": "assets/content/angular/foundations/route-links.md"
+          },
+          {
+            "id": "debugging",
+            "title": "Debug an Angular Page",
+            "contentPath": "assets/content/angular/foundations/debugging.md"
+          },
+          {
+            "id": "first-test",
+            "title": "Your First Test",
+            "contentPath": "assets/content/angular/foundations/first-test.md"
+          },
+          {
+            "id": "beginner-exercise",
+            "title": "Hands-on: Build a Course List",
+            "contentPath": "assets/content/angular/foundations/beginner-exercise.md"
+          },
+          {
+            "id": "beginner-review",
+            "title": "Beginner Checkpoint",
+            "contentPath": "assets/content/angular/foundations/beginner-review.md"
           }
         ]
       },
       {
         "id": "components",
-        "title": "Components and Templates",
-        "description": "Compose interfaces using reusable components and declarative templates.",
+        "title": "Intermediate",
+        "description": "Connect components, services, forms, routes, and APIs with clear data flow.",
         "lessons": [
           {
             "id": "components-and-templates",
             "title": "Components and Templates",
             "contentPath": "assets/content/angular/components/components-and-templates.md"
+          },
+          {
+            "id": "component-inputs",
+            "title": "Inputs and Outputs",
+            "contentPath": "assets/content/angular/components/component-inputs.md"
+          },
+          {
+            "id": "content-projection",
+            "title": "Content Projection",
+            "contentPath": "assets/content/angular/components/content-projection.md"
+          },
+          {
+            "id": "component-lifecycle",
+            "title": "Component Lifecycle",
+            "contentPath": "assets/content/angular/components/component-lifecycle.md"
+          },
+          {
+            "id": "view-queries",
+            "title": "View Queries",
+            "contentPath": "assets/content/angular/components/view-queries.md"
+          },
+          {
+            "id": "dependency-injection",
+            "title": "Services and Dependency Injection",
+            "contentPath": "assets/content/angular/components/dependency-injection.md"
+          },
+          {
+            "id": "di-scopes",
+            "title": "Dependency Injection Scopes",
+            "contentPath": "assets/content/angular/components/di-scopes.md"
+          },
+          {
+            "id": "reactive-forms",
+            "title": "Reactive Forms",
+            "contentPath": "assets/content/angular/components/reactive-forms.md"
+          },
+          {
+            "id": "typed-forms",
+            "title": "Typed Forms",
+            "contentPath": "assets/content/angular/components/typed-forms.md"
+          },
+          {
+            "id": "form-validation",
+            "title": "Validate and Explain Errors",
+            "contentPath": "assets/content/angular/components/form-validation.md"
+          },
+          {
+            "id": "form-arrays",
+            "title": "Dynamic Form Arrays",
+            "contentPath": "assets/content/angular/components/form-arrays.md"
+          },
+          {
+            "id": "async-validation",
+            "title": "Async Validation",
+            "contentPath": "assets/content/angular/components/async-validation.md"
+          },
+          {
+            "id": "http-client",
+            "title": "Load Data with HttpClient",
+            "contentPath": "assets/content/angular/components/http-client.md"
+          },
+          {
+            "id": "http-errors",
+            "title": "HTTP Error States",
+            "contentPath": "assets/content/angular/components/http-errors.md"
+          },
+          {
+            "id": "rx-observables",
+            "title": "Observable Streams",
+            "contentPath": "assets/content/angular/components/rx-observables.md"
+          },
+          {
+            "id": "rx-switchmap",
+            "title": "Cancel Stale Searches",
+            "contentPath": "assets/content/angular/components/rx-switchmap.md"
+          },
+          {
+            "id": "signal-rxjs-interop",
+            "title": "Signals and RxJS Together",
+            "contentPath": "assets/content/angular/components/signal-rxjs-interop.md"
+          },
+          {
+            "id": "route-parameters",
+            "title": "Route Parameters and Guards",
+            "contentPath": "assets/content/angular/components/route-parameters.md"
+          },
+          {
+            "id": "route-resolvers",
+            "title": "Route Data Resolvers",
+            "contentPath": "assets/content/angular/components/route-resolvers.md"
+          },
+          {
+            "id": "local-state",
+            "title": "Local State Lifetime",
+            "contentPath": "assets/content/angular/components/local-state.md"
+          },
+          {
+            "id": "component-testing",
+            "title": "Test a Component",
+            "contentPath": "assets/content/angular/components/component-testing.md"
+          },
+          {
+            "id": "http-testing",
+            "title": "Test an HTTP Service",
+            "contentPath": "assets/content/angular/components/http-testing.md"
+          },
+          {
+            "id": "intermediate-exercise",
+            "title": "Hands-on: Course Search and Form",
+            "contentPath": "assets/content/angular/components/intermediate-exercise.md"
+          },
+          {
+            "id": "intermediate-review",
+            "title": "Intermediate Checkpoint",
+            "contentPath": "assets/content/angular/components/intermediate-review.md"
+          }
+        ]
+      },
+      {
+        "id": "advanced",
+        "title": "Advanced",
+        "description": "Design reliable state, secure boundaries, accessible experiences, and production delivery.",
+        "lessons": [
+          {
+            "id": "state-boundaries",
+            "title": "State Ownership and Boundaries",
+            "contentPath": "assets/content/angular/advanced/state-boundaries.md"
+          },
+          {
+            "id": "lazy-loading",
+            "title": "Lazy Loading Features",
+            "contentPath": "assets/content/angular/advanced/lazy-loading.md"
+          },
+          {
+            "id": "http-interceptors",
+            "title": "HTTP Interceptors",
+            "contentPath": "assets/content/angular/advanced/http-interceptors.md"
+          },
+          {
+            "id": "security-boundaries",
+            "title": "Security Boundaries",
+            "contentPath": "assets/content/angular/advanced/security-boundaries.md"
+          },
+          {
+            "id": "rendering-hydration",
+            "title": "Server Rendering and Hydration",
+            "contentPath": "assets/content/angular/advanced/rendering-hydration.md"
+          },
+          {
+            "id": "performance",
+            "title": "Measure and Improve Performance",
+            "contentPath": "assets/content/angular/advanced/performance.md"
+          },
+          {
+            "id": "accessibility",
+            "title": "Accessible Interactions",
+            "contentPath": "assets/content/angular/advanced/accessibility.md"
+          },
+          {
+            "id": "release-checklist",
+            "title": "Release a Learning Hub",
+            "contentPath": "assets/content/angular/advanced/release-checklist.md"
+          },
+          {
+            "id": "feature-boundaries",
+            "title": "Draw Feature Boundaries",
+            "contentPath": "assets/content/angular/advanced/feature-boundaries.md"
+          },
+          {
+            "id": "route-scoped-providers",
+            "title": "Scope Services to a Route",
+            "contentPath": "assets/content/angular/advanced/route-scoped-providers.md"
+          },
+          {
+            "id": "injection-tokens",
+            "title": "Inject Configuration Through a Token",
+            "contentPath": "assets/content/angular/advanced/injection-tokens.md"
+          },
+          {
+            "id": "state-machines",
+            "title": "Model an Async State Explicitly",
+            "contentPath": "assets/content/angular/advanced/state-machines.md"
+          },
+          {
+            "id": "rxjs-lifetimes",
+            "title": "End Streams With Their Owner",
+            "contentPath": "assets/content/angular/advanced/rxjs-lifetimes.md"
+          },
+          {
+            "id": "ngmodule-migration",
+            "title": "Migrate an NgModule Feature Gradually",
+            "contentPath": "assets/content/angular/advanced/ngmodule-migration.md"
+          },
+          {
+            "id": "component-contract-tests",
+            "title": "Test a Component Contract",
+            "contentPath": "assets/content/angular/advanced/component-contract-tests.md"
+          },
+          {
+            "id": "service-http-tests",
+            "title": "Test an HTTP Service Without a Server",
+            "contentPath": "assets/content/angular/advanced/service-http-tests.md"
+          },
+          {
+            "id": "router-flow-tests",
+            "title": "Test a Route as a User Journey",
+            "contentPath": "assets/content/angular/advanced/router-flow-tests.md"
+          },
+          {
+            "id": "accessibility-tests",
+            "title": "Check Accessibility in a Real Flow",
+            "contentPath": "assets/content/angular/advanced/accessibility-tests.md"
+          },
+          {
+            "id": "untrusted-html",
+            "title": "Treat Dynamic HTML as Untrusted",
+            "contentPath": "assets/content/angular/advanced/untrusted-html.md"
+          },
+          {
+            "id": "authorization-boundaries",
+            "title": "Enforce Access on the Server",
+            "contentPath": "assets/content/angular/advanced/authorization-boundaries.md"
+          },
+          {
+            "id": "csrf-and-credentials",
+            "title": "Review Credentials and Cross-Site Requests",
+            "contentPath": "assets/content/angular/advanced/csrf-and-credentials.md"
+          },
+          {
+            "id": "rendering-strategy",
+            "title": "Choose a Rendering Strategy Per Route",
+            "contentPath": "assets/content/angular/advanced/rendering-strategy.md"
+          },
+          {
+            "id": "hydration-mismatches",
+            "title": "Diagnose Hydration Mismatches",
+            "contentPath": "assets/content/angular/advanced/hydration-mismatches.md"
+          },
+          {
+            "id": "deferred-views",
+            "title": "Defer a Heavy View",
+            "contentPath": "assets/content/angular/advanced/deferred-views.md"
+          },
+          {
+            "id": "core-web-vitals",
+            "title": "Measure the User's Wait",
+            "contentPath": "assets/content/angular/advanced/core-web-vitals.md"
+          },
+          {
+            "id": "large-list-performance",
+            "title": "Keep Large Lists Responsive",
+            "contentPath": "assets/content/angular/advanced/large-list-performance.md"
+          },
+          {
+            "id": "environment-config",
+            "title": "Separate Public Configuration From Secrets",
+            "contentPath": "assets/content/angular/advanced/environment-config.md"
+          },
+          {
+            "id": "deployment-rewrites",
+            "title": "Test a Direct Route Refresh",
+            "contentPath": "assets/content/angular/advanced/deployment-rewrites.md"
+          },
+          {
+            "id": "upgrade-strategy",
+            "title": "Upgrade Angular in Small Steps",
+            "contentPath": "assets/content/angular/advanced/upgrade-strategy.md"
+          },
+          {
+            "id": "observability",
+            "title": "Make Failures Diagnosable",
+            "contentPath": "assets/content/angular/advanced/observability.md"
+          },
+          {
+            "id": "ai-assisted-review",
+            "title": "Review AI-Assisted Code",
+            "contentPath": "assets/content/angular/advanced/ai-assisted-review.md"
+          },
+          {
+            "id": "capstone-integration",
+            "title": "Capstone: Integrate a Learning Hub Slice",
+            "contentPath": "assets/content/angular/advanced/capstone-integration.md"
           }
         ]
       }

@@ -4,7 +4,7 @@
     <nav class="desktop-links" aria-label="Main navigation">
       <button (click)="scrollTo('why')">Why Vidyunnati</button>
       <button (click)="scrollTo('courses')">Courses</button>
-      <button (click)="scrollTo('pricing')">Pricing</button>
+      <button (click)="scrollTo('pricing')">Membership</button>
       <button (click)="scrollTo('contact')">Contact</button>
     </nav>
     <div class="nav-actions">
@@ -15,7 +15,7 @@
   <div id="mobile-nav" class="mobile-links" [class.mobile-links--open]="mobileMenuOpen">
     <button (click)="scrollTo('why')">Why Vidyunnati</button>
     <button (click)="scrollTo('courses')">Courses</button>
-    <button (click)="scrollTo('pricing')">Pricing</button>
+    <button (click)="scrollTo('pricing')">Membership</button>
     <button (click)="scrollTo('contact')">Contact</button>
     <a routerLink="/login">Login</a>
   </div>
@@ -129,7 +129,7 @@
       </div>
       <div class="pricing-card">
         <div class="pricing-card-top"><span>VIDYUNNATI MEMBERSHIP</span><span class="pricing-live-dot">●</span></div>
-        <div class="price-line"><strong>$800</strong><span>USD / learner<br>per month</span></div>
+        <div class="membership-intro"><strong>Learning that grows with you.</strong><p>Contact us to discuss membership and access.</p></div>
         <div class="price-divider"></div>
         <ul class="pricing-includes">
           <li><span>✓</span> Access to all nine current courses</li>
@@ -137,8 +137,7 @@
           <li><span>✓</span> All course updates and additional lessons</li>
           <li><span>✓</span> Complete access across disciplines</li>
         </ul>
-        <button class="button button-primary button-full" (click)="scrollTo('contact')">Start Learning <span>↗</span></button>
-        <p class="pricing-footnote">A fixed monthly subscription, per learner.</p>
+        <button class="button button-primary button-full" (click)="scrollTo('contact')">Contact Us <span>↗</span></button>
       </div>
     </div>
   </section>
@@ -160,7 +159,7 @@
 <footer class="site-footer">
   <div class="page-container footer-main">
     <div class="footer-brand"><a class="wordmark" href="#top" (click)="$event.preventDefault(); scrollTo('top')">VIDYUNNATI</a><p>Elevate lives through the power<br>of shared knowledge.</p></div>
-    <div class="footer-column"><span>EXPLORE</span><button (click)="scrollTo('why')">Why Vidyunnati</button><button (click)="scrollTo('courses')">Courses</button><button (click)="scrollTo('pricing')">Pricing</button></div>
+    <div class="footer-column"><span>EXPLORE</span><button (click)="scrollTo('why')">Why Vidyunnati</button><button (click)="scrollTo('courses')">Courses</button><button (click)="scrollTo('pricing')">Membership</button></div>
     <div class="footer-column"><span>DISCIPLINES</span><button (click)="scrollTo('courses')">Technology & Computing</button><button (click)="scrollTo('courses')">Automotive</button><button (click)="scrollTo('courses')">Communication & Leadership</button><button (click)="scrollTo('courses')">Health & Fitness</button></div>
     <div class="footer-column"><span>LEGAL</span><a routerLink="/terms">Terms of Use</a><a routerLink="/acceptable-use">Acceptable Use</a><a routerLink="/disclaimer">Disclaimer</a><a routerLink="/privacy">Privacy Policy</a></div>
     <div class="footer-column"><span>GET IN TOUCH</span><span class="footer-email">adminatlandd2023@gmail.com</span><a routerLink="/login">Member login ↗</a></div>

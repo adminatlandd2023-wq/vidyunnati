@@ -465,3 +465,8 @@ A production-grade private membership system would require an authentication/bac
 - `FIREBASE_GOOGLE_SIGNIN_SETUP.md` contains setup and deployment steps.
 - This change integrates authentication only; it does not secure static course assets on GitHub Pages or add Firestore, messaging, advisor assignment or push notifications.
 - The application lockfile includes Firebase 13.5.1.
+
+## Current membership presentation (25 December 2026)
+
+- The earlier USD $800 per learner per month decisions above are historical and are superseded for the current public site.
+- The public landing page presents membership benefits without a price. Its membership card uses a **Contact Us** button that scrolls to the contact section of the same page.

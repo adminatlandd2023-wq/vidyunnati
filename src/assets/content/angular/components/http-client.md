@@ -1,0 +1,19 @@
+# Load Data with HttpClient
+
+**Outcome:** Request typed data and plan for failure.
+
+`HttpClient` returns an Observable. The generic type helps TypeScript, but it does not validate the server's response at runtime.
+
+```typescript
+readonly courses$ = this.http.get<Course[]>('/api/courses');
+```
+
+Provide the client once with `provideHttpClient()`. A component can display a loading state, data state, empty state, and error state. For a simple read in a template, `AsyncPipe` can subscribe and clean up for you. For a mutation, handle success and failure explicitly.
+
+## Try it
+
+Load a JSON file or test API. Unplug the network briefly or use a bad URL and confirm that the page shows a useful error instead of a blank area. Keep the user-facing message separate from technical details in logs.
+
+**Remember:** A type argument describes what you expect; untrusted data still needs checking where correctness matters.
+
+Source: [Angular HTTP client guide](https://angular.dev/guide/http).

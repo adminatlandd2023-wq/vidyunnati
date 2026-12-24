@@ -66,7 +66,7 @@ const LEGAL_PAGES: Record<LegalDocumentKey, LegalPage> = {
       { id: 'purchases', heading: '7. Pricing, payments and cancellations', paragraphs: [
         'Where paid access is offered, we will disclose the total price, currency, applicable taxes, billing period, access duration, renewal terms, available payment methods and cancellation or refund conditions before you place an order.',
         'A purchase must be made through an explicit affirmative action. We will not treat a pre-selected option or inaction as consent to buy. Any recurring payment, renewal or cancellation process will be described before you authorise it.',
-        'The current website build displays information about a possible membership but does not include an integrated checkout or payment gateway. A displayed price or an email enquiry alone does not create a paid subscription or authorise a charge.',
+        'The current website invites enquiries about membership but does not include an integrated checkout or payment gateway. An email enquiry alone does not create a paid subscription or authorise a charge.',
         'Any refund, cancellation or renewal will be handled in accordance with the terms shown at the time of purchase and applicable consumer law. We will not use these Terms to remove a right that cannot lawfully be excluded.'
       ]},
       { id: 'third-party', heading: '8. Third-party services and links', paragraphs: [
