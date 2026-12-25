@@ -11,7 +11,7 @@ import { PushService } from './push.service';
 @Component({
   standalone: true,
   imports: [CommonModule, FormsModule],
-  providers: [MessagingService, PushService],
+  providers: [MessagingService],
   templateUrl: './messaging.component.html',
   styleUrl: './messaging.component.scss'
 })

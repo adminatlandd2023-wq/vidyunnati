@@ -1,13 +1,20 @@
-﻿import { Injectable, OnDestroy, inject, signal } from '@angular/core';
+import { Injectable, OnDestroy, signal } from '@angular/core';
 import { getApp } from 'firebase/app';
-import { MessagingService } from './messaging.service';
+import { getFunctions, httpsCallable } from 'firebase/functions';
 import { messagingConfig } from './messaging.config';
-@Injectable()
+
+type PushPayload = { data?: Record<string, string> };
+type OnMessage = (instance: any, callback: (payload: PushPayload) => void) => () => void;
+
+@Injectable({ providedIn: 'root' })
 export class PushService implements OnDestroy {
-  private readonly chat = inject(MessagingService);
   readonly busy = signal(false);
   readonly status = signal('');
   private stop?: () => void;
+  private worker?: ServiceWorkerRegistration;
+
+  constructor() { void this.listenIfPermissionGranted(); }
+
   async enable(): Promise<void> {
     this.busy.set(true);
     try {
@@ -16,16 +23,46 @@ export class PushService implements OnDestroy {
       if (!(await isSupported())) { this.status.set('Notifications are unavailable in this browser. You can still use the inbox.'); return; }
       const permission = await Notification.requestPermission();
       if (permission !== 'granted') { this.status.set('Notifications are off. You can change this in your browser settings.'); return; }
-      const worker = await navigator.serviceWorker.register(new URL('firebase-messaging-sw.js', document.baseURI));
-      await navigator.serviceWorker.ready;
+      const worker = await this.registerWorker();
       const messaging = getMessaging(getApp());
       const token = await getToken(messaging, { vapidKey: messagingConfig.vapidKey, serviceWorkerRegistration: worker });
-      await this.chat.call('registerPushDevice', { token });
-      this.stop?.();
-      this.stop = onMessage(messaging, () => this.status.set('A new message has arrived. Check your inbox.'));
+      await httpsCallable<Record<string, string>, { ok: boolean }>(getFunctions(getApp(), 'asia-south1'), 'registerPushDevice')({ token });
+      this.listenForMessages(messaging, onMessage, worker);
       this.status.set('Notifications are enabled on this device.');
     } catch { this.status.set('Notifications could not be enabled. You can still use the inbox.'); }
     finally { this.busy.set(false); }
   }
+
+  private async listenIfPermissionGranted(): Promise<void> {
+    if (!messagingConfig.vapidKey || typeof Notification === 'undefined' || Notification.permission !== 'granted') return;
+    try {
+      const { isSupported, getMessaging, onMessage } = await import('firebase/messaging');
+      if (!(await isSupported())) return;
+      const worker = await this.registerWorker();
+      this.listenForMessages(getMessaging(getApp()), onMessage, worker);
+    } catch { /* Background service-worker delivery remains available. */ }
+  }
+
+  private async registerWorker(): Promise<ServiceWorkerRegistration> {
+    this.worker ??= await navigator.serviceWorker.register(new URL('firebase-messaging-sw.js', document.baseURI));
+    await navigator.serviceWorker.ready;
+    return this.worker;
+  }
+
+  private listenForMessages(messaging: unknown, onMessage: OnMessage, worker: ServiceWorkerRegistration): void {
+    this.stop?.();
+    this.stop = onMessage(messaging, payload => {
+      const data = payload.data || {};
+      const connectRequest = data['kind'] === 'virtual-connect';
+      const body = connectRequest ? `${data['userName'] || 'A learner'} wants to connect` : 'You have a new message in your inbox.';
+      this.status.set(connectRequest ? body : 'A new message has arrived. Check your inbox.');
+      void worker.showNotification('Vidyunnati', {
+        body,
+        tag: connectRequest ? 'vidyunnati-virtual-connect' : (data['conversationId'] || 'vidyunnati-message'),
+        data: { url: new URL(connectRequest ? './#/dashboard' : './#/messages', document.baseURI).href }
+      });
+    });
+  }
+
   ngOnDestroy(): void { this.stop?.(); }
 }
