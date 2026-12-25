@@ -21,12 +21,10 @@
     </button>
 
     <p class="login-setup-note" *ngIf="!auth.isGoogleSignInConfigured">
-      Google sign-in is not configured yet. Add your Firebase Web App settings to
-      <code>src/app/core/firebase/firebase.config.ts</code> to enable it.
+      Member sign-in is temporarily unavailable. Please try again later or contact Vidyunnati support.
     </p>
     <p class="login-setup-note login-setup-note--error" *ngIf="auth.firebaseStatus() === 'error'">
-      Firebase could not initialise. Check the Firebase configuration and network connection.
-      <span *ngIf="auth.firebaseError()">{{ auth.firebaseError() }}</span>
+      We could not connect to secure sign-in. Check your connection and try again. If the problem continues, contact support.
     </p>
 
     <p class="login-error" *ngIf="errorMessage()" role="alert">{{ errorMessage() }}</p>

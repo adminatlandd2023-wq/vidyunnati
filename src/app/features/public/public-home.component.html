@@ -2,10 +2,10 @@
   <div class="nav-inner">
     <a class="wordmark" href="#top" (click)="$event.preventDefault(); scrollTo('top')">VIDYUNNATI</a>
     <nav class="desktop-links" aria-label="Main navigation">
-      <button (click)="scrollTo('why')">Why Vidyunnati</button>
-      <button (click)="scrollTo('courses')">Courses</button>
-      <button (click)="scrollTo('pricing')">Membership</button>
-      <button (click)="scrollTo('contact')">Contact</button>
+      <button (click)="scrollTo('why')" [attr.aria-current]="activeSection === 'why' ? 'page' : null">Why Vidyunnati</button>
+      <button (click)="scrollTo('courses')" [attr.aria-current]="activeSection === 'courses' ? 'page' : null">Courses</button>
+      <button (click)="scrollTo('pricing')" [attr.aria-current]="activeSection === 'pricing' ? 'page' : null">Membership</button>
+      <button (click)="scrollTo('contact')" [attr.aria-current]="activeSection === 'contact' ? 'page' : null">Contact</button>
     </nav>
     <div class="nav-actions">
       <a class="nav-login" routerLink="/login">Login <span aria-hidden="true">↗</span></a>
@@ -32,8 +32,8 @@
       <p class="hero-subtitle">A considered learning experience for people who believe growth never stands still.</p>
       <p class="hero-copy">Explore ideas, develop practical skills, and turn shared knowledge into meaningful progress.</p>
       <div class="hero-actions">
-        <button class="button button-primary" (click)="scrollTo('pricing')">Start Learning <span>↗</span></button>
-        <button class="button button-quiet" (click)="scrollTo('courses')">Explore the catalogue <span>↓</span></button>
+        <a class="button button-primary" routerLink="/catalogue">Browse the catalogue <span aria-hidden="true">→</span></a>
+        <a class="button button-quiet" routerLink="/request-access">Request access <span aria-hidden="true">→</span></a>
       </div>
       <div class="hero-footnote"><span class="pulse-dot"></span> KNOWLEDGE THAT TRAVELS WITH YOU</div>
     </div>
@@ -70,6 +70,17 @@
     </div>
   </section>
 
+  <section class="section support-section page-container" aria-labelledby="support-heading">
+    <div class="section-heading section-heading--split">
+      <div><p class="eyebrow">YOUR MEMBERSHIP, YOUR PACE</p><h2 id="support-heading">Learn alone.<br><span>Ask when useful.</span></h2></div>
+      <p class="section-intro">Every membership includes the freedom to learn independently and optional human advisor support when you want a second perspective or a practical next step.</p>
+    </div>
+    <div class="pillar-grid support-grid">
+      <article class="pillar-card"><div class="pillar-number">01 / INDEPENDENT</div><h3>Learn independently</h3><p>Follow concise five-minute lessons, revisit ideas, and build your own learning rhythm across every discipline.</p></article>
+      <article class="pillar-card"><div class="pillar-number">02 / HUMAN SUPPORT</div><h3>Connect with an advisor</h3><p>Request a conversation when you need context, encouragement, or help choosing your next course.</p></article>
+    </div>
+  </section>
+
   <section class="section featured-section">
     <div class="page-container">
       <div class="section-heading section-heading--row">
@@ -80,15 +91,16 @@
         <p class="section-intro">A few paths from across the catalogue. Find the subject that sparks your curiosity.</p>
       </div>
       <div class="featured-grid" *ngIf="featuredCourses.length">
-        <article class="featured-card" *ngFor="let course of featuredCourses; let i = index" [class.featured-card--wide]="i === 0">
+        <a class="featured-card" *ngFor="let course of featuredCourses; let i = index" [class.featured-card--wide]="i === 0" routerLink="/catalogue">
           <div class="featured-image"><img [src]="course.image" [alt]="course.title + ' course visual'"/><span class="image-index">0{{ i + 1 }}</span></div>
-          <div class="featured-meta"><span>{{ course.eyebrow }}</span><span>{{ modulesCount(course) }} MODULES</span></div>
+          <div class="featured-meta"><span>{{ course.eyebrow }}</span><span>{{ lessonsCount(course) }} LESSONS · 5 MIN EACH</span></div>
           <h3>{{ course.title }}</h3>
           <p>{{ course.description }}</p>
-          <span class="text-link muted-link">Explore Course <span>↗</span></span>
-        </article>
+          <small class="course-detail">{{ levels(course) }}</small>
+          <span class="text-link muted-link">Browse course <span aria-hidden="true">→</span></span>
+        </a>
       </div>
-      <div class="section-link-row"><button class="text-link" (click)="scrollTo('courses')">View the complete catalogue <span>↘</span></button></div>
+      <div class="section-link-row"><a class="text-link" routerLink="/catalogue">Browse all courses <span aria-hidden="true">→</span></a></div>
     </div>
   </section>
 
@@ -106,15 +118,16 @@
         <p>{{ category.description }}</p>
       </div>
       <div class="course-grid">
-        <article class="course-card" *ngFor="let course of coursesFor(category.id)">
+        <a class="course-card" *ngFor="let course of coursesFor(category.id)" routerLink="/catalogue">
           <div class="course-card-image" [class.course-card-image--abstract]="course.visualType === 'abstract'"><img [src]="course.image" [alt]="course.title + ' visual'" loading="lazy"/></div>
           <div class="course-card-body">
             <span class="course-eyebrow">{{ course.eyebrow }}</span>
             <h4>{{ course.title }}</h4>
             <p>{{ course.description }}</p>
-            <div class="course-card-footer"><span>{{ modulesCount(course) }} modules</span><span class="text-link muted-link">Explore Course <b>↗</b></span></div>
+            <small class="course-detail">{{ levels(course) }}</small>
+            <div class="course-card-footer"><span>{{ lessonsCount(course) }} lessons · 5 min each</span><span class="text-link muted-link">Browse course <b aria-hidden="true">→</b></span></div>
           </div>
-        </article>
+        </a>
       </div>
     </div>
   </section>
@@ -137,7 +150,7 @@
           <li><span>✓</span> All course updates and additional lessons</li>
           <li><span>✓</span> Complete access across disciplines</li>
         </ul>
-        <button class="button button-primary button-full" (click)="scrollTo('contact')">Contact Us <span>↗</span></button>
+        <a class="button button-primary button-full" routerLink="/request-access">Request access <span aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>
@@ -148,8 +161,8 @@
       <div class="contact-content">
         <p class="eyebrow">YOUR NEXT CHAPTER STARTS HERE</p>
         <h2>Curiosity is a<br><span>good place to start.</span></h2>
-        <p>Tell us what you would like to learn. Reach out to discuss access to Vidyunnati.</p>
-        <div class="contact-email-row"><span>adminatlandd2023@gmail.com</span><button class="copy-button" (click)="copyEmail()">{{ copied ? 'Copied ✓' : 'Copy email' }}</button></div>
+        <p>Membership includes every course and optional advisor support. Request access with the Google account you plan to use.</p>
+        <div class="contact-email-row"><a class="button button-primary" routerLink="/request-access">Request access <span aria-hidden="true">→</span></a><a class="copy-button" href="mailto:adminatlandd2023@gmail.com">Email us</a></div>
       </div>
       <div class="contact-decoration"><div class="decoration-ring decoration-ring--one"></div><div class="decoration-ring decoration-ring--two"></div><div class="decoration-core">V</div></div>
     </div>

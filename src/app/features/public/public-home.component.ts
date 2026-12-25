@@ -18,19 +18,26 @@ export class PublicHomeComponent implements OnInit {
   courses: Course[] = [];
   featuredCourses: Course[] = [];
   isScrolled = false;
+  activeSection = 'top';
   copied = false;
   mobileMenuOpen = false;
 
   ngOnInit(): void {
     this.courseService.getCourses().subscribe((courses) => {
       this.courses = courses;
-      this.featuredCourses = [...courses].sort(() => Math.random() - 0.5).slice(0, 3);
+      this.featuredCourses = courses.slice(0, 3);
     });
   }
 
   @HostListener('window:scroll')
   onScroll(): void {
     this.isScrolled = window.scrollY > 32;
+    const sections = ['why', 'courses', 'pricing', 'contact'];
+    const current = sections.find(id => {
+      const element = document.getElementById(id);
+      return element && element.getBoundingClientRect().top <= 140 && element.getBoundingClientRect().bottom > 140;
+    });
+    this.activeSection = current || (window.scrollY < 180 ? 'top' : this.activeSection);
   }
 
   coursesFor(categoryId: string): Course[] {
@@ -54,5 +61,14 @@ export class PublicHomeComponent implements OnInit {
 
   modulesCount(course: Course): number {
     return course.modules.length;
+  }
+
+  lessonsCount(course: Course): number {
+    return course.modules.reduce((total, module) => total + module.lessons.length, 0);
+  }
+
+  levels(course: Course): string {
+    const names = course.modules.map(module => module.title.split(':')[0].trim()).filter(Boolean);
+    return [...new Set(names)].slice(0, 3).join(' · ') || 'All levels';
   }
 }

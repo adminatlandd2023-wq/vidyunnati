@@ -2,10 +2,12 @@ import { computed, effect, inject, Injectable, signal } from '@angular/core';
 import type { User } from 'firebase/auth';
 import { AppUser, UserRole } from '../models';
 import { FirebaseAuthClient } from '../firebase/firebase-auth.client';
+import { MembershipService } from './membership.service';
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
   private readonly firebase = inject(FirebaseAuthClient);
+  private readonly membership = inject(MembershipService);
 
   readonly currentUser = signal<AppUser | null>(null);
   readonly isAuthenticated = computed(() => this.currentUser() !== null);
@@ -38,6 +40,21 @@ export class AuthService {
 
   async signInWithGoogle(): Promise<void> {
     const firebaseUser = await this.firebase.signInWithGoogle();
+    const token = await firebaseUser.getIdTokenResult();
+    const claims = token.claims as Record<string, unknown>;
+    const isPrivileged = claims['admin'] === true || claims['role'] === 'Admin' || claims['role'] === 'Advisor';
+    if (!isPrivileged) {
+      const access = await this.membership.status();
+      if (access.status !== 'approved') {
+        await this.firebase.signOut();
+        this.currentUser.set(null);
+        const error = new Error(access.status === 'pending'
+          ? 'Your access request is awaiting approval. We will enable your account after payment is confirmed.'
+          : 'This Google account is not authorised for Vidyunnati. Request membership access first.');
+        Object.assign(error, { code: access.status === 'pending' ? 'membership/pending' : 'membership/not-approved' });
+        throw error;
+      }
+    }
     await this.applyFirebaseUser(firebaseUser);
   }
 
@@ -79,6 +96,20 @@ export class AuthService {
     const role: UserRole = claims['admin'] === true || claimedRole === 'Admin'
       ? 'Admin'
       : claimedRole === 'Advisor' ? 'Advisor' : 'Learner';
+    if (role === 'Learner') {
+      try {
+        const access = await this.membership.status();
+        if (access.status !== 'approved') {
+          await this.firebase.signOut();
+          if (version === this.profileVersion) this.currentUser.set(null);
+          return;
+        }
+      } catch {
+        await this.firebase.signOut();
+        if (version === this.profileVersion) this.currentUser.set(null);
+        return;
+      }
+    }
     const createdAt = user.metadata.creationTime ? new Date(user.metadata.creationTime) : new Date();
     const dateJoined = Number.isNaN(createdAt.getTime()) ? '' : createdAt.toISOString().slice(0, 7);
 

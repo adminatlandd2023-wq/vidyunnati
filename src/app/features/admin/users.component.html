@@ -16,6 +16,19 @@
     <p>The platform does not currently store course enrollments or learning progress on the server. Lesson progress is kept in each learner’s browser, so it cannot be shown here.</p>
   </section>
 
+  <section class="users-directory membership-requests" aria-label="Membership access requests">
+    <div class="directory-tools"><div><h2>Membership requests</h2><p>Approve access only after payment is confirmed outside this website.</p></div></div>
+    <div class="feedback feedback--error" *ngIf="membershipError()" role="alert">{{ membershipError() }}</div>
+    <div class="feedback" *ngIf="!membershipRequests().length">No membership requests yet.</div>
+    <div class="request-list" *ngIf="membershipRequests().length">
+      <div class="request-row" *ngFor="let request of membershipRequests()">
+        <div><strong>{{ request.name || 'Unnamed learner' }}</strong><span>{{ request.email }}</span></div>
+        <span class="status" [class.status--disabled]="request.status !== 'approved'">{{ request.status === 'approved' ? 'Approved' : 'Pending payment' }}</span>
+        <button type="button" class="secondary-button" *ngIf="request.status !== 'approved'" (click)="approveMembership(request)" [disabled]="approvingEmail() === request.email">{{ approvingEmail() === request.email ? 'Approving…' : 'Approve access' }}</button>
+      </div>
+    </div>
+  </section>
+
   <section class="users-directory" aria-label="User directory">
     <div class="directory-tools">
       <div>

@@ -5,10 +5,12 @@ import { LoginComponent } from './features/auth/login.component';
 import { WelcomeComponent } from './features/auth/welcome.component';
 import { AuthenticatedLayoutComponent } from './shared/components/authenticated-layout.component';
 import { LegalPageComponent } from './features/legal/legal-page.component';
+import { RequestAccessComponent } from './features/membership/request-access.component';
 
 export const routes: Routes = [
   { path: '', component: PublicHomeComponent, pathMatch: 'full', canActivate: [guestOnlyGuard] },
   { path: 'login', component: LoginComponent, canActivate: [guestOnlyGuard] },
+  { path: 'request-access', component: RequestAccessComponent },
   { path: 'terms', component: LegalPageComponent, data: { legalPage: 'terms' } },
   { path: 'acceptable-use', component: LegalPageComponent, data: { legalPage: 'acceptable-use' } },
   { path: 'disclaimer', component: LegalPageComponent, data: { legalPage: 'disclaimer' } },

@@ -1,6 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component, inject, signal } from '@angular/core';
-import { Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../core/services/auth.service';
 
 @Component({
@@ -13,6 +13,7 @@ import { AuthService } from '../../core/services/auth.service';
 export class LoginComponent {
   readonly auth = inject(AuthService);
   private readonly router = inject(Router);
+  private readonly route = inject(ActivatedRoute);
   readonly errorMessage = signal('');
   readonly googleSignInBusy = signal(false);
 
@@ -22,7 +23,8 @@ export class LoginComponent {
 
     try {
       await this.auth.signInWithGoogle();
-      await this.router.navigateByUrl('/welcome');
+      const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl');
+      await this.router.navigateByUrl(returnUrl?.startsWith('/') ? returnUrl : '/welcome');
     } catch (error: unknown) {
       this.errorMessage.set(this.toUserMessage(error));
     } finally {
@@ -44,9 +46,10 @@ export class LoginComponent {
       case 'auth/network-request-failed': return 'A network error interrupted Google sign-in. Check your connection and try again.';
       case 'auth/too-many-requests': return 'Too many sign-in attempts were made. Please try again later.';
       case 'auth/account-exists-with-different-credential': return 'An account already exists with this email using another sign-in method. Contact support.';
+      case 'membership/pending': return error instanceof Error ? error.message : 'Your membership request is awaiting approval.';
+      case 'membership/not-approved': return 'This Google account is not authorised yet. Request membership access first.';
       default:
-        if (error instanceof Error && error.message) return error.message;
-        return 'Google sign-in could not be completed. Please try again.';
+        return 'Google sign-in could not be completed. Please try again or request membership access.';
     }
   }
 }

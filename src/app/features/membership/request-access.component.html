@@ -1,0 +1,25 @@
+<main class="access-page">
+  <a class="access-back" routerLink="/">← Back to Vidyunnati</a>
+  <section class="access-card" *ngIf="!submitted(); else received">
+    <p class="eyebrow">VIDYUNNATI MEMBERSHIP</p>
+    <h1>Request <span>access.</span></h1>
+    <p class="lede">Membership unlocks every course, five-minute lesson, and included advisor support. We review requests after payment is confirmed.</p>
+    <form (ngSubmit)="submit()" #accessForm="ngForm">
+      <label for="name">Your name <span>optional</span></label>
+      <input id="name" name="name" [(ngModel)]="name" autocomplete="name" maxlength="160" />
+      <label for="email">Google account email</label>
+      <input id="email" name="email" type="email" [(ngModel)]="email" autocomplete="email" required email />
+      <p class="form-note">Use the same Google account you will use to sign in after approval.</p>
+      <p class="form-error" *ngIf="error()" role="alert">{{ error() }}</p>
+      <button class="primary" type="submit" [disabled]="accessForm.invalid || busy()">{{ busy() ? 'Sending request…' : 'Send request' }} <span>→</span></button>
+    </form>
+    <p class="already">Already approved? <a routerLink="/login">Sign in with Google</a></p>
+  </section>
+  <ng-template #received>
+    <section class="access-card success-card">
+      <p class="eyebrow">REQUEST RECEIVED</p><h1>You’re on <span>the list.</span></h1>
+      <p class="lede">We’ll review your membership request after payment is confirmed. Once approved, sign in with <strong>{{ email }}</strong> and your learning space will open automatically.</p>
+      <a class="primary" routerLink="/login">Go to member login <span>→</span></a>
+    </section>
+  </ng-template>
+</main>

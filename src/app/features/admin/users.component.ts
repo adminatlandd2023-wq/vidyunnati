@@ -1,6 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { AdminUsersService, PlatformUser } from './admin-users.service';
+import { MembershipRequest } from '../../core/services/membership.service';
 
 @Component({
   selector: 'app-users',
@@ -17,6 +18,9 @@ export class UsersComponent implements OnInit {
   readonly loading = signal(true);
   readonly loadingMore = signal(false);
   readonly error = signal('');
+  readonly membershipRequests = signal<MembershipRequest[]>([]);
+  readonly membershipError = signal('');
+  readonly approvingEmail = signal('');
   readonly nextPageToken = signal<string | null>(null);
   readonly searchTerm = signal('');
   readonly roleFilter = signal('all');
@@ -45,6 +49,21 @@ export class UsersComponent implements OnInit {
     this.error.set('');
     this.loading.set(true);
     void this.loadPage(undefined, generation);
+    void this.loadMembershipRequests();
+  }
+
+  async approveMembership(request: MembershipRequest): Promise<void> {
+    this.approvingEmail.set(request.email); this.membershipError.set('');
+    try {
+      await this.usersService.approveMembership(request.email);
+      this.membershipRequests.update(items => items.map(item => item.email === request.email ? { ...item, status: 'approved' } : item));
+    } catch { this.membershipError.set('The membership could not be approved. Please try again.'); }
+    finally { this.approvingEmail.set(''); }
+  }
+
+  private async loadMembershipRequests(): Promise<void> {
+    try { this.membershipRequests.set(await this.usersService.listMembershipRequests()); }
+    catch { this.membershipError.set('Membership requests could not be loaded.'); }
   }
 
   loadMore(): void {

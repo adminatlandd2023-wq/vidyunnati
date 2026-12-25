@@ -25,6 +25,8 @@ function courseFor(id) {
   return course;
 }
 const key = value => createHash('sha256').update(value).digest('hex');
+const email = value => field(String(value || '').toLowerCase(), 320).toLowerCase();
+const membershipRef = value => db.doc('memberships/' + key(email(value)));
 export const assignAdvisor = onCall(options, async request => {
   const caller = identity(request);
   if (!admin(caller.token)) throw new HttpsError('permission-denied', 'Admin access required.');
@@ -88,6 +90,54 @@ export const listPlatformUsers = onCall(options, async request => {
     })),
     nextPageToken: page.pageToken || null
   };
+});
+export const requestMembershipAccess = onCall(options, async request => {
+  const requestedEmail = email(request.data?.email);
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(requestedEmail))
+    throw new HttpsError('invalid-argument', 'Enter a valid email address.');
+  const name = typeof request.data?.name === 'string' ? request.data.name.trim().slice(0, 160) : '';
+  const ref = db.doc('membershipRequests/' + key(requestedEmail));
+  const existing = await ref.get();
+  if (existing.exists && ['pending', 'approved'].includes(existing.data()?.status))
+    return { ok: true, status: existing.data().status };
+  await ref.set({
+    email: requestedEmail, name: name || null, status: 'pending',
+    requestedAt: existing.data()?.requestedAt || FieldValue.serverTimestamp(),
+    updatedAt: FieldValue.serverTimestamp()
+  }, { merge: true });
+  return { ok: true, status: 'pending' };
+});
+export const getMembershipStatus = onCall(options, async request => {
+  const caller = identity(request);
+  const account = await getAuth().getUser(caller.uid).catch(() => null);
+  if (!account || account.disabled) throw new HttpsError('permission-denied', 'Account unavailable.');
+  if (admin(caller.token) || admin(account.customClaims || {})) return { status: 'approved', email: account.email || null };
+  const requestedEmail = account.email?.toLowerCase();
+  if (!requestedEmail) return { status: 'not_requested', email: null };
+  const snapshot = await membershipRef(requestedEmail).get();
+  return { status: snapshot.data()?.status || 'not_requested', email: requestedEmail };
+});
+export const listMembershipRequests = onCall(options, async request => {
+  const caller = identity(request);
+  if (!admin(caller.token)) throw new HttpsError('permission-denied', 'Admin access required.');
+  const snapshot = await db.collection('membershipRequests').orderBy('updatedAt', 'desc').limit(100).get();
+  return { requests: snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() })) };
+});
+export const approveMembershipRequest = onCall(options, async request => {
+  const caller = identity(request);
+  if (!admin(caller.token)) throw new HttpsError('permission-denied', 'Admin access required.');
+  const requestedEmail = email(request.data?.email);
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(requestedEmail))
+    throw new HttpsError('invalid-argument', 'Enter a valid email address.');
+  const account = await getAuth().getUserByEmail(requestedEmail).catch(() => null);
+  await membershipRef(requestedEmail).set({
+    email: requestedEmail, uid: account?.uid || null, status: 'approved',
+    approvedBy: caller.uid, approvedAt: FieldValue.serverTimestamp(), updatedAt: FieldValue.serverTimestamp()
+  }, { merge: true });
+  await db.doc('membershipRequests/' + key(requestedEmail)).set({
+    email: requestedEmail, uid: account?.uid || null, status: 'approved', updatedAt: FieldValue.serverTimestamp()
+  }, { merge: true });
+  return { ok: true, status: 'approved' };
 });
 export const startConversation = onCall(options, async request => {
   const caller = identity(request);
