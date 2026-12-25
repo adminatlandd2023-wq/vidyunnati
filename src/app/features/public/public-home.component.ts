@@ -1,7 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, HostListener, OnInit, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { Course, CourseCategory } from '../../core/models';
+import { Course } from '../../core/models';
 import { COURSE_CATEGORIES } from '../../core/course-categories';
 import { CourseService } from '../../core/services/course.service';
 
@@ -19,7 +19,6 @@ export class PublicHomeComponent implements OnInit {
   featuredCourses: Course[] = [];
   isScrolled = false;
   activeSection = 'top';
-  copied = false;
   mobileMenuOpen = false;
 
   ngOnInit(): void {
@@ -47,20 +46,6 @@ export class PublicHomeComponent implements OnInit {
   scrollTo(sectionId: string): void {
     this.mobileMenuOpen = false;
     document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
-
-  async copyEmail(): Promise<void> {
-    try {
-      await navigator.clipboard.writeText('adminatlandd2023@gmail.com');
-      this.copied = true;
-      window.setTimeout(() => this.copied = false, 1800);
-    } catch {
-      this.copied = false;
-    }
-  }
-
-  modulesCount(course: Course): number {
-    return course.modules.length;
   }
 
   lessonsCount(course: Course): number {

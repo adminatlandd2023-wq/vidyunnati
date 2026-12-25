@@ -20,7 +20,7 @@ A premium, documentation-first learning platform built with Angular and hosted o
 
 Google sign-in now uses Firebase Authentication. New Google accounts receive the least-privileged `Learner` role by default. Admin and Advisor roles must be assigned using the trusted Admin SDK utility in `tools/firebase-admin`; never grant these roles from browser code or based on an email address.
 
-This release does **not** yet include a server-side user profile directory, Firestore-backed progress, payment processing or subscription enforcement. Advisor conversations are stored in Firestore and delivered through the isolated messaging functions. Browser push requires each recipient to opt in on their device. Course lessons are shipped as static assets through GitHub Pages and can be retrieved by URL; client-side route guards do not make static files private. Do not use client-side role checks as the security boundary for private or paid content.
+This release does **not** yet include a server-side user profile directory, Firestore-backed progress or payment processing. Membership access requests are stored in Firestore; an Admin approves them after payment is confirmed outside the website. Approved Google accounts can use the learning space and included advisor support. Advisor conversations are stored in Firestore and delivered through isolated messaging functions. Browser push requires each recipient to opt in on their device. Server-side membership enforcement for every callable API and protected lesson delivery remain deferred. Course lessons are shipped as static assets through GitHub Pages and can be retrieved by URL; do not treat the current client-side access gate as a secure paid-content boundary.
 
 The learner's course progress and recently accessed courses are stored in browser `localStorage`. Firebase Auth keeps sign-in across browser tabs and restarts for up to seven days on that device. Explicit logout ends the session sooner.
 
@@ -44,7 +44,9 @@ The Firebase Web App configuration for project `vidyunnati` is populated in `src
 
 Before login can work, enable the Google provider in Firebase Authentication and add `vidyunnati.in` (and `www.vidyunnati.in` if it serves the login page) to Authentication's Authorized domains. See [FIREBASE_GOOGLE_SIGNIN_SETUP.md](./FIREBASE_GOOGLE_SIGNIN_SETUP.md) for the complete setup, role assignment and production checklist.
 
-All Google accounts can currently create a Learner account by signing in. If registration should be invitation-only, implement a trusted server-side admission check before opening sign-in to the public.
+Google sign-in is admission-controlled: the Google account email must have an approved membership request, unless the account has a trusted Admin or Advisor custom claim. The browser shows a request-access form, while approval remains an Admin action after payment confirmation.
+
+The public request-access callable has a Firestore-backed limit of three requests per email and ten requests per source IP per hour. Firebase App Check with reCAPTCHA v3 is the built-in additional control to enable when a production web site key is available; it is not enforced yet so local and existing deployments do not break.
 
 ## Trusted role assignment
 

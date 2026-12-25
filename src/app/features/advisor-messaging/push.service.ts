@@ -26,7 +26,7 @@ export class PushService implements OnDestroy {
       const worker = await this.registerWorker();
       const messaging = getMessaging(getApp());
       const token = await getToken(messaging, { vapidKey: messagingConfig.vapidKey, serviceWorkerRegistration: worker });
-      await httpsCallable<Record<string, string>, { ok: boolean }>(getFunctions(getApp(), 'asia-south1'), 'registerPushDevice')({ token });
+      await this.registerToken(token);
       this.listenForMessages(messaging, onMessage, worker);
       this.status.set('Notifications are enabled on this device.');
     } catch { this.status.set('Notifications could not be enabled. You can still use the inbox.'); }
@@ -36,10 +36,13 @@ export class PushService implements OnDestroy {
   private async listenIfPermissionGranted(): Promise<void> {
     if (!messagingConfig.vapidKey || typeof Notification === 'undefined' || Notification.permission !== 'granted') return;
     try {
-      const { isSupported, getMessaging, onMessage } = await import('firebase/messaging');
+      const { isSupported, getMessaging, getToken, onMessage } = await import('firebase/messaging');
       if (!(await isSupported())) return;
       const worker = await this.registerWorker();
-      this.listenForMessages(getMessaging(getApp()), onMessage, worker);
+      const messaging = getMessaging(getApp());
+      const token = await getToken(messaging, { vapidKey: messagingConfig.vapidKey, serviceWorkerRegistration: worker });
+      await this.registerToken(token);
+      this.listenForMessages(messaging, onMessage, worker);
     } catch { /* Background service-worker delivery remains available. */ }
   }
 
@@ -47,6 +50,10 @@ export class PushService implements OnDestroy {
     this.worker ??= await navigator.serviceWorker.register(new URL('firebase-messaging-sw.js', document.baseURI));
     await navigator.serviceWorker.ready;
     return this.worker;
+  }
+
+  private async registerToken(token: string): Promise<void> {
+    await httpsCallable<Record<string, string>, { ok: boolean }>(getFunctions(getApp(), 'asia-south1'), 'registerPushDevice')({ token });
   }
 
   private listenForMessages(messaging: unknown, onMessage: OnMessage, worker: ServiceWorkerRegistration): void {

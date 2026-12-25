@@ -6,6 +6,7 @@ import { onCall, HttpsError } from 'firebase-functions/v2/https';
 import { onDocumentCreated } from 'firebase-functions/v2/firestore';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
+import { EMAIL_PATTERN, EMAIL_REQUEST_LIMIT, IP_REQUEST_LIMIT, nextWindow } from './membership-policy.js';
 initializeApp();
 const db = getFirestore();
 const courses = JSON.parse(readFileSync(new URL('./courses.json', import.meta.url), 'utf8').replace(/^\uFEFF/, ''));
@@ -27,6 +28,10 @@ function courseFor(id) {
 const key = value => createHash('sha256').update(value).digest('hex');
 const email = value => field(String(value || '').toLowerCase(), 320).toLowerCase();
 const membershipRef = value => db.doc('memberships/' + key(email(value)));
+function requestIp(request) {
+  const forwarded = request.rawRequest?.headers?.['x-forwarded-for'];
+  return request.rawRequest?.ip || (typeof forwarded === 'string' ? forwarded.split(',')[0].trim() : '');
+}
 export const assignAdvisor = onCall(options, async request => {
   const caller = identity(request);
   if (!admin(caller.token)) throw new HttpsError('permission-denied', 'Admin access required.');
@@ -93,13 +98,36 @@ export const listPlatformUsers = onCall(options, async request => {
 });
 export const requestMembershipAccess = onCall(options, async request => {
   const requestedEmail = email(request.data?.email);
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(requestedEmail))
+  if (!EMAIL_PATTERN.test(requestedEmail))
     throw new HttpsError('invalid-argument', 'Enter a valid email address.');
+  let existingAccount = null;
+  try {
+    existingAccount = await getAuth().getUserByEmail(requestedEmail);
+  } catch (error) {
+    if (error?.code !== 'auth/user-not-found') throw new HttpsError('unavailable', 'Account availability could not be checked. Try again later.');
+  }
+  if (existingAccount)
+    throw new HttpsError('already-exists', 'An account with this email already exists. Sign in with Google instead.');
   const name = typeof request.data?.name === 'string' ? request.data.name.trim().slice(0, 160) : '';
   const ref = db.doc('membershipRequests/' + key(requestedEmail));
   const existing = await ref.get();
   if (existing.exists && ['pending', 'approved'].includes(existing.data()?.status))
     return { ok: true, status: existing.data().status };
+  const now = Date.now();
+  const ip = requestIp(request);
+  await db.runTransaction(async tx => {
+    const emailRateRef = db.doc('membershipRequestRates/email-' + key(requestedEmail));
+    const ipRateRef = ip ? db.doc('membershipRequestRates/ip-' + key(ip)) : null;
+    const [emailRate, ipRate] = await Promise.all([tx.get(emailRateRef), ipRateRef ? tx.get(ipRateRef) : Promise.resolve(null)]);
+    const nextEmail = nextWindow(emailRate.data(), now, EMAIL_REQUEST_LIMIT);
+    if (!nextEmail.allowed) throw new HttpsError('resource-exhausted', 'Too many requests. Please try again later.');
+    tx.set(emailRateRef, { windowStart: nextEmail.windowStart, count: nextEmail.count, updatedAt: FieldValue.serverTimestamp() });
+    if (ipRateRef) {
+      const nextIp = nextWindow(ipRate.data(), now, IP_REQUEST_LIMIT);
+      if (!nextIp.allowed) throw new HttpsError('resource-exhausted', 'Too many requests. Please try again later.');
+      tx.set(ipRateRef, { windowStart: nextIp.windowStart, count: nextIp.count, updatedAt: FieldValue.serverTimestamp() });
+    }
+  });
   await ref.set({
     email: requestedEmail, name: name || null, status: 'pending',
     requestedAt: existing.data()?.requestedAt || FieldValue.serverTimestamp(),
@@ -127,8 +155,12 @@ export const approveMembershipRequest = onCall(options, async request => {
   const caller = identity(request);
   if (!admin(caller.token)) throw new HttpsError('permission-denied', 'Admin access required.');
   const requestedEmail = email(request.data?.email);
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(requestedEmail))
+  if (!EMAIL_PATTERN.test(requestedEmail))
     throw new HttpsError('invalid-argument', 'Enter a valid email address.');
+  const requestRef = db.doc('membershipRequests/' + key(requestedEmail));
+  const requested = await requestRef.get();
+  if (!requested.exists || requested.data()?.status !== 'pending')
+    throw new HttpsError('failed-precondition', 'A pending membership request was not found for this email.');
   const account = await getAuth().getUserByEmail(requestedEmail).catch(() => null);
   await membershipRef(requestedEmail).set({
     email: requestedEmail, uid: account?.uid || null, status: 'approved',
@@ -183,7 +215,10 @@ export const sendMessage = onCall(options, async request => {
 export const registerPushDevice = onCall(options, async request => {
   const caller = identity(request);
   const token = field(request.data?.token, 4096);
-  await db.doc('pushDevices/' + key(token)).set({ token, uid: caller.uid, updatedAt: FieldValue.serverTimestamp() });
+  const data = { token, uid: caller.uid, isAdmin: admin(caller.token), updatedAt: FieldValue.serverTimestamp() };
+  await db.doc('pushDevices/' + key(token)).set(data);
+  if (data.isAdmin) await db.doc('adminPushDevices/' + key(token)).set(data);
+  else await db.doc('adminPushDevices/' + key(token)).delete();
   return { ok: true };
 });
 export const requestVirtualConnect = onCall(options, async request => {
@@ -204,17 +239,20 @@ export const requestVirtualConnect = onCall(options, async request => {
     return false;
   });
   if (alreadyNotified) return { ok: true, alreadyRequested: true, notifiedDevices: 0 };
-  const adminIds = [];
-  let pageToken;
-  do {
-    const page = await getAuth().listUsers(1000, pageToken);
-    adminIds.push(...page.users.filter(user => !user.disabled && admin(user.customClaims || {})).map(user => user.uid));
-    pageToken = page.pageToken;
-  } while (pageToken);
-  const deviceSnapshots = await Promise.all(adminIds.map(uid => db.collection('pushDevices').where('uid', '==', uid).limit(20).get()));
-  const deviceDocs = deviceSnapshots.flatMap(snapshot => snapshot.docs);
+  let deviceDocs = (await db.collection('adminPushDevices').limit(500).get()).docs;
+  if (!deviceDocs.length) {
+    const adminIds = [];
+    let pageToken;
+    do {
+      const page = await getAuth().listUsers(1000, pageToken);
+      adminIds.push(...page.users.filter(user => !user.disabled && admin(user.customClaims || {})).map(user => user.uid));
+      pageToken = page.pageToken;
+    } while (pageToken);
+    const deviceSnapshots = await Promise.all(adminIds.map(uid => db.collection('pushDevices').where('uid', '==', uid).limit(20).get()));
+    deviceDocs = deviceSnapshots.flatMap(snapshot => snapshot.docs);
+  }
   const uniqueDevices = [...new Map(deviceDocs.map(device => [device.data().token, device])).values()];
-  console.info('virtual connect push targets', { learnerId: caller.uid, admins: adminIds.length, devices: uniqueDevices.length });
+  console.info('virtual connect push targets', { learnerId: caller.uid, devices: uniqueDevices.length });
   if (!uniqueDevices.length) throw new HttpsError('failed-precondition', 'No admin notification device is registered yet.');
   const result = await getMessaging().sendEachForMulticast({
     tokens: uniqueDevices.map(device => device.data().token),

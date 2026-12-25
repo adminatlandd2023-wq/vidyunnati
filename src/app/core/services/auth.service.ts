@@ -2,7 +2,7 @@ import { computed, effect, inject, Injectable, signal } from '@angular/core';
 import type { User } from 'firebase/auth';
 import { AppUser, UserRole } from '../models';
 import { FirebaseAuthClient } from '../firebase/firebase-auth.client';
-import { MembershipService } from './membership.service';
+import { MembershipService, MembershipStatus } from './membership.service';
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
@@ -19,6 +19,8 @@ export class AuthService {
 
   private profileVersion = 0;
   private pendingProfile?: { user: User; ready: Promise<void> };
+  private approvedMembershipUid = '';
+  private membershipCheck?: { uid: string; ready: Promise<MembershipStatus> };
 
   constructor() {
     effect(() => {
@@ -44,14 +46,14 @@ export class AuthService {
     const claims = token.claims as Record<string, unknown>;
     const isPrivileged = claims['admin'] === true || claims['role'] === 'Admin' || claims['role'] === 'Advisor';
     if (!isPrivileged) {
-      const access = await this.membership.status();
-      if (access.status !== 'approved') {
+      const accessStatus = await this.membershipStatus(firebaseUser);
+      if (accessStatus !== 'approved') {
         await this.firebase.signOut();
         this.currentUser.set(null);
-        const error = new Error(access.status === 'pending'
+        const error = new Error(accessStatus === 'pending'
           ? 'Your access request is awaiting approval. We will enable your account after payment is confirmed.'
           : 'This Google account is not authorised for Vidyunnati. Request membership access first.');
-        Object.assign(error, { code: access.status === 'pending' ? 'membership/pending' : 'membership/not-approved' });
+        Object.assign(error, { code: accessStatus === 'pending' ? 'membership/pending' : 'membership/not-approved' });
         throw error;
       }
     }
@@ -62,6 +64,8 @@ export class AuthService {
     try {
       await this.firebase.signOut();
     } finally {
+      this.approvedMembershipUid = '';
+      this.membershipCheck = undefined;
       this.currentUser.set(null);
     }
   }
@@ -98,8 +102,8 @@ export class AuthService {
       : claimedRole === 'Advisor' ? 'Advisor' : 'Learner';
     if (role === 'Learner') {
       try {
-        const access = await this.membership.status();
-        if (access.status !== 'approved') {
+        const accessStatus = await this.membershipStatus(user);
+        if (accessStatus !== 'approved') {
           await this.firebase.signOut();
           if (version === this.profileVersion) this.currentUser.set(null);
           return;
@@ -123,5 +127,18 @@ export class AuthService {
       username: user.uid,
       role
     });
+  }
+
+  private membershipStatus(user: User): Promise<MembershipStatus> {
+    if (this.approvedMembershipUid === user.uid) return Promise.resolve('approved');
+    if (this.membershipCheck?.uid === user.uid) return this.membershipCheck.ready;
+    const ready = this.membership.status().then(result => {
+      if (result.status === 'approved') this.approvedMembershipUid = user.uid;
+      return result.status;
+    }).finally(() => {
+      if (this.membershipCheck?.ready === ready) this.membershipCheck = undefined;
+    });
+    this.membershipCheck = { uid: user.uid, ready };
+    return ready;
   }
 }

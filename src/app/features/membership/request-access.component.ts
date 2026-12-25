@@ -15,7 +15,12 @@ export class RequestAccessComponent {
   async submit(): Promise<void> {
     this.error.set(''); this.busy.set(true);
     try { await this.membership.requestAccess(this.email, this.name); this.submitted.set(true); }
-    catch (error: unknown) { this.error.set(error instanceof Error ? error.message : 'We could not save your request. Please try again.'); }
+    catch (error: unknown) {
+      const code = typeof error === 'object' && error !== null && 'code' in error ? String(error.code) : '';
+      this.error.set(code.includes('already-exists')
+        ? 'An account with this email already exists. Sign in with Google instead.'
+        : error instanceof Error ? error.message : 'We could not save your request. Please try again.');
+    }
     finally { this.busy.set(false); }
   }
 }
