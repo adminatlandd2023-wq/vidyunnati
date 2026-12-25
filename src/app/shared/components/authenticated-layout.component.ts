@@ -2,6 +2,7 @@ import { CommonModule } from '@angular/common';
 import { Component, inject } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { AuthService } from '../../core/services/auth.service';
+import { VirtualConnectService } from '../../core/services/virtual-connect.service';
 import { CourseSearchComponent } from './course-search.component';
 
 @Component({
@@ -13,6 +14,7 @@ import { CourseSearchComponent } from './course-search.component';
 })
 export class AuthenticatedLayoutComponent {
   readonly auth = inject(AuthService);
+  readonly virtualConnect = inject(VirtualConnectService);
   private readonly router = inject(Router);
   profileOpen = false;
   mobileOpen = false;

@@ -136,6 +136,44 @@ export const registerPushDevice = onCall(options, async request => {
   await db.doc('pushDevices/' + key(token)).set({ token, uid: caller.uid, updatedAt: FieldValue.serverTimestamp() });
   return { ok: true };
 });
+export const requestVirtualConnect = onCall(options, async request => {
+  const caller = identity(request);
+  if (admin(caller.token)) throw new HttpsError('failed-precondition', 'Admins do not need to request a call.');
+  const account = await getAuth().getUser(caller.uid).catch(() => null);
+  if (!account || account.disabled) throw new HttpsError('permission-denied', 'Account unavailable.');
+  const name = (account.displayName || caller.token.name || account.email?.split('@')[0] || 'A learner').trim().slice(0, 160);
+  const requestRef = db.doc('virtualConnectRequests/' + caller.uid);
+  const now = Date.now();
+  const recent = await db.runTransaction(async tx => {
+    const previous = await tx.get(requestRef);
+    const lastRequestedAt = previous.data()?.lastRequestedAt;
+    if (typeof lastRequestedAt === 'number' && now - lastRequestedAt < 10 * 60 * 1000) return true;
+    tx.set(requestRef, { uid: caller.uid, name, email: account.email || null, lastRequestedAt: now, updatedAt: FieldValue.serverTimestamp() }, { merge: true });
+    return false;
+  });
+  if (recent) return { ok: true, alreadyRequested: true };
+  const adminIds = [];
+  let pageToken;
+  do {
+    const page = await getAuth().listUsers(1000, pageToken);
+    adminIds.push(...page.users.filter(user => !user.disabled && admin(user.customClaims || {})).map(user => user.uid));
+    pageToken = page.pageToken;
+  } while (pageToken);
+  const deviceSnapshots = await Promise.all(adminIds.map(uid => db.collection('pushDevices').where('uid', '==', uid).limit(20).get()));
+  const deviceDocs = deviceSnapshots.flatMap(snapshot => snapshot.docs);
+  const uniqueDevices = [...new Map(deviceDocs.map(device => [device.data().token, device])).values()];
+  if (uniqueDevices.length) {
+    const result = await getMessaging().sendEachForMulticast({
+      tokens: uniqueDevices.map(device => device.data().token),
+      data: { kind: 'virtual-connect', userName: name },
+      webpush: { headers: { TTL: '3600' } }
+    });
+    await Promise.all(result.responses.map((response, i) =>
+      ['messaging/registration-token-not-registered', 'messaging/invalid-registration-token'].includes(response.error?.code)
+        ? uniqueDevices[i].ref.delete() : Promise.resolve()));
+  }
+  return { ok: true, alreadyRequested: false };
+});
 export const notifyNewMessage = onDocumentCreated({ ...options, document: 'conversations/{conversationId}/messages/{messageId}' }, async event => {
   const message = event.data?.data();
   if (!message) return;

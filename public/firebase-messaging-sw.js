@@ -1,14 +1,15 @@
-﻿self.addEventListener('push', event => {
+self.addEventListener('push', event => {
   let payload;
   try { payload = event.data.json(); } catch { return; }
-  if (!payload.data || payload.data.kind !== 'advisor-message') return;
+  if (!payload.data || !['advisor-message', 'virtual-connect'].includes(payload.data.kind)) return;
+  const isConnectRequest = payload.data.kind === 'virtual-connect';
   event.waitUntil(self.registration.showNotification('Vidyunnati', {
-    body: 'You have a new message in your inbox.',
-    tag: payload.data.conversationId || 'vidyunnati-message',
-    data: { url: new URL('./#/messages', self.registration.scope).href }
+    body: isConnectRequest ? `${payload.data.userName || 'A learner'} wants to connect` : 'You have a new message in your inbox.',
+    tag: isConnectRequest ? 'vidyunnati-virtual-connect' : (payload.data.conversationId || 'vidyunnati-message'),
+    data: { url: new URL(isConnectRequest ? './#/dashboard' : './#/messages', self.registration.scope).href }
   }));
 });
 self.addEventListener('notificationclick', event => {
   event.notification.close();
-  event.waitUntil(clients.openWindow(new URL('./#/messages', self.registration.scope).href));
+  event.waitUntil(clients.openWindow(event.notification.data?.url || new URL('./#/dashboard', self.registration.scope).href));
 });
