@@ -40,6 +40,55 @@ export const assignAdvisor = onCall(options, async request => {
   });
   return { ok: true };
 });
+export const listPlatformUsers = onCall(options, async request => {
+  const caller = identity(request);
+  if (!admin(caller.token)) throw new HttpsError('permission-denied', 'Admin access required.');
+  const currentAccount = await getAuth().getUser(caller.uid).catch(() => null);
+  if (!currentAccount || currentAccount.disabled || !admin(currentAccount.customClaims || {}))
+    throw new HttpsError('permission-denied', 'Admin access required.');
+
+  const pageToken = request.data?.pageToken;
+  if (pageToken !== undefined && (typeof pageToken !== 'string' || !pageToken || pageToken.length > 2048))
+    throw new HttpsError('invalid-argument', 'Invalid page token.');
+
+  const page = await getAuth().listUsers(100, pageToken);
+  return {
+    users: page.users.map(user => ({
+      uid: user.uid,
+      email: user.email || null,
+      emailVerified: user.emailVerified,
+      displayName: user.displayName || null,
+      photoURL: user.photoURL || null,
+      phoneNumber: user.phoneNumber || null,
+      disabled: user.disabled,
+      role: admin(user.customClaims || {}) ? 'Admin' : user.customClaims?.role === 'Advisor' ? 'Advisor' : 'Learner',
+      customClaims: user.customClaims || {},
+      tenantId: user.tenantId || null,
+      tokensValidAfterTime: user.tokensValidAfterTime || null,
+      metadata: {
+        creationTime: user.metadata.creationTime || null,
+        lastSignInTime: user.metadata.lastSignInTime || null,
+        lastRefreshTime: user.metadata.lastRefreshTime || null
+      },
+      providerData: user.providerData.map(provider => ({
+        providerId: provider.providerId,
+        uid: provider.uid,
+        email: provider.email || null,
+        displayName: provider.displayName || null,
+        photoURL: provider.photoURL || null,
+        phoneNumber: provider.phoneNumber || null
+      })),
+      multiFactor: (user.multiFactor?.enrolledFactors || []).map(factor => ({
+        uid: factor.uid,
+        factorId: factor.factorId,
+        displayName: factor.displayName || null,
+        enrollmentTime: factor.enrollmentTime || null,
+        phoneNumber: factor.phoneNumber || null
+      }))
+    })),
+    nextPageToken: page.pageToken || null
+  };
+});
 export const startConversation = onCall(options, async request => {
   const caller = identity(request);
   const course = courseFor(field(request.data?.courseId));

@@ -1,9 +1,94 @@
-import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { Component, OnInit, computed, inject, signal } from '@angular/core';
+import { AdminUsersService, PlatformUser } from './admin-users.service';
 
 @Component({
   selector: 'app-users',
   standalone: true,
+  imports: [CommonModule],
   templateUrl: './users.component.html',
   styleUrl: './users.component.scss'
 })
-export class UsersComponent {}
+export class UsersComponent implements OnInit {
+  private readonly usersService = inject(AdminUsersService);
+  private generation = 0;
+
+  readonly users = signal<PlatformUser[]>([]);
+  readonly loading = signal(true);
+  readonly loadingMore = signal(false);
+  readonly error = signal('');
+  readonly nextPageToken = signal<string | null>(null);
+  readonly searchTerm = signal('');
+  readonly roleFilter = signal('all');
+  readonly statusFilter = signal('all');
+  readonly selectedUid = signal<string | null>(null);
+
+  readonly visibleUsers = computed(() => {
+    const search = this.searchTerm().trim().toLocaleLowerCase();
+    return this.users()
+      .filter(user => this.roleFilter() === 'all' || user.role === this.roleFilter())
+      .filter(user => this.statusFilter() === 'all' || (this.statusFilter() === 'disabled') === user.disabled)
+      .filter(user => !search || [user.uid, user.email, user.displayName, user.phoneNumber,
+        ...user.providerData.map(provider => provider.providerId)].some(value => value?.toLocaleLowerCase().includes(search)))
+      .sort((a, b) => (Date.parse(b.metadata.creationTime || '') || 0) - (Date.parse(a.metadata.creationTime || '') || 0));
+  });
+
+  ngOnInit(): void {
+    this.refresh();
+  }
+
+  refresh(): void {
+    const generation = ++this.generation;
+    this.users.set([]);
+    this.selectedUid.set(null);
+    this.nextPageToken.set(null);
+    this.error.set('');
+    this.loading.set(true);
+    void this.loadPage(undefined, generation);
+  }
+
+  loadMore(): void {
+    const token = this.nextPageToken();
+    if (token && !this.loadingMore()) void this.loadPage(token, this.generation);
+  }
+
+  toggleDetails(uid: string): void {
+    this.selectedUid.update(current => current === uid ? null : uid);
+  }
+
+  displayName(user: PlatformUser): string {
+    return user.displayName || user.email?.split('@')[0] || 'Unnamed account';
+  }
+
+  initials(user: PlatformUser): string {
+    return this.displayName(user).split(/\s+/).slice(0, 2).map(part => part.charAt(0)).join('').toLocaleUpperCase();
+  }
+
+  formatDate(value: string | null): string {
+    if (!value) return 'Not available';
+    const date = new Date(value);
+    return Number.isNaN(date.getTime()) ? 'Not available' : date.toLocaleString();
+  }
+
+  private async loadPage(pageToken: string | undefined, generation: number): Promise<void> {
+    if (pageToken) this.loadingMore.set(true);
+    try {
+      const page = await this.usersService.list(pageToken);
+      if (generation !== this.generation) return;
+      this.users.update(users => [...users, ...page.users]);
+      this.nextPageToken.set(page.nextPageToken);
+      this.error.set('');
+    } catch (error: unknown) {
+      if (generation !== this.generation) return;
+      const code = typeof error === 'object' && error !== null && 'code' in error ? String(error.code) : '';
+      this.error.set(code.includes('permission-denied')
+        ? 'Your Admin access could not be verified. Sign out and sign in again if your role was just changed.'
+        : 'User accounts could not be loaded. Check your connection and try again.');
+    } finally {
+      if (generation === this.generation) {
+        this.loading.set(false);
+        this.loadingMore.set(false);
+      }
+    }
+  }
+}
