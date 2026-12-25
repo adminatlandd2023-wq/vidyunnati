@@ -1,0 +1,17 @@
+# Advanced Build Capstone
+
+**Outcome:** Read and improve a Java build using this concept.
+
+## Core idea
+
+Design a reproducible, secure two-module Java release. Declare JDK requirements, dependency policy, quality gates, cache behavior, publishing path, and rollback.
+
+## Apply the idea
+
+Run a clean CI-like build, produce an artifact inventory, and demonstrate how to update one dependency safely.
+
+## Try it
+
+Can a teammate reproduce and explain the release from a clean checkout?
+
+**Further reading:** [Official build-tool documentation](https://docs.gradle.org/current/userguide/). Reviewed 25 December 2026.

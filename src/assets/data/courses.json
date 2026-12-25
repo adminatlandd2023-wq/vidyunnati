@@ -2138,5 +2138,2474 @@
         ]
       }
     ]
+  },
+  {
+    "id": "java",
+    "title": "Java",
+    "shortTitle": "Java",
+    "categoryId": "technology-computing",
+    "description": "Learn Java from core syntax and object design through collections, concurrency, testing, and production practices in short lessons.",
+    "eyebrow": "Programming language",
+    "image": "assets/courses/java/cover.svg",
+    "visualType": "abstract",
+    "accent": "blue",
+    "modules": [
+      {
+        "id": "beginner",
+        "title": "Beginner",
+        "description": "Write small Java programs and understand types, control flow, methods, and objects.",
+        "lessons": [
+          {
+            "id": "jdk-jvm-first-run",
+            "title": "JDK, JVM and Your First Run",
+            "contentPath": "assets/content/java/beginner/jdk-jvm-first-run.md"
+          },
+          {
+            "id": "program-structure",
+            "title": "Read a Java Program",
+            "contentPath": "assets/content/java/beginner/program-structure.md"
+          },
+          {
+            "id": "types-variables",
+            "title": "Types and Variables",
+            "contentPath": "assets/content/java/beginner/types-variables.md"
+          },
+          {
+            "id": "expressions-operators",
+            "title": "Expressions and Operators",
+            "contentPath": "assets/content/java/beginner/expressions-operators.md"
+          },
+          {
+            "id": "strings-text",
+            "title": "Strings and Text",
+            "contentPath": "assets/content/java/beginner/strings-text.md"
+          },
+          {
+            "id": "conditions-switch",
+            "title": "Conditions and Switch",
+            "contentPath": "assets/content/java/beginner/conditions-switch.md"
+          },
+          {
+            "id": "loops",
+            "title": "Loops and Termination",
+            "contentPath": "assets/content/java/beginner/loops.md"
+          },
+          {
+            "id": "methods-parameters",
+            "title": "Methods and Parameters",
+            "contentPath": "assets/content/java/beginner/methods-parameters.md"
+          },
+          {
+            "id": "arrays",
+            "title": "Arrays",
+            "contentPath": "assets/content/java/beginner/arrays.md"
+          },
+          {
+            "id": "classes-objects",
+            "title": "Classes and Objects",
+            "contentPath": "assets/content/java/beginner/classes-objects.md"
+          },
+          {
+            "id": "constructors-encapsulation",
+            "title": "Constructors and Encapsulation",
+            "contentPath": "assets/content/java/beginner/constructors-encapsulation.md"
+          },
+          {
+            "id": "exceptions",
+            "title": "Exceptions and Recovery",
+            "contentPath": "assets/content/java/beginner/exceptions.md"
+          },
+          {
+            "id": "packages-imports",
+            "title": "Packages and Imports",
+            "contentPath": "assets/content/java/beginner/packages-imports.md"
+          },
+          {
+            "id": "beginner-checkpoint",
+            "title": "Beginner Checkpoint",
+            "contentPath": "assets/content/java/beginner/beginner-checkpoint.md"
+          }
+        ]
+      },
+      {
+        "id": "intermediate",
+        "title": "Intermediate",
+        "description": "Use contracts, collections, functional operations, I/O, and tests to build maintainable applications.",
+        "lessons": [
+          {
+            "id": "interfaces-composition",
+            "title": "Interfaces and Composition",
+            "contentPath": "assets/content/java/intermediate/interfaces-composition.md"
+          },
+          {
+            "id": "inheritance",
+            "title": "Inheritance with Restraint",
+            "contentPath": "assets/content/java/intermediate/inheritance.md"
+          },
+          {
+            "id": "records-enums",
+            "title": "Records and Enums",
+            "contentPath": "assets/content/java/intermediate/records-enums.md"
+          },
+          {
+            "id": "lists-sets-maps",
+            "title": "Lists, Sets and Maps",
+            "contentPath": "assets/content/java/intermediate/lists-sets-maps.md"
+          },
+          {
+            "id": "generics",
+            "title": "Generics and Type Safety",
+            "contentPath": "assets/content/java/intermediate/generics.md"
+          },
+          {
+            "id": "equality-hashcode",
+            "title": "Equality and Hash Codes",
+            "contentPath": "assets/content/java/intermediate/equality-hashcode.md"
+          },
+          {
+            "id": "lambdas",
+            "title": "Lambdas and Method References",
+            "contentPath": "assets/content/java/intermediate/lambdas.md"
+          },
+          {
+            "id": "streams",
+            "title": "Streams as Pipelines",
+            "contentPath": "assets/content/java/intermediate/streams.md"
+          },
+          {
+            "id": "optional",
+            "title": "Optional and Missing Values",
+            "contentPath": "assets/content/java/intermediate/optional.md"
+          },
+          {
+            "id": "files-paths",
+            "title": "Files and Paths",
+            "contentPath": "assets/content/java/intermediate/files-paths.md"
+          },
+          {
+            "id": "date-time",
+            "title": "Dates, Time Zones and Durations",
+            "contentPath": "assets/content/java/intermediate/date-time.md"
+          },
+          {
+            "id": "tests-debugging",
+            "title": "Tests and Debugging",
+            "contentPath": "assets/content/java/intermediate/tests-debugging.md"
+          },
+          {
+            "id": "intermediate-checkpoint",
+            "title": "Intermediate Checkpoint",
+            "contentPath": "assets/content/java/intermediate/intermediate-checkpoint.md"
+          }
+        ]
+      },
+      {
+        "id": "advanced",
+        "title": "Advanced",
+        "description": "Reason about concurrency, runtime behavior, APIs, security, and system boundaries.",
+        "lessons": [
+          {
+            "id": "threads-safety",
+            "title": "Threads and Shared State",
+            "contentPath": "assets/content/java/advanced/threads-safety.md"
+          },
+          {
+            "id": "executors-virtual",
+            "title": "Executors and Virtual Threads",
+            "contentPath": "assets/content/java/advanced/executors-virtual.md"
+          },
+          {
+            "id": "completable-future",
+            "title": "Asynchronous Composition",
+            "contentPath": "assets/content/java/advanced/completable-future.md"
+          },
+          {
+            "id": "memory-gc",
+            "title": "Memory and Garbage Collection",
+            "contentPath": "assets/content/java/advanced/memory-gc.md"
+          },
+          {
+            "id": "jfr-profiling",
+            "title": "Profile Before Optimising",
+            "contentPath": "assets/content/java/advanced/jfr-profiling.md"
+          },
+          {
+            "id": "modules-encapsulation",
+            "title": "Modules and API Boundaries",
+            "contentPath": "assets/content/java/advanced/modules-encapsulation.md"
+          },
+          {
+            "id": "reflection-annotations",
+            "title": "Reflection and Annotations",
+            "contentPath": "assets/content/java/advanced/reflection-annotations.md"
+          },
+          {
+            "id": "http-client",
+            "title": "HTTP Client Boundaries",
+            "contentPath": "assets/content/java/advanced/http-client.md"
+          },
+          {
+            "id": "jdbc-transactions",
+            "title": "JDBC and Transactions",
+            "contentPath": "assets/content/java/advanced/jdbc-transactions.md"
+          },
+          {
+            "id": "serialization",
+            "title": "Serialization and Data Contracts",
+            "contentPath": "assets/content/java/advanced/serialization.md"
+          },
+          {
+            "id": "security",
+            "title": "Secure Java Boundaries",
+            "contentPath": "assets/content/java/advanced/security.md"
+          },
+          {
+            "id": "api-design",
+            "title": "Stable Public APIs",
+            "contentPath": "assets/content/java/advanced/api-design.md"
+          },
+          {
+            "id": "advanced-capstone",
+            "title": "Advanced Java Capstone",
+            "contentPath": "assets/content/java/advanced/advanced-capstone.md"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "spring-java-frameworks",
+    "title": "Spring, Spring Boot and Java Frameworks",
+    "shortTitle": "Java Frameworks",
+    "categoryId": "technology-computing",
+    "description": "Understand Spring Framework, Spring Boot, data, security, testing, and neighboring Java frameworks through practical five-minute lessons.",
+    "eyebrow": "Java application frameworks",
+    "image": "assets/courses/spring-java-frameworks/cover.svg",
+    "visualType": "abstract",
+    "accent": "coral",
+    "modules": [
+      {
+        "id": "beginner",
+        "title": "Beginner",
+        "description": "Create a small Spring Boot service and understand beans, configuration, HTTP, data, and tests.",
+        "lessons": [
+          {
+            "id": "framework-map",
+            "title": "Map the Java Framework Landscape",
+            "contentPath": "assets/content/spring-java-frameworks/beginner/framework-map.md"
+          },
+          {
+            "id": "dependency-injection",
+            "title": "Dependency Injection and Beans",
+            "contentPath": "assets/content/spring-java-frameworks/beginner/dependency-injection.md"
+          },
+          {
+            "id": "boot-project",
+            "title": "Start a Spring Boot Project",
+            "contentPath": "assets/content/spring-java-frameworks/beginner/boot-project.md"
+          },
+          {
+            "id": "project-layout",
+            "title": "Application Structure",
+            "contentPath": "assets/content/spring-java-frameworks/beginner/project-layout.md"
+          },
+          {
+            "id": "auto-configuration",
+            "title": "What Auto-Configuration Does",
+            "contentPath": "assets/content/spring-java-frameworks/beginner/auto-configuration.md"
+          },
+          {
+            "id": "configuration-profiles",
+            "title": "Configuration and Profiles",
+            "contentPath": "assets/content/spring-java-frameworks/beginner/configuration-profiles.md"
+          },
+          {
+            "id": "rest-controller",
+            "title": "Your First REST Controller",
+            "contentPath": "assets/content/spring-java-frameworks/beginner/rest-controller.md"
+          },
+          {
+            "id": "request-validation",
+            "title": "Validate Incoming Data",
+            "contentPath": "assets/content/spring-java-frameworks/beginner/request-validation.md"
+          },
+          {
+            "id": "error-responses",
+            "title": "Consistent Error Responses",
+            "contentPath": "assets/content/spring-java-frameworks/beginner/error-responses.md"
+          },
+          {
+            "id": "service-boundary",
+            "title": "Keep Business Rules in Services",
+            "contentPath": "assets/content/spring-java-frameworks/beginner/service-boundary.md"
+          },
+          {
+            "id": "spring-data",
+            "title": "Repositories and Spring Data",
+            "contentPath": "assets/content/spring-java-frameworks/beginner/spring-data.md"
+          },
+          {
+            "id": "jpa-entities",
+            "title": "JPA Entity Basics",
+            "contentPath": "assets/content/spring-java-frameworks/beginner/jpa-entities.md"
+          },
+          {
+            "id": "first-tests",
+            "title": "Test the First Endpoint",
+            "contentPath": "assets/content/spring-java-frameworks/beginner/first-tests.md"
+          },
+          {
+            "id": "beginner-checkpoint",
+            "title": "Beginner Framework Checkpoint",
+            "contentPath": "assets/content/spring-java-frameworks/beginner/beginner-checkpoint.md"
+          }
+        ]
+      },
+      {
+        "id": "intermediate",
+        "title": "Intermediate",
+        "description": "Design data and security boundaries, integrate services, and test realistic behavior.",
+        "lessons": [
+          {
+            "id": "transactions",
+            "title": "Transaction Boundaries",
+            "contentPath": "assets/content/spring-java-frameworks/intermediate/transactions.md"
+          },
+          {
+            "id": "schema-migrations",
+            "title": "Database Schema Migrations",
+            "contentPath": "assets/content/spring-java-frameworks/intermediate/schema-migrations.md"
+          },
+          {
+            "id": "pagination",
+            "title": "Pagination and Query Cost",
+            "contentPath": "assets/content/spring-java-frameworks/intermediate/pagination.md"
+          },
+          {
+            "id": "dto-mapping",
+            "title": "DTOs and API Contracts",
+            "contentPath": "assets/content/spring-java-frameworks/intermediate/dto-mapping.md"
+          },
+          {
+            "id": "security-filter-chain",
+            "title": "Spring Security Request Flow",
+            "contentPath": "assets/content/spring-java-frameworks/intermediate/security-filter-chain.md"
+          },
+          {
+            "id": "authentication-authorization",
+            "title": "Authentication and Authorization",
+            "contentPath": "assets/content/spring-java-frameworks/intermediate/authentication-authorization.md"
+          },
+          {
+            "id": "tokens-oauth",
+            "title": "Tokens and OAuth 2.0",
+            "contentPath": "assets/content/spring-java-frameworks/intermediate/tokens-oauth.md"
+          },
+          {
+            "id": "integration-testing",
+            "title": "Integration Tests With Real Boundaries",
+            "contentPath": "assets/content/spring-java-frameworks/intermediate/integration-testing.md"
+          },
+          {
+            "id": "test-slices",
+            "title": "Focused Test Slices",
+            "contentPath": "assets/content/spring-java-frameworks/intermediate/test-slices.md"
+          },
+          {
+            "id": "caching",
+            "title": "Caching Without Stale Truth",
+            "contentPath": "assets/content/spring-java-frameworks/intermediate/caching.md"
+          },
+          {
+            "id": "scheduling-events",
+            "title": "Scheduling and Application Events",
+            "contentPath": "assets/content/spring-java-frameworks/intermediate/scheduling-events.md"
+          },
+          {
+            "id": "http-clients",
+            "title": "Calling Another Service",
+            "contentPath": "assets/content/spring-java-frameworks/intermediate/http-clients.md"
+          },
+          {
+            "id": "messaging-boundaries",
+            "title": "Messaging and Idempotency",
+            "contentPath": "assets/content/spring-java-frameworks/intermediate/messaging-boundaries.md"
+          },
+          {
+            "id": "observability",
+            "title": "Logs, Metrics and Health",
+            "contentPath": "assets/content/spring-java-frameworks/intermediate/observability.md"
+          },
+          {
+            "id": "intermediate-checkpoint",
+            "title": "Intermediate Framework Checkpoint",
+            "contentPath": "assets/content/spring-java-frameworks/intermediate/intermediate-checkpoint.md"
+          }
+        ]
+      },
+      {
+        "id": "advanced",
+        "title": "Advanced",
+        "description": "Compare frameworks and design resilient, observable, deployable Java services.",
+        "lessons": [
+          {
+            "id": "modular-monolith",
+            "title": "Modular Monolith Before Microservices",
+            "contentPath": "assets/content/spring-java-frameworks/advanced/modular-monolith.md"
+          },
+          {
+            "id": "spring-cloud",
+            "title": "Spring Cloud in Context",
+            "contentPath": "assets/content/spring-java-frameworks/advanced/spring-cloud.md"
+          },
+          {
+            "id": "resilience",
+            "title": "Timeouts, Retries and Circuit Breakers",
+            "contentPath": "assets/content/spring-java-frameworks/advanced/resilience.md"
+          },
+          {
+            "id": "distributed-consistency",
+            "title": "Distributed Data Consistency",
+            "contentPath": "assets/content/spring-java-frameworks/advanced/distributed-consistency.md"
+          },
+          {
+            "id": "security-depth",
+            "title": "Defense in Depth",
+            "contentPath": "assets/content/spring-java-frameworks/advanced/security-depth.md"
+          },
+          {
+            "id": "performance",
+            "title": "Performance From Measurements",
+            "contentPath": "assets/content/spring-java-frameworks/advanced/performance.md"
+          },
+          {
+            "id": "tracing",
+            "title": "Trace Across Boundaries",
+            "contentPath": "assets/content/spring-java-frameworks/advanced/tracing.md"
+          },
+          {
+            "id": "container-deploy",
+            "title": "Package and Deploy a Service",
+            "contentPath": "assets/content/spring-java-frameworks/advanced/container-deploy.md"
+          },
+          {
+            "id": "aot-native",
+            "title": "AOT and Native Images",
+            "contentPath": "assets/content/spring-java-frameworks/advanced/aot-native.md"
+          },
+          {
+            "id": "webflux",
+            "title": "Reactive WebFlux Tradeoffs",
+            "contentPath": "assets/content/spring-java-frameworks/advanced/webflux.md"
+          },
+          {
+            "id": "spring-batch",
+            "title": "Spring Batch Jobs",
+            "contentPath": "assets/content/spring-java-frameworks/advanced/spring-batch.md"
+          },
+          {
+            "id": "quarkus-micronaut",
+            "title": "Quarkus and Micronaut",
+            "contentPath": "assets/content/spring-java-frameworks/advanced/quarkus-micronaut.md"
+          },
+          {
+            "id": "jakarta-hibernate",
+            "title": "Jakarta EE and Hibernate",
+            "contentPath": "assets/content/spring-java-frameworks/advanced/jakarta-hibernate.md"
+          },
+          {
+            "id": "quarkus-injection",
+            "title": "Quarkus Injection and Extensions",
+            "contentPath": "assets/content/spring-java-frameworks/advanced/quarkus-injection.md"
+          },
+          {
+            "id": "quarkus-development",
+            "title": "Quarkus Development and Packaging",
+            "contentPath": "assets/content/spring-java-frameworks/advanced/quarkus-development.md"
+          },
+          {
+            "id": "micronaut-injection",
+            "title": "Micronaut Compile-Time Injection",
+            "contentPath": "assets/content/spring-java-frameworks/advanced/micronaut-injection.md"
+          },
+          {
+            "id": "micronaut-http-testing",
+            "title": "Micronaut HTTP and Tests",
+            "contentPath": "assets/content/spring-java-frameworks/advanced/micronaut-http-testing.md"
+          },
+          {
+            "id": "jakarta-specifications",
+            "title": "Jakarta EE Specifications and Runtimes",
+            "contentPath": "assets/content/spring-java-frameworks/advanced/jakarta-specifications.md"
+          },
+          {
+            "id": "hibernate-persistence-context",
+            "title": "Hibernate Persistence Context",
+            "contentPath": "assets/content/spring-java-frameworks/advanced/hibernate-persistence-context.md"
+          },
+          {
+            "id": "vertx-event-loop",
+            "title": "Vert.x and Event Loops",
+            "contentPath": "assets/content/spring-java-frameworks/advanced/vertx-event-loop.md"
+          },
+          {
+            "id": "framework-choice",
+            "title": "Choose a Framework With Evidence",
+            "contentPath": "assets/content/spring-java-frameworks/advanced/framework-choice.md"
+          },
+          {
+            "id": "advanced-framework-capstone",
+            "title": "Advanced Framework Capstone",
+            "contentPath": "assets/content/spring-java-frameworks/advanced/advanced-framework-capstone.md"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "java-build-tools",
+    "title": "Gradle, Maven and Ant",
+    "shortTitle": "Java Build Tools",
+    "categoryId": "technology-computing",
+    "description": "Understand Java builds from Maven, Gradle, and Ant basics to dependency control, CI, caching, publishing, and safe upgrades.",
+    "eyebrow": "Build engineering",
+    "image": "assets/courses/java-build-tools/cover.svg",
+    "visualType": "abstract",
+    "accent": "silver",
+    "modules": [
+      {
+        "id": "beginner",
+        "title": "Beginner",
+        "description": "Understand build files, dependencies, wrappers, tasks, targets, and the three tools.",
+        "lessons": [
+          {
+            "id": "what-a-build-does",
+            "title": "What a Java Build Does",
+            "contentPath": "assets/content/java-build-tools/beginner/what-a-build-does.md"
+          },
+          {
+            "id": "jdk-toolchain",
+            "title": "JDK Versus Build Tool",
+            "contentPath": "assets/content/java-build-tools/beginner/jdk-toolchain.md"
+          },
+          {
+            "id": "maven-pom",
+            "title": "Read a Maven POM",
+            "contentPath": "assets/content/java-build-tools/beginner/maven-pom.md"
+          },
+          {
+            "id": "maven-lifecycle",
+            "title": "Maven Lifecycle Phases",
+            "contentPath": "assets/content/java-build-tools/beginner/maven-lifecycle.md"
+          },
+          {
+            "id": "maven-dependencies",
+            "title": "Maven Dependencies and Scopes",
+            "contentPath": "assets/content/java-build-tools/beginner/maven-dependencies.md"
+          },
+          {
+            "id": "gradle-files",
+            "title": "Gradle Build Anatomy",
+            "contentPath": "assets/content/java-build-tools/beginner/gradle-files.md"
+          },
+          {
+            "id": "gradle-task-graph",
+            "title": "Gradle Tasks and Dependencies",
+            "contentPath": "assets/content/java-build-tools/beginner/gradle-task-graph.md"
+          },
+          {
+            "id": "gradle-dependencies",
+            "title": "Gradle Dependency Configurations",
+            "contentPath": "assets/content/java-build-tools/beginner/gradle-dependencies.md"
+          },
+          {
+            "id": "wrappers",
+            "title": "Use Project Wrappers",
+            "contentPath": "assets/content/java-build-tools/beginner/wrappers.md"
+          },
+          {
+            "id": "ant-buildfile",
+            "title": "Ant Targets and Tasks",
+            "contentPath": "assets/content/java-build-tools/beginner/ant-buildfile.md"
+          },
+          {
+            "id": "tool-comparison",
+            "title": "Choose Maven, Gradle or Ant",
+            "contentPath": "assets/content/java-build-tools/beginner/tool-comparison.md"
+          },
+          {
+            "id": "beginner-build-checkpoint",
+            "title": "Beginner Build Checkpoint",
+            "contentPath": "assets/content/java-build-tools/beginner/beginner-build-checkpoint.md"
+          }
+        ]
+      },
+      {
+        "id": "intermediate",
+        "title": "Intermediate",
+        "description": "Control plugins, multi-module builds, dependencies, tests, resources, and CI.",
+        "lessons": [
+          {
+            "id": "maven-plugins",
+            "title": "Maven Plugins and Goals",
+            "contentPath": "assets/content/java-build-tools/intermediate/maven-plugins.md"
+          },
+          {
+            "id": "parents-boms",
+            "title": "Parents and BOMs",
+            "contentPath": "assets/content/java-build-tools/intermediate/parents-boms.md"
+          },
+          {
+            "id": "maven-reactor",
+            "title": "Maven Reactor Modules",
+            "contentPath": "assets/content/java-build-tools/intermediate/maven-reactor.md"
+          },
+          {
+            "id": "maven-profiles",
+            "title": "Maven Profiles",
+            "contentPath": "assets/content/java-build-tools/intermediate/maven-profiles.md"
+          },
+          {
+            "id": "gradle-plugins",
+            "title": "Gradle Plugins and Conventions",
+            "contentPath": "assets/content/java-build-tools/intermediate/gradle-plugins.md"
+          },
+          {
+            "id": "version-catalogs",
+            "title": "Gradle Version Catalogs",
+            "contentPath": "assets/content/java-build-tools/intermediate/version-catalogs.md"
+          },
+          {
+            "id": "gradle-multiproject",
+            "title": "Gradle Multi-Project Builds",
+            "contentPath": "assets/content/java-build-tools/intermediate/gradle-multiproject.md"
+          },
+          {
+            "id": "tests-quality-gates",
+            "title": "Tests and Quality Gates",
+            "contentPath": "assets/content/java-build-tools/intermediate/tests-quality-gates.md"
+          },
+          {
+            "id": "resources-processors",
+            "title": "Resources and Annotation Processing",
+            "contentPath": "assets/content/java-build-tools/intermediate/resources-processors.md"
+          },
+          {
+            "id": "ant-classpath",
+            "title": "Ant Classpaths and Dependency Help",
+            "contentPath": "assets/content/java-build-tools/intermediate/ant-classpath.md"
+          },
+          {
+            "id": "ci-builds",
+            "title": "Builds in Continuous Integration",
+            "contentPath": "assets/content/java-build-tools/intermediate/ci-builds.md"
+          },
+          {
+            "id": "diagnose-dependencies",
+            "title": "Diagnose Dependency Conflicts",
+            "contentPath": "assets/content/java-build-tools/intermediate/diagnose-dependencies.md"
+          },
+          {
+            "id": "intermediate-build-checkpoint",
+            "title": "Intermediate Build Checkpoint",
+            "contentPath": "assets/content/java-build-tools/intermediate/intermediate-build-checkpoint.md"
+          }
+        ]
+      },
+      {
+        "id": "advanced",
+        "title": "Advanced",
+        "description": "Make builds reproducible, secure, fast, publishable, and maintainable.",
+        "lessons": [
+          {
+            "id": "incremental-cache",
+            "title": "Incremental Work and Build Cache",
+            "contentPath": "assets/content/java-build-tools/advanced/incremental-cache.md"
+          },
+          {
+            "id": "configuration-cache",
+            "title": "Gradle Configuration Cache",
+            "contentPath": "assets/content/java-build-tools/advanced/configuration-cache.md"
+          },
+          {
+            "id": "custom-tasks",
+            "title": "Design a Correct Custom Task",
+            "contentPath": "assets/content/java-build-tools/advanced/custom-tasks.md"
+          },
+          {
+            "id": "maven-enforcer",
+            "title": "Enforce Build Policies",
+            "contentPath": "assets/content/java-build-tools/advanced/maven-enforcer.md"
+          },
+          {
+            "id": "dependency-locking",
+            "title": "Lock Resolved Dependencies",
+            "contentPath": "assets/content/java-build-tools/advanced/dependency-locking.md"
+          },
+          {
+            "id": "sbom-provenance",
+            "title": "Supply Chain and Provenance",
+            "contentPath": "assets/content/java-build-tools/advanced/sbom-provenance.md"
+          },
+          {
+            "id": "publishing",
+            "title": "Publish Artifacts Safely",
+            "contentPath": "assets/content/java-build-tools/advanced/publishing.md"
+          },
+          {
+            "id": "release-versioning",
+            "title": "Versioning and Release Flow",
+            "contentPath": "assets/content/java-build-tools/advanced/release-versioning.md"
+          },
+          {
+            "id": "toolchains",
+            "title": "Java Toolchains Across Machines",
+            "contentPath": "assets/content/java-build-tools/advanced/toolchains.md"
+          },
+          {
+            "id": "ant-legacy-migration",
+            "title": "Modernise an Ant Build Carefully",
+            "contentPath": "assets/content/java-build-tools/advanced/ant-legacy-migration.md"
+          },
+          {
+            "id": "build-performance",
+            "title": "Profile Build Performance",
+            "contentPath": "assets/content/java-build-tools/advanced/build-performance.md"
+          },
+          {
+            "id": "build-security",
+            "title": "Treat Build Logic as Executable Code",
+            "contentPath": "assets/content/java-build-tools/advanced/build-security.md"
+          },
+          {
+            "id": "advanced-build-capstone",
+            "title": "Advanced Build Capstone",
+            "contentPath": "assets/content/java-build-tools/advanced/advanced-build-capstone.md"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "stock-market-india",
+    "title": "Stock Market in India",
+    "shortTitle": "Stock Market",
+    "categoryId": "finance-investing",
+    "description": "Learn how Indian shares and exchanges work, then assess investing, trading, costs, tax, and risk in focused five-minute lessons.",
+    "eyebrow": "India investing and trading",
+    "image": "assets/courses/stock-market-india/cover.svg",
+    "visualType": "abstract",
+    "accent": "blue",
+    "modules": [
+      {
+        "id": "beginner",
+        "title": "Beginner",
+        "description": "Understand shares, exchanges, accounts, orders, risk and a first investing plan.",
+        "lessons": [
+          {
+            "id": "what-a-share-owns",
+            "title": "What a Share Really Owns",
+            "contentPath": "assets/content/stock-market-india/beginner/what-a-share-owns.md"
+          },
+          {
+            "id": "primary-secondary-markets",
+            "title": "Primary and Secondary Markets",
+            "contentPath": "assets/content/stock-market-india/beginner/primary-secondary-markets.md"
+          },
+          {
+            "id": "broker-demat-bank",
+            "title": "Broker, Demat and Bank Accounts",
+            "contentPath": "assets/content/stock-market-india/beginner/broker-demat-bank.md"
+          },
+          {
+            "id": "orders-and-spreads",
+            "title": "Orders, Bid-Ask and Liquidity",
+            "contentPath": "assets/content/stock-market-india/beginner/orders-and-spreads.md"
+          },
+          {
+            "id": "returns-and-costs",
+            "title": "Measure Return After Costs",
+            "contentPath": "assets/content/stock-market-india/beginner/returns-and-costs.md"
+          },
+          {
+            "id": "goals-horizon-risk",
+            "title": "Goal, Horizon and Risk Capacity",
+            "contentPath": "assets/content/stock-market-india/beginner/goals-horizon-risk.md"
+          },
+          {
+            "id": "diversification-basics",
+            "title": "Diversification Before Stock Picking",
+            "contentPath": "assets/content/stock-market-india/beginner/diversification-basics.md"
+          },
+          {
+            "id": "first-investment-checklist",
+            "title": "A First Investment Checklist",
+            "contentPath": "assets/content/stock-market-india/beginner/first-investment-checklist.md"
+          }
+        ]
+      },
+      {
+        "id": "intermediate",
+        "title": "Intermediate",
+        "description": "Read disclosures and charts, compare investing with trading, and plan positions.",
+        "lessons": [
+          {
+            "id": "financial-statements",
+            "title": "Read Three Financial Statements",
+            "contentPath": "assets/content/stock-market-india/intermediate/financial-statements.md"
+          },
+          {
+            "id": "valuation-and-price",
+            "title": "Good Business, Sensible Price",
+            "contentPath": "assets/content/stock-market-india/intermediate/valuation-and-price.md"
+          },
+          {
+            "id": "dividends-and-corporate-actions",
+            "title": "Dividends and Corporate Actions",
+            "contentPath": "assets/content/stock-market-india/intermediate/dividends-and-corporate-actions.md"
+          },
+          {
+            "id": "intraday-vs-swing",
+            "title": "Intraday and Swing Trading",
+            "contentPath": "assets/content/stock-market-india/intermediate/intraday-vs-swing.md"
+          },
+          {
+            "id": "candlesticks",
+            "title": "Read a Candlestick Without Prediction",
+            "contentPath": "assets/content/stock-market-india/intermediate/candlesticks.md"
+          },
+          {
+            "id": "trend-support-resistance",
+            "title": "Trends and Price Zones",
+            "contentPath": "assets/content/stock-market-india/intermediate/trend-support-resistance.md"
+          },
+          {
+            "id": "indicators-with-limits",
+            "title": "Indicators Are Calculations, Not Signals",
+            "contentPath": "assets/content/stock-market-india/intermediate/indicators-with-limits.md"
+          },
+          {
+            "id": "position-sizing",
+            "title": "Size a Position From Possible Loss",
+            "contentPath": "assets/content/stock-market-india/intermediate/position-sizing.md"
+          },
+          {
+            "id": "trading-journal",
+            "title": "Keep a Trading Journal",
+            "contentPath": "assets/content/stock-market-india/intermediate/trading-journal.md"
+          }
+        ]
+      },
+      {
+        "id": "advanced",
+        "title": "Advanced",
+        "description": "Assess derivatives, tax and transaction costs, portfolio behavior and fraud risk.",
+        "lessons": [
+          {
+            "id": "futures-options-basics",
+            "title": "Futures and Options Basics",
+            "contentPath": "assets/content/stock-market-india/advanced/futures-options-basics.md"
+          },
+          {
+            "id": "options-risk-asymmetry",
+            "title": "Options Risk Is Uneven",
+            "contentPath": "assets/content/stock-market-india/advanced/options-risk-asymmetry.md"
+          },
+          {
+            "id": "hedging-versus-speculation",
+            "title": "Hedging Versus Speculation",
+            "contentPath": "assets/content/stock-market-india/advanced/hedging-versus-speculation.md"
+          },
+          {
+            "id": "stt-and-fees",
+            "title": "STT and the Full Transaction Bill",
+            "contentPath": "assets/content/stock-market-india/advanced/stt-and-fees.md"
+          },
+          {
+            "id": "equity-tax-categories",
+            "title": "India: Classify Gains Before Tax",
+            "contentPath": "assets/content/stock-market-india/advanced/equity-tax-categories.md"
+          },
+          {
+            "id": "derivatives-tax-records",
+            "title": "Keep Derivatives Tax Records",
+            "contentPath": "assets/content/stock-market-india/advanced/derivatives-tax-records.md"
+          },
+          {
+            "id": "portfolio-rebalance",
+            "title": "Rebalance With a Policy",
+            "contentPath": "assets/content/stock-market-india/advanced/portfolio-rebalance.md"
+          },
+          {
+            "id": "backtesting-traps",
+            "title": "Backtesting Traps",
+            "contentPath": "assets/content/stock-market-india/advanced/backtesting-traps.md"
+          },
+          {
+            "id": "fraud-and-exit-plan",
+            "title": "Fraud Checks and an Exit Plan",
+            "contentPath": "assets/content/stock-market-india/advanced/fraud-and-exit-plan.md"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mutual-funds-india",
+    "title": "Mutual Funds in India",
+    "shortTitle": "Mutual Funds",
+    "categoryId": "finance-investing",
+    "description": "Choose and manage Indian mutual funds with clear lessons on goals, SIPs, fund types, costs, risk, and withdrawals.",
+    "eyebrow": "Goal-based investing",
+    "image": "assets/courses/mutual-funds-india/cover.svg",
+    "visualType": "abstract",
+    "accent": "coral",
+    "modules": [
+      {
+        "id": "beginner",
+        "title": "Beginner",
+        "description": "Understand units, fund categories, risk and how to begin with a goal.",
+        "lessons": [
+          {
+            "id": "funds-pool-money",
+            "title": "How a Mutual Fund Works",
+            "contentPath": "assets/content/mutual-funds-india/beginner/funds-pool-money.md"
+          },
+          {
+            "id": "nav-and-units",
+            "title": "NAV and Units",
+            "contentPath": "assets/content/mutual-funds-india/beginner/nav-and-units.md"
+          },
+          {
+            "id": "equity-debt-hybrid",
+            "title": "Equity, Debt and Hybrid Funds",
+            "contentPath": "assets/content/mutual-funds-india/beginner/equity-debt-hybrid.md"
+          },
+          {
+            "id": "sip-not-guarantee",
+            "title": "SIP Is a Schedule, Not a Guarantee",
+            "contentPath": "assets/content/mutual-funds-india/beginner/sip-not-guarantee.md"
+          },
+          {
+            "id": "riskometer-and-horizon",
+            "title": "Read the Riskometer",
+            "contentPath": "assets/content/mutual-funds-india/beginner/riskometer-and-horizon.md"
+          },
+          {
+            "id": "open-accounts-safely",
+            "title": "Invest Through Verified Channels",
+            "contentPath": "assets/content/mutual-funds-india/beginner/open-accounts-safely.md"
+          },
+          {
+            "id": "first-fund-checklist",
+            "title": "Your First Fund Checklist",
+            "contentPath": "assets/content/mutual-funds-india/beginner/first-fund-checklist.md"
+          }
+        ]
+      },
+      {
+        "id": "intermediate",
+        "title": "Intermediate",
+        "description": "Compare funds and plans, understand costs, and manage contributions and withdrawals.",
+        "lessons": [
+          {
+            "id": "direct-regular",
+            "title": "Direct Versus Regular Plans",
+            "contentPath": "assets/content/mutual-funds-india/intermediate/direct-regular.md"
+          },
+          {
+            "id": "expense-ratio-compounding",
+            "title": "Expense Ratio and Compounding",
+            "contentPath": "assets/content/mutual-funds-india/intermediate/expense-ratio-compounding.md"
+          },
+          {
+            "id": "index-vs-active",
+            "title": "Index and Active Funds",
+            "contentPath": "assets/content/mutual-funds-india/intermediate/index-vs-active.md"
+          },
+          {
+            "id": "fund-factsheet",
+            "title": "Read a Fund Factsheet",
+            "contentPath": "assets/content/mutual-funds-india/intermediate/fund-factsheet.md"
+          },
+          {
+            "id": "exit-load-and-liquidity",
+            "title": "Exit Load and Liquidity",
+            "contentPath": "assets/content/mutual-funds-india/intermediate/exit-load-and-liquidity.md"
+          },
+          {
+            "id": "growth-idcw",
+            "title": "Growth Versus IDCW",
+            "contentPath": "assets/content/mutual-funds-india/intermediate/growth-idcw.md"
+          },
+          {
+            "id": "sip-stepup-review",
+            "title": "Step-Up SIPs and Review",
+            "contentPath": "assets/content/mutual-funds-india/intermediate/sip-stepup-review.md"
+          }
+        ]
+      },
+      {
+        "id": "advanced",
+        "title": "Advanced",
+        "description": "Build a portfolio, inspect risk and tax treatment, and avoid return-chasing traps.",
+        "lessons": [
+          {
+            "id": "asset-allocation",
+            "title": "Set an Asset Allocation",
+            "contentPath": "assets/content/mutual-funds-india/advanced/asset-allocation.md"
+          },
+          {
+            "id": "overlap-and-concentration",
+            "title": "Check Portfolio Overlap",
+            "contentPath": "assets/content/mutual-funds-india/advanced/overlap-and-concentration.md"
+          },
+          {
+            "id": "debt-fund-risks",
+            "title": "Debt Fund Risks",
+            "contentPath": "assets/content/mutual-funds-india/advanced/debt-fund-risks.md"
+          },
+          {
+            "id": "tracking-error",
+            "title": "Tracking Error and Index Choice",
+            "contentPath": "assets/content/mutual-funds-india/advanced/tracking-error.md"
+          },
+          {
+            "id": "withdrawal-plan",
+            "title": "Design a Withdrawal Plan",
+            "contentPath": "assets/content/mutual-funds-india/advanced/withdrawal-plan.md"
+          },
+          {
+            "id": "mf-tax-records",
+            "title": "Track Tax by Fund Type and Date",
+            "contentPath": "assets/content/mutual-funds-india/advanced/mf-tax-records.md"
+          },
+          {
+            "id": "performance-chasing",
+            "title": "Avoid Performance Chasing",
+            "contentPath": "assets/content/mutual-funds-india/advanced/performance-chasing.md"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bonds-reits-debt-india",
+    "title": "Bonds, REITs and Debt",
+    "shortTitle": "Bonds & REITs",
+    "categoryId": "finance-investing",
+    "description": "Understand government and corporate bonds, debt funds, REITs and InvITs, with attention to yield, liquidity, cash flow, and risk.",
+    "eyebrow": "Income and fixed interest",
+    "image": "assets/courses/bonds-reits-debt-india/cover.svg",
+    "visualType": "abstract",
+    "accent": "silver",
+    "modules": [
+      {
+        "id": "beginner",
+        "title": "Beginner",
+        "description": "Learn why issuers borrow, how coupons and units work, and which risks remain.",
+        "lessons": [
+          {
+            "id": "debt-vs-equity",
+            "title": "Debt Is a Loan, Equity Is Ownership",
+            "contentPath": "assets/content/bonds-reits-debt-india/beginner/debt-vs-equity.md"
+          },
+          {
+            "id": "coupon-face-maturity",
+            "title": "Coupon, Face Value and Maturity",
+            "contentPath": "assets/content/bonds-reits-debt-india/beginner/coupon-face-maturity.md"
+          },
+          {
+            "id": "government-securities",
+            "title": "Government Securities and Treasury Bills",
+            "contentPath": "assets/content/bonds-reits-debt-india/beginner/government-securities.md"
+          },
+          {
+            "id": "corporate-bonds",
+            "title": "Corporate Bonds and Debentures",
+            "contentPath": "assets/content/bonds-reits-debt-india/beginner/corporate-bonds.md"
+          },
+          {
+            "id": "what-is-reit",
+            "title": "What a REIT Owns",
+            "contentPath": "assets/content/bonds-reits-debt-india/beginner/what-is-reit.md"
+          },
+          {
+            "id": "what-is-invit",
+            "title": "InvITs and Infrastructure Cash Flows",
+            "contentPath": "assets/content/bonds-reits-debt-india/beginner/what-is-invit.md"
+          }
+        ]
+      },
+      {
+        "id": "intermediate",
+        "title": "Intermediate",
+        "description": "Compare yield, rate sensitivity, issuer strength and listed trust disclosures.",
+        "lessons": [
+          {
+            "id": "price-yield-link",
+            "title": "Why Bond Price and Yield Move Oppositely",
+            "contentPath": "assets/content/bonds-reits-debt-india/intermediate/price-yield-link.md"
+          },
+          {
+            "id": "yield-to-maturity",
+            "title": "Yield to Maturity Is an Estimate",
+            "contentPath": "assets/content/bonds-reits-debt-india/intermediate/yield-to-maturity.md"
+          },
+          {
+            "id": "credit-ratings",
+            "title": "Use Credit Ratings Carefully",
+            "contentPath": "assets/content/bonds-reits-debt-india/intermediate/credit-ratings.md"
+          },
+          {
+            "id": "duration-and-liquidity",
+            "title": "Duration, Liquidity and Exit",
+            "contentPath": "assets/content/bonds-reits-debt-india/intermediate/duration-and-liquidity.md"
+          },
+          {
+            "id": "reits-distributions",
+            "title": "Read REIT Distributions Correctly",
+            "contentPath": "assets/content/bonds-reits-debt-india/intermediate/reits-distributions.md"
+          },
+          {
+            "id": "listed-trust-metrics",
+            "title": "REIT and InvIT Operating Metrics",
+            "contentPath": "assets/content/bonds-reits-debt-india/intermediate/listed-trust-metrics.md"
+          }
+        ]
+      },
+      {
+        "id": "advanced",
+        "title": "Advanced",
+        "description": "Design a fixed-income sleeve, stress-test cash flows, and account for tax and structure.",
+        "lessons": [
+          {
+            "id": "bond-ladder",
+            "title": "Build a Maturity Ladder",
+            "contentPath": "assets/content/bonds-reits-debt-india/advanced/bond-ladder.md"
+          },
+          {
+            "id": "call-and-reinvestment",
+            "title": "Call and Reinvestment Risk",
+            "contentPath": "assets/content/bonds-reits-debt-india/advanced/call-and-reinvestment.md"
+          },
+          {
+            "id": "secured-subordinated",
+            "title": "Security and Seniority",
+            "contentPath": "assets/content/bonds-reits-debt-india/advanced/secured-subordinated.md"
+          },
+          {
+            "id": "debt-funds-vs-direct",
+            "title": "Direct Bonds Versus Debt Funds",
+            "contentPath": "assets/content/bonds-reits-debt-india/advanced/debt-funds-vs-direct.md"
+          },
+          {
+            "id": "fixed-income-tax",
+            "title": "India: Tax by Instrument and Cash Flow",
+            "contentPath": "assets/content/bonds-reits-debt-india/advanced/fixed-income-tax.md"
+          },
+          {
+            "id": "stress-test-income",
+            "title": "Stress-Test an Income Portfolio",
+            "contentPath": "assets/content/bonds-reits-debt-india/advanced/stress-test-income.md"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "loans-for-life-india",
+    "title": "Loans for Life Decisions",
+    "shortTitle": "Loans",
+    "categoryId": "finance-investing",
+    "description": "Use loans purposefully with bite-sized lessons on affordability, APR, EMIs, loan types, refinancing, and avoiding debt traps.",
+    "eyebrow": "Responsible borrowing",
+    "image": "assets/courses/loans-for-life-india/cover.svg",
+    "visualType": "abstract",
+    "accent": "blue",
+    "modules": [
+      {
+        "id": "beginner",
+        "title": "Beginner",
+        "description": "Use borrowing to support a goal without weakening essential cash flow.",
+        "lessons": [
+          {
+            "id": "loan-as-tool",
+            "title": "A Loan Is a Tool, Not Income",
+            "contentPath": "assets/content/loans-for-life-india/beginner/loan-as-tool.md"
+          },
+          {
+            "id": "productive-vs-consumption",
+            "title": "Productive and Consumption Borrowing",
+            "contentPath": "assets/content/loans-for-life-india/beginner/productive-vs-consumption.md"
+          },
+          {
+            "id": "principal-interest-emi",
+            "title": "Principal, Interest and EMI",
+            "contentPath": "assets/content/loans-for-life-india/beginner/principal-interest-emi.md"
+          },
+          {
+            "id": "apr-and-kfs",
+            "title": "Read APR and the Key Facts Statement",
+            "contentPath": "assets/content/loans-for-life-india/beginner/apr-and-kfs.md"
+          },
+          {
+            "id": "repayment-capacity",
+            "title": "Test Repayment Capacity",
+            "contentPath": "assets/content/loans-for-life-india/beginner/repayment-capacity.md"
+          },
+          {
+            "id": "loan-types",
+            "title": "Match the Loan to the Purpose",
+            "contentPath": "assets/content/loans-for-life-india/beginner/loan-types.md"
+          }
+        ]
+      },
+      {
+        "id": "intermediate",
+        "title": "Intermediate",
+        "description": "Compare offers, apply affordability heuristics, and plan for changes in rates and income.",
+        "lessons": [
+          {
+            "id": "compare-loan-offers",
+            "title": "Compare Loans on the Same Basis",
+            "contentPath": "assets/content/loans-for-life-india/intermediate/compare-loan-offers.md"
+          },
+          {
+            "id": "down-payment-car",
+            "title": "Vehicle Down Payment and Total Cost",
+            "contentPath": "assets/content/loans-for-life-india/intermediate/down-payment-car.md"
+          },
+          {
+            "id": "twenty-eight-ten",
+            "title": "The 20/8/10 Heuristic, Carefully",
+            "contentPath": "assets/content/loans-for-life-india/intermediate/twenty-eight-ten.md"
+          },
+          {
+            "id": "floating-rate-reset",
+            "title": "Floating Rates Can Change the Plan",
+            "contentPath": "assets/content/loans-for-life-india/intermediate/floating-rate-reset.md"
+          },
+          {
+            "id": "education-loan-return",
+            "title": "Education Loan Return on Skills",
+            "contentPath": "assets/content/loans-for-life-india/intermediate/education-loan-return.md"
+          },
+          {
+            "id": "home-loan-buffer",
+            "title": "Home Loan Beyond the EMI",
+            "contentPath": "assets/content/loans-for-life-india/intermediate/home-loan-buffer.md"
+          }
+        ]
+      },
+      {
+        "id": "advanced",
+        "title": "Advanced",
+        "description": "Manage existing debt, avoid traps, and choose prepayment or refinancing with evidence.",
+        "lessons": [
+          {
+            "id": "prepayment-math",
+            "title": "Prepay or Invest: Compare Carefully",
+            "contentPath": "assets/content/loans-for-life-india/advanced/prepayment-math.md"
+          },
+          {
+            "id": "refinance-check",
+            "title": "When Refinancing Helps",
+            "contentPath": "assets/content/loans-for-life-india/advanced/refinance-check.md"
+          },
+          {
+            "id": "credit-card-trap",
+            "title": "Credit Card and Digital Loan Traps",
+            "contentPath": "assets/content/loans-for-life-india/advanced/credit-card-trap.md"
+          },
+          {
+            "id": "late-payment-plan",
+            "title": "If You Cannot Make a Payment",
+            "contentPath": "assets/content/loans-for-life-india/advanced/late-payment-plan.md"
+          },
+          {
+            "id": "debt-priority",
+            "title": "Prioritize Expensive Debt",
+            "contentPath": "assets/content/loans-for-life-india/advanced/debt-priority.md"
+          },
+          {
+            "id": "annual-debt-review",
+            "title": "An Annual Debt Review",
+            "contentPath": "assets/content/loans-for-life-india/advanced/annual-debt-review.md"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cycling",
+    "title": "Cycling",
+    "shortTitle": "Cycling",
+    "categoryId": "health-fitness",
+    "description": "Explore the bicycle's history, safe riding, health and environmental benefits, tradeoffs, and practical cycling habits in short lessons.",
+    "eyebrow": "Movement and transport",
+    "image": "assets/courses/cycling/cover.svg",
+    "visualType": "abstract",
+    "accent": "blue",
+    "modules": [
+      {
+        "id": "history-and-purpose",
+        "title": "History and Purpose",
+        "description": "Trace the bicycle from experiment to everyday transport.",
+        "lessons": [
+          {
+            "id": "early-machines",
+            "title": "Before the Modern Bicycle",
+            "contentPath": "assets/content/cycling/history-and-purpose/early-machines.md"
+          },
+          {
+            "id": "high-wheel-era",
+            "title": "Why the High Wheel Appeared",
+            "contentPath": "assets/content/cycling/history-and-purpose/high-wheel-era.md"
+          },
+          {
+            "id": "safety-bicycle",
+            "title": "The Safety Bicycle Changed Access",
+            "contentPath": "assets/content/cycling/history-and-purpose/safety-bicycle.md"
+          },
+          {
+            "id": "cycling-and-society",
+            "title": "Cycling and Everyday Freedom",
+            "contentPath": "assets/content/cycling/history-and-purpose/cycling-and-society.md"
+          }
+        ]
+      },
+      {
+        "id": "start-and-safety",
+        "title": "Getting Started Safely",
+        "description": "Choose a suitable bike, check it, and ride predictably.",
+        "lessons": [
+          {
+            "id": "choose-a-bike",
+            "title": "Choose a Bicycle for the Trip",
+            "contentPath": "assets/content/cycling/start-and-safety/choose-a-bike.md"
+          },
+          {
+            "id": "fit-and-comfort",
+            "title": "Basic Fit and Comfort",
+            "contentPath": "assets/content/cycling/start-and-safety/fit-and-comfort.md"
+          },
+          {
+            "id": "helmet-and-visibility",
+            "title": "Helmet and Visibility",
+            "contentPath": "assets/content/cycling/start-and-safety/helmet-and-visibility.md"
+          },
+          {
+            "id": "pre-ride-check",
+            "title": "A Two-Minute Bike Check",
+            "contentPath": "assets/content/cycling/start-and-safety/pre-ride-check.md"
+          },
+          {
+            "id": "predictable-riding",
+            "title": "Ride Predictably Around Traffic",
+            "contentPath": "assets/content/cycling/start-and-safety/predictable-riding.md"
+          },
+          {
+            "id": "weather-and-conditions",
+            "title": "Weather, Darkness and Air Quality",
+            "contentPath": "assets/content/cycling/start-and-safety/weather-and-conditions.md"
+          }
+        ]
+      },
+      {
+        "id": "benefits-and-tradeoffs",
+        "title": "Benefits and Tradeoffs",
+        "description": "Assess health, environment, accessibility and real-world risks.",
+        "lessons": [
+          {
+            "id": "aerobic-benefits",
+            "title": "Cycling as Aerobic Activity",
+            "contentPath": "assets/content/cycling/benefits-and-tradeoffs/aerobic-benefits.md"
+          },
+          {
+            "id": "strength-and-recovery",
+            "title": "What Cycling Does and Does Not Train",
+            "contentPath": "assets/content/cycling/benefits-and-tradeoffs/strength-and-recovery.md"
+          },
+          {
+            "id": "replace-car-trip",
+            "title": "When Cycling Reduces Emissions",
+            "contentPath": "assets/content/cycling/benefits-and-tradeoffs/replace-car-trip.md"
+          },
+          {
+            "id": "access-and-equity",
+            "title": "Who Can Benefit from Cycling?",
+            "contentPath": "assets/content/cycling/benefits-and-tradeoffs/access-and-equity.md"
+          },
+          {
+            "id": "cycling-limitations",
+            "title": "The Cons: Injury, Exposure and Cost",
+            "contentPath": "assets/content/cycling/benefits-and-tradeoffs/cycling-limitations.md"
+          }
+        ]
+      },
+      {
+        "id": "practical-cycling",
+        "title": "Practical Cycling",
+        "description": "Plan repeatable rides, transport trips and gradual progression.",
+        "lessons": [
+          {
+            "id": "first-rides",
+            "title": "Build a Repeatable First Ride",
+            "contentPath": "assets/content/cycling/practical-cycling/first-rides.md"
+          },
+          {
+            "id": "commute-plan",
+            "title": "Plan a Cycling Commute",
+            "contentPath": "assets/content/cycling/practical-cycling/commute-plan.md"
+          },
+          {
+            "id": "hills-and-effort",
+            "title": "Use Hills and Effort Wisely",
+            "contentPath": "assets/content/cycling/practical-cycling/hills-and-effort.md"
+          },
+          {
+            "id": "maintenance-rhythm",
+            "title": "Keep the Bicycle Ready",
+            "contentPath": "assets/content/cycling/practical-cycling/maintenance-rhythm.md"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "yoga",
+    "title": "Yoga",
+    "shortTitle": "Yoga",
+    "categoryId": "health-fitness",
+    "description": "Learn yoga origins, evidence, safe practice, foundational asanas, and ways to build a sustainable routine in short lessons.",
+    "eyebrow": "Movement and wellbeing",
+    "image": "assets/courses/yoga/cover.svg",
+    "visualType": "abstract",
+    "accent": "coral",
+    "modules": [
+      {
+        "id": "foundations",
+        "title": "Foundations",
+        "description": "Understand yoga, its Indian roots, evidence, and safe ways to begin.",
+        "lessons": [
+          {
+            "id": "what-yoga-is",
+            "title": "What Yoga Includes",
+            "contentPath": "assets/content/yoga/foundations/what-yoga-is.md"
+          },
+          {
+            "id": "roots-and-modern-practice",
+            "title": "Roots and Modern Practice",
+            "contentPath": "assets/content/yoga/foundations/roots-and-modern-practice.md"
+          },
+          {
+            "id": "yoga-styles",
+            "title": "Choose a Suitable Class",
+            "contentPath": "assets/content/yoga/foundations/yoga-styles.md"
+          },
+          {
+            "id": "benefits-evidence",
+            "title": "What Benefits Can Yoga Offer?",
+            "contentPath": "assets/content/yoga/foundations/benefits-evidence.md"
+          },
+          {
+            "id": "risks-and-limits",
+            "title": "Understand Risks and Limits",
+            "contentPath": "assets/content/yoga/foundations/risks-and-limits.md"
+          },
+          {
+            "id": "choose-instructor",
+            "title": "Choose an Instructor",
+            "contentPath": "assets/content/yoga/foundations/choose-instructor.md"
+          },
+          {
+            "id": "when-to-practice",
+            "title": "When and How Often to Practice",
+            "contentPath": "assets/content/yoga/foundations/when-to-practice.md"
+          },
+          {
+            "id": "prepare-space",
+            "title": "Prepare Space and Equipment",
+            "contentPath": "assets/content/yoga/foundations/prepare-space.md"
+          },
+          {
+            "id": "breath-awareness",
+            "title": "Notice the Breath",
+            "contentPath": "assets/content/yoga/foundations/breath-awareness.md"
+          }
+        ]
+      },
+      {
+        "id": "asanas",
+        "title": "Foundational Asanas",
+        "description": "See six common poses, learn gentle setup cues, and identify safe modifications.",
+        "lessons": [
+          {
+            "id": "tadasana",
+            "title": "Tadasana: Mountain Pose",
+            "contentPath": "assets/content/yoga/asanas/tadasana.md"
+          },
+          {
+            "id": "balasana",
+            "title": "Balasana: Child's Pose",
+            "contentPath": "assets/content/yoga/asanas/balasana.md"
+          },
+          {
+            "id": "downward-dog",
+            "title": "Adho Mukha Svanasana: Downward-Facing Dog",
+            "contentPath": "assets/content/yoga/asanas/downward-dog.md"
+          },
+          {
+            "id": "cobra",
+            "title": "Bhujangasana: Cobra Pose",
+            "contentPath": "assets/content/yoga/asanas/cobra.md"
+          },
+          {
+            "id": "warrior-two",
+            "title": "Virabhadrasana II: Warrior II",
+            "contentPath": "assets/content/yoga/asanas/warrior-two.md"
+          },
+          {
+            "id": "shavasana",
+            "title": "Shavasana: Resting Pose",
+            "contentPath": "assets/content/yoga/asanas/shavasana.md"
+          }
+        ]
+      },
+      {
+        "id": "practice-and-care",
+        "title": "Practice and Care",
+        "description": "Build a sustainable routine, adapt poses, and recognize when to seek advice.",
+        "lessons": [
+          {
+            "id": "first-gentle-session",
+            "title": "Build a Gentle First Session",
+            "contentPath": "assets/content/yoga/practice-and-care/first-gentle-session.md"
+          },
+          {
+            "id": "progress-without-forcing",
+            "title": "Progress Without Forcing",
+            "contentPath": "assets/content/yoga/practice-and-care/progress-without-forcing.md"
+          },
+          {
+            "id": "modify-for-pain",
+            "title": "Modify Rather Than Push Through Pain",
+            "contentPath": "assets/content/yoga/practice-and-care/modify-for-pain.md"
+          },
+          {
+            "id": "breathing-practices",
+            "title": "Breathing Practices for Beginners",
+            "contentPath": "assets/content/yoga/practice-and-care/breathing-practices.md"
+          },
+          {
+            "id": "balance-and-support",
+            "title": "Practice Balance With Support",
+            "contentPath": "assets/content/yoga/practice-and-care/balance-and-support.md"
+          },
+          {
+            "id": "pregnancy-and-yoga",
+            "title": "Yoga During Pregnancy",
+            "contentPath": "assets/content/yoga/practice-and-care/pregnancy-and-yoga.md"
+          },
+          {
+            "id": "older-adults-and-conditions",
+            "title": "Yoga With Age or Health Conditions",
+            "contentPath": "assets/content/yoga/practice-and-care/older-adults-and-conditions.md"
+          },
+          {
+            "id": "yoga-and-other-activity",
+            "title": "Yoga Alongside Other Activity",
+            "contentPath": "assets/content/yoga/practice-and-care/yoga-and-other-activity.md"
+          },
+          {
+            "id": "review-your-practice",
+            "title": "Review What Works for You",
+            "contentPath": "assets/content/yoga/practice-and-care/review-your-practice.md"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "raising-a-child",
+    "title": "Raising a Child",
+    "shortTitle": "Raising a Child",
+    "categoryId": "parenting-family",
+    "description": "Evidence-informed five-minute lessons on connection, boundaries, tantrums, habits, patience, honesty, and everyday learning.",
+    "eyebrow": "Family and child development",
+    "image": "assets/courses/raising-a-child/cover.svg",
+    "visualType": "abstract",
+    "accent": "coral",
+    "modules": [
+      {
+        "id": "foundations",
+        "title": "Foundations and Connection",
+        "description": "Use developmental expectations, attention, routines, and calm boundaries.",
+        "lessons": [
+          {
+            "id": "development-first",
+            "title": "Start With Development",
+            "contentPath": "assets/content/raising-a-child/foundations/development-first.md"
+          },
+          {
+            "id": "connection-before-correction",
+            "title": "Connection Before Correction",
+            "contentPath": "assets/content/raising-a-child/foundations/connection-before-correction.md"
+          },
+          {
+            "id": "name-feelings",
+            "title": "Name Feelings Without Approving Harm",
+            "contentPath": "assets/content/raising-a-child/foundations/name-feelings.md"
+          },
+          {
+            "id": "predictable-routines",
+            "title": "Build Predictable Routines",
+            "contentPath": "assets/content/raising-a-child/foundations/predictable-routines.md"
+          },
+          {
+            "id": "specific-praise",
+            "title": "Praise the Action You Want Repeated",
+            "contentPath": "assets/content/raising-a-child/foundations/specific-praise.md"
+          },
+          {
+            "id": "model-the-behaviour",
+            "title": "Model What You Ask For",
+            "contentPath": "assets/content/raising-a-child/foundations/model-the-behaviour.md"
+          },
+          {
+            "id": "few-clear-rules",
+            "title": "Keep Rules Few and Clear",
+            "contentPath": "assets/content/raising-a-child/foundations/few-clear-rules.md"
+          },
+          {
+            "id": "caregiver-pause",
+            "title": "Pause Before Responding",
+            "contentPath": "assets/content/raising-a-child/foundations/caregiver-pause.md"
+          }
+        ]
+      },
+      {
+        "id": "tantrums-and-boundaries",
+        "title": "Tantrums and Boundaries",
+        "description": "Prevent avoidable triggers, respond safely, and teach after calm returns.",
+        "lessons": [
+          {
+            "id": "why-tantrums-happen",
+            "title": "Why Tantrums Happen",
+            "contentPath": "assets/content/raising-a-child/tantrums-and-boundaries/why-tantrums-happen.md"
+          },
+          {
+            "id": "during-a-tantrum",
+            "title": "During a Tantrum",
+            "contentPath": "assets/content/raising-a-child/tantrums-and-boundaries/during-a-tantrum.md"
+          },
+          {
+            "id": "small-choices",
+            "title": "Offer Two Acceptable Choices",
+            "contentPath": "assets/content/raising-a-child/tantrums-and-boundaries/small-choices.md"
+          },
+          {
+            "id": "after-the-storm",
+            "title": "Teach After Calm Returns",
+            "contentPath": "assets/content/raising-a-child/tantrums-and-boundaries/after-the-storm.md"
+          },
+          {
+            "id": "clear-directions",
+            "title": "Give Directions a Child Can Follow",
+            "contentPath": "assets/content/raising-a-child/tantrums-and-boundaries/clear-directions.md"
+          },
+          {
+            "id": "logical-consequences",
+            "title": "Use Calm, Related Consequences",
+            "contentPath": "assets/content/raising-a-child/tantrums-and-boundaries/logical-consequences.md"
+          },
+          {
+            "id": "minor-behaviour",
+            "title": "When to Redirect Attention",
+            "contentPath": "assets/content/raising-a-child/tantrums-and-boundaries/minor-behaviour.md"
+          },
+          {
+            "id": "when-to-seek-help",
+            "title": "When to Ask for Extra Help",
+            "contentPath": "assets/content/raising-a-child/tantrums-and-boundaries/when-to-seek-help.md"
+          }
+        ]
+      },
+      {
+        "id": "habits-and-learning",
+        "title": "Habits, Patience, and Learning",
+        "description": "Teach routines, boring tasks, waiting, chores, and safer replacements.",
+        "lessons": [
+          {
+            "id": "one-habit-at-a-time",
+            "title": "Teach One Habit at a Time",
+            "contentPath": "assets/content/raising-a-child/habits-and-learning/one-habit-at-a-time.md"
+          },
+          {
+            "id": "make-boring-tasks-doable",
+            "title": "Make Boring Tasks Doable",
+            "contentPath": "assets/content/raising-a-child/habits-and-learning/make-boring-tasks-doable.md"
+          },
+          {
+            "id": "teach-patience",
+            "title": "Teach Waiting in Small Steps",
+            "contentPath": "assets/content/raising-a-child/habits-and-learning/teach-patience.md"
+          },
+          {
+            "id": "replace-unwanted-habit",
+            "title": "Replace an Unwanted Habit",
+            "contentPath": "assets/content/raising-a-child/habits-and-learning/replace-unwanted-habit.md"
+          },
+          {
+            "id": "chores-and-contribution",
+            "title": "Give Age-Appropriate Chores",
+            "contentPath": "assets/content/raising-a-child/habits-and-learning/chores-and-contribution.md"
+          },
+          {
+            "id": "reward-charts",
+            "title": "Use Rewards Without Losing the Goal",
+            "contentPath": "assets/content/raising-a-child/habits-and-learning/reward-charts.md"
+          },
+          {
+            "id": "screens-and-alternatives",
+            "title": "Plan Screens and Alternatives",
+            "contentPath": "assets/content/raising-a-child/habits-and-learning/screens-and-alternatives.md"
+          },
+          {
+            "id": "review-the-routine",
+            "title": "Review a Habit Without Blame",
+            "contentPath": "assets/content/raising-a-child/habits-and-learning/review-the-routine.md"
+          }
+        ]
+      },
+      {
+        "id": "honesty-and-communication",
+        "title": "Honesty and Communication",
+        "description": "Teach truthfulness and respectful language while keeping conversation open.",
+        "lessons": [
+          {
+            "id": "model-honesty",
+            "title": "Model Honesty Out Loud",
+            "contentPath": "assets/content/raising-a-child/honesty-and-communication/model-honesty.md"
+          },
+          {
+            "id": "fantasy-and-truth",
+            "title": "Distinguish Fantasy From Deception",
+            "contentPath": "assets/content/raising-a-child/honesty-and-communication/fantasy-and-truth.md"
+          },
+          {
+            "id": "respond-to-a-lie",
+            "title": "Respond to a Lie Calmly",
+            "contentPath": "assets/content/raising-a-child/honesty-and-communication/respond-to-a-lie.md"
+          },
+          {
+            "id": "build-trust",
+            "title": "Build Trust After a Mistake",
+            "contentPath": "assets/content/raising-a-child/honesty-and-communication/build-trust.md"
+          },
+          {
+            "id": "why-children-swear",
+            "title": "Why Children Use Swear Words",
+            "contentPath": "assets/content/raising-a-child/honesty-and-communication/why-children-swear.md"
+          },
+          {
+            "id": "swearing-boundaries",
+            "title": "Set a Calm Language Boundary",
+            "contentPath": "assets/content/raising-a-child/honesty-and-communication/swearing-boundaries.md"
+          },
+          {
+            "id": "replace-swearing",
+            "title": "Teach Replacement Words",
+            "contentPath": "assets/content/raising-a-child/honesty-and-communication/replace-swearing.md"
+          },
+          {
+            "id": "listen-before-solving",
+            "title": "Listen Before Solving",
+            "contentPath": "assets/content/raising-a-child/honesty-and-communication/listen-before-solving.md"
+          },
+          {
+            "id": "when-communication-needs-help",
+            "title": "When Communication Needs More Support",
+            "contentPath": "assets/content/raising-a-child/honesty-and-communication/when-communication-needs-help.md"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "running",
+    "title": "Running",
+    "shortTitle": "Running",
+    "categoryId": "health-fitness",
+    "description": "Understand the history, benefits, types, and limits of running while building a safe, sustainable practice.",
+    "eyebrow": "Movement and endurance",
+    "image": "assets/courses/running/cover.svg",
+    "visualType": "abstract",
+    "accent": "coral",
+    "modules": [
+      {
+        "id": "foundations",
+        "title": "Foundations",
+        "description": "Learn why people run, what it can offer, and how to begin without rushing.",
+        "lessons": [
+          {
+            "id": "what-is-running",
+            "title": "What Running Is",
+            "contentPath": "assets/content/running/foundations/what-is-running.md"
+          },
+          {
+            "id": "running-history",
+            "title": "From Footraces to Modern Sport",
+            "contentPath": "assets/content/running/foundations/running-history.md"
+          },
+          {
+            "id": "heart-health",
+            "title": "Cardiorespiratory Benefits",
+            "contentPath": "assets/content/running/foundations/heart-health.md"
+          },
+          {
+            "id": "mental-health",
+            "title": "Mood, Sleep and Routine",
+            "contentPath": "assets/content/running/foundations/mental-health.md"
+          },
+          {
+            "id": "environmental-tradeoffs",
+            "title": "Running and the Environment",
+            "contentPath": "assets/content/running/foundations/environmental-tradeoffs.md"
+          },
+          {
+            "id": "first-goal",
+            "title": "Choose a Realistic First Goal",
+            "contentPath": "assets/content/running/foundations/first-goal.md"
+          },
+          {
+            "id": "walk-run",
+            "title": "Start With Walk-Run Intervals",
+            "contentPath": "assets/content/running/foundations/walk-run.md"
+          },
+          {
+            "id": "shoes-surface",
+            "title": "Shoes, Surface and Route",
+            "contentPath": "assets/content/running/foundations/shoes-surface.md"
+          }
+        ]
+      },
+      {
+        "id": "styles-and-training",
+        "title": "Styles and Training",
+        "description": "Compare jogging, sprinting, distance events, trails, and practical training sessions.",
+        "lessons": [
+          {
+            "id": "easy-jog",
+            "title": "Jogging and Easy Running",
+            "contentPath": "assets/content/running/styles-and-training/easy-jog.md"
+          },
+          {
+            "id": "sprints",
+            "title": "Sprinting Is a Different Demand",
+            "contentPath": "assets/content/running/styles-and-training/sprints.md"
+          },
+          {
+            "id": "intervals",
+            "title": "Intervals and Recovery",
+            "contentPath": "assets/content/running/styles-and-training/intervals.md"
+          },
+          {
+            "id": "middle-distance",
+            "title": "Middle Distance and Pacing",
+            "contentPath": "assets/content/running/styles-and-training/middle-distance.md"
+          },
+          {
+            "id": "five-ten-k",
+            "title": "5K and 10K Road Running",
+            "contentPath": "assets/content/running/styles-and-training/five-ten-k.md"
+          },
+          {
+            "id": "marathon",
+            "title": "Marathon Distance",
+            "contentPath": "assets/content/running/styles-and-training/marathon.md"
+          },
+          {
+            "id": "ultramarathon",
+            "title": "Ultramarathon and Ultra Running",
+            "contentPath": "assets/content/running/styles-and-training/ultramarathon.md"
+          },
+          {
+            "id": "trail-running",
+            "title": "Trails, Hills and Terrain",
+            "contentPath": "assets/content/running/styles-and-training/trail-running.md"
+          },
+          {
+            "id": "race-or-not",
+            "title": "Competition Is Optional",
+            "contentPath": "assets/content/running/styles-and-training/race-or-not.md"
+          }
+        ]
+      },
+      {
+        "id": "safety-and-longevity",
+        "title": "Safety and Longevity",
+        "description": "Manage load, recovery, weather, injuries, and long-term enjoyment.",
+        "lessons": [
+          {
+            "id": "warm-up-cool-down",
+            "title": "Warm Up and Cool Down",
+            "contentPath": "assets/content/running/safety-and-longevity/warm-up-cool-down.md"
+          },
+          {
+            "id": "form",
+            "title": "Comfortable Running Form",
+            "contentPath": "assets/content/running/safety-and-longevity/form.md"
+          },
+          {
+            "id": "progression",
+            "title": "Progress One Variable at a Time",
+            "contentPath": "assets/content/running/safety-and-longevity/progression.md"
+          },
+          {
+            "id": "strength-recovery",
+            "title": "Strength and Rest",
+            "contentPath": "assets/content/running/safety-and-longevity/strength-recovery.md"
+          },
+          {
+            "id": "hydration-fuel",
+            "title": "Food and Hydration Basics",
+            "contentPath": "assets/content/running/safety-and-longevity/hydration-fuel.md"
+          },
+          {
+            "id": "heat-air-quality",
+            "title": "Heat, Air and Visibility",
+            "contentPath": "assets/content/running/safety-and-longevity/heat-air-quality.md"
+          },
+          {
+            "id": "injury-signals",
+            "title": "Pain Is Useful Information",
+            "contentPath": "assets/content/running/safety-and-longevity/injury-signals.md"
+          },
+          {
+            "id": "first-event",
+            "title": "Plan a First Event",
+            "contentPath": "assets/content/running/safety-and-longevity/first-event.md"
+          },
+          {
+            "id": "sustainable-runner",
+            "title": "Build a Sustainable Running Life",
+            "contentPath": "assets/content/running/safety-and-longevity/sustainable-runner.md"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "calisthenics",
+    "title": "Calisthenics",
+    "shortTitle": "Calisthenics",
+    "categoryId": "health-fitness",
+    "description": "Learn bodyweight training, its history and benefits, then progress safe squat, push, pull, core, and skill work.",
+    "eyebrow": "Bodyweight strength",
+    "image": "assets/courses/calisthenics/cover.svg",
+    "visualType": "abstract",
+    "accent": "blue",
+    "modules": [
+      {
+        "id": "foundations",
+        "title": "Foundations",
+        "description": "Understand calisthenics, its history, benefits, limits, and a safe first plan.",
+        "lessons": [
+          {
+            "id": "what-is-calisthenics",
+            "title": "What Calisthenics Means",
+            "contentPath": "assets/content/calisthenics/foundations/what-is-calisthenics.md"
+          },
+          {
+            "id": "history",
+            "title": "A Short History of Bodyweight Training",
+            "contentPath": "assets/content/calisthenics/foundations/history.md"
+          },
+          {
+            "id": "why-train",
+            "title": "Why Train With Body Weight?",
+            "contentPath": "assets/content/calisthenics/foundations/why-train.md"
+          },
+          {
+            "id": "limits",
+            "title": "What Calisthenics Does Not Solve",
+            "contentPath": "assets/content/calisthenics/foundations/limits.md"
+          },
+          {
+            "id": "strength-guidelines",
+            "title": "Strength Fits a Wider Activity Plan",
+            "contentPath": "assets/content/calisthenics/foundations/strength-guidelines.md"
+          },
+          {
+            "id": "start-level",
+            "title": "Find Your Starting Level",
+            "contentPath": "assets/content/calisthenics/foundations/start-level.md"
+          },
+          {
+            "id": "warm-up",
+            "title": "Warm Up for the Planned Movement",
+            "contentPath": "assets/content/calisthenics/foundations/warm-up.md"
+          },
+          {
+            "id": "effort-recovery",
+            "title": "Effort and Recovery",
+            "contentPath": "assets/content/calisthenics/foundations/effort-recovery.md"
+          },
+          {
+            "id": "first-week",
+            "title": "Your First Week",
+            "contentPath": "assets/content/calisthenics/foundations/first-week.md"
+          }
+        ]
+      },
+      {
+        "id": "movement-progressions",
+        "title": "Movement Progressions",
+        "description": "Develop legs, push, pull, and core with controllable variations and measured progress.",
+        "lessons": [
+          {
+            "id": "squat-pattern",
+            "title": "Squat Pattern",
+            "contentPath": "assets/content/calisthenics/movement-progressions/squat-pattern.md"
+          },
+          {
+            "id": "lunge-step",
+            "title": "Lunges and Step-Ups",
+            "contentPath": "assets/content/calisthenics/movement-progressions/lunge-step.md"
+          },
+          {
+            "id": "hip-bridge",
+            "title": "Glute Bridge and Hip Hinge",
+            "contentPath": "assets/content/calisthenics/movement-progressions/hip-bridge.md"
+          },
+          {
+            "id": "pushup-levels",
+            "title": "Push-Up Progression",
+            "contentPath": "assets/content/calisthenics/movement-progressions/pushup-levels.md"
+          },
+          {
+            "id": "row-pattern",
+            "title": "Rows Before Pull-Ups",
+            "contentPath": "assets/content/calisthenics/movement-progressions/row-pattern.md"
+          },
+          {
+            "id": "pullup-path",
+            "title": "A Path Toward Pull-Ups",
+            "contentPath": "assets/content/calisthenics/movement-progressions/pullup-path.md"
+          },
+          {
+            "id": "plank-trunk",
+            "title": "Plank and Trunk Stability",
+            "contentPath": "assets/content/calisthenics/movement-progressions/plank-trunk.md"
+          },
+          {
+            "id": "hollow-deadbug",
+            "title": "Dead Bug and Hollow Variations",
+            "contentPath": "assets/content/calisthenics/movement-progressions/hollow-deadbug.md"
+          },
+          {
+            "id": "progression-levers",
+            "title": "Five Ways to Progress",
+            "contentPath": "assets/content/calisthenics/movement-progressions/progression-levers.md"
+          },
+          {
+            "id": "balanced-session",
+            "title": "Build a Balanced Session",
+            "contentPath": "assets/content/calisthenics/movement-progressions/balanced-session.md"
+          },
+          {
+            "id": "measure-progress",
+            "title": "Measure Progress Beyond Reps",
+            "contentPath": "assets/content/calisthenics/movement-progressions/measure-progress.md"
+          }
+        ]
+      },
+      {
+        "id": "skills-and-practice",
+        "title": "Skills and Practice",
+        "description": "Explore advanced skills, programming, pros and cons, and sustainable training.",
+        "lessons": [
+          {
+            "id": "dips",
+            "title": "Dips and Shoulder Load",
+            "contentPath": "assets/content/calisthenics/skills-and-practice/dips.md"
+          },
+          {
+            "id": "handstand",
+            "title": "Handstands Are Skills",
+            "contentPath": "assets/content/calisthenics/skills-and-practice/handstand.md"
+          },
+          {
+            "id": "static-holds",
+            "title": "Levers and Static Holds",
+            "contentPath": "assets/content/calisthenics/skills-and-practice/static-holds.md"
+          },
+          {
+            "id": "program-week",
+            "title": "Organize a Training Week",
+            "contentPath": "assets/content/calisthenics/skills-and-practice/program-week.md"
+          },
+          {
+            "id": "equipment",
+            "title": "Low Equipment Is Not Zero Risk",
+            "contentPath": "assets/content/calisthenics/skills-and-practice/equipment.md"
+          },
+          {
+            "id": "pros-cons",
+            "title": "Benefits and Tradeoffs",
+            "contentPath": "assets/content/calisthenics/skills-and-practice/pros-cons.md"
+          },
+          {
+            "id": "interesting-facts",
+            "title": "Interesting Facts Without Myths",
+            "contentPath": "assets/content/calisthenics/skills-and-practice/interesting-facts.md"
+          },
+          {
+            "id": "practice-checkpoint",
+            "title": "Calisthenics Practice Checkpoint",
+            "contentPath": "assets/content/calisthenics/skills-and-practice/practice-checkpoint.md"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "geopolitics",
+    "title": "Geopolitics: Understanding the World",
+    "shortTitle": "Geopolitics",
+    "categoryId": "society-world",
+    "description": "Learn to analyze geography, power, trade, security and global news through evidence, scenarios and four historical cases.",
+    "eyebrow": "People, places and power",
+    "image": "assets/courses/geopolitics/cover.svg",
+    "visualType": "abstract",
+    "accent": "blue",
+    "modules": [
+      {
+        "id": "foundations",
+        "title": "Beginner: Read the World",
+        "description": "The actors, geography, interests and institutions behind international choices",
+        "lessons": [
+          {
+            "id": "what-is-geopolitics",
+            "title": "What Is Geopolitics?",
+            "contentPath": "assets/content/geopolitics/foundations/what-is-geopolitics.md"
+          },
+          {
+            "id": "why-learn-it",
+            "title": "Why Learn Geopolitics?",
+            "contentPath": "assets/content/geopolitics/foundations/why-learn-it.md"
+          },
+          {
+            "id": "actors-beyond-states",
+            "title": "States and Other Actors",
+            "contentPath": "assets/content/geopolitics/foundations/actors-beyond-states.md"
+          },
+          {
+            "id": "map-with-questions",
+            "title": "Read Maps with Questions",
+            "contentPath": "assets/content/geopolitics/foundations/map-with-questions.md"
+          },
+          {
+            "id": "sovereignty-interdependence",
+            "title": "Sovereignty and Interdependence",
+            "contentPath": "assets/content/geopolitics/foundations/sovereignty-interdependence.md"
+          },
+          {
+            "id": "interests-values",
+            "title": "Interests, Values and Constraints",
+            "contentPath": "assets/content/geopolitics/foundations/interests-values.md"
+          }
+        ]
+      },
+      {
+        "id": "toolkit",
+        "title": "Intermediate: Tools and Evidence",
+        "description": "Build a repeatable method for analyzing claims and events",
+        "lessons": [
+          {
+            "id": "power-and-leverage",
+            "title": "Power, Influence and Leverage",
+            "contentPath": "assets/content/geopolitics/toolkit/power-and-leverage.md"
+          },
+          {
+            "id": "security-dilemma",
+            "title": "The Security Dilemma",
+            "contentPath": "assets/content/geopolitics/toolkit/security-dilemma.md"
+          },
+          {
+            "id": "international-law",
+            "title": "Law, Norms and Enforcement",
+            "contentPath": "assets/content/geopolitics/toolkit/international-law.md"
+          },
+          {
+            "id": "trade-energy-routes",
+            "title": "Trade, Energy and Chokepoints",
+            "contentPath": "assets/content/geopolitics/toolkit/trade-energy-routes.md"
+          },
+          {
+            "id": "technology-supply-chains",
+            "title": "Technology and Critical Supply Chains",
+            "contentPath": "assets/content/geopolitics/toolkit/technology-supply-chains.md"
+          },
+          {
+            "id": "verify-a-claim",
+            "title": "Verify Before Sharing",
+            "contentPath": "assets/content/geopolitics/toolkit/verify-a-claim.md"
+          }
+        ]
+      },
+      {
+        "id": "scenarios",
+        "title": "Advanced: Analyze Scenarios",
+        "description": "Use structured questions without pretending to predict the future",
+        "lessons": [
+          {
+            "id": "news-workflow",
+            "title": "A Ten-Minute News Workflow",
+            "contentPath": "assets/content/geopolitics/scenarios/news-workflow.md"
+          },
+          {
+            "id": "shipping-disruption",
+            "title": "Scenario: A Shipping Route Closes",
+            "contentPath": "assets/content/geopolitics/scenarios/shipping-disruption.md"
+          },
+          {
+            "id": "energy-shock",
+            "title": "Scenario: Fuel Supply Falls",
+            "contentPath": "assets/content/geopolitics/scenarios/energy-shock.md"
+          },
+          {
+            "id": "border-escalation",
+            "title": "Scenario: Tension at a Border",
+            "contentPath": "assets/content/geopolitics/scenarios/border-escalation.md"
+          },
+          {
+            "id": "election-and-policy",
+            "title": "Scenario: An Election Changes Policy",
+            "contentPath": "assets/content/geopolitics/scenarios/election-and-policy.md"
+          },
+          {
+            "id": "climate-migration",
+            "title": "Scenario: Climate Stress and Movement",
+            "contentPath": "assets/content/geopolitics/scenarios/climate-migration.md"
+          },
+          {
+            "id": "competing-sources",
+            "title": "When Sources Disagree",
+            "contentPath": "assets/content/geopolitics/scenarios/competing-sources.md"
+          },
+          {
+            "id": "build-a-brief",
+            "title": "Build a One-Page Geopolitical Brief",
+            "contentPath": "assets/content/geopolitics/scenarios/build-a-brief.md"
+          }
+        ]
+      },
+      {
+        "id": "history",
+        "title": "Four Historical Case Studies",
+        "description": "Four sourced cases that show geography and choices interacting",
+        "lessons": [
+          {
+            "id": "suez-1956",
+            "title": "Case 1: Suez Crisis, 1956",
+            "contentPath": "assets/content/geopolitics/history/suez-1956.md"
+          },
+          {
+            "id": "cuban-1962",
+            "title": "Case 2: Cuban Missile Crisis, 1962",
+            "contentPath": "assets/content/geopolitics/history/cuban-1962.md"
+          },
+          {
+            "id": "oil-1973",
+            "title": "Case 3: Oil Embargo, 1973-74",
+            "contentPath": "assets/content/geopolitics/history/oil-1973.md"
+          },
+          {
+            "id": "berlin-1989",
+            "title": "Case 4: Berlin Wall and European Change, 1989",
+            "contentPath": "assets/content/geopolitics/history/berlin-1989.md"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "body-language",
+    "title": "The Art of Reading Body Language",
+    "shortTitle": "Body Language",
+    "categoryId": "communication-leadership",
+    "description": "Understand nonverbal behavior through context, culture, research and practical conversation scenarios without treating gestures as mind reading.",
+    "eyebrow": "Observe, ask and listen",
+    "image": "assets/courses/body-language/cover.svg",
+    "visualType": "abstract",
+    "accent": "purple",
+    "modules": [
+      {
+        "id": "beginner",
+        "title": "Beginner: Observe Without Guessing",
+        "description": "Learn what nonverbal behavior includes and why context matters",
+        "lessons": [
+          {
+            "id": "what-body-language-is",
+            "title": "What Body Language Can Tell You",
+            "contentPath": "assets/content/body-language/beginner/what-body-language-is.md"
+          },
+          {
+            "id": "observation-vs-inference",
+            "title": "Observation Is Not Inference",
+            "contentPath": "assets/content/body-language/beginner/observation-vs-inference.md"
+          },
+          {
+            "id": "context-first",
+            "title": "Read the Situation First",
+            "contentPath": "assets/content/body-language/beginner/context-first.md"
+          },
+          {
+            "id": "culture-and-individual",
+            "title": "Culture and Personal Style",
+            "contentPath": "assets/content/body-language/beginner/culture-and-individual.md"
+          },
+          {
+            "id": "voice-and-silence",
+            "title": "Voice, Pace and Silence",
+            "contentPath": "assets/content/body-language/beginner/voice-and-silence.md"
+          },
+          {
+            "id": "consent-and-respect",
+            "title": "Respect Boundaries",
+            "contentPath": "assets/content/body-language/beginner/consent-and-respect.md"
+          }
+        ]
+      },
+      {
+        "id": "intermediate",
+        "title": "Intermediate: Signals in Conversation",
+        "description": "Notice patterns while keeping alternative explanations open",
+        "lessons": [
+          {
+            "id": "faces-in-context",
+            "title": "Faces Are Not Emotion Labels",
+            "contentPath": "assets/content/body-language/intermediate/faces-in-context.md"
+          },
+          {
+            "id": "gaze-without-myths",
+            "title": "Eye Contact Without Myths",
+            "contentPath": "assets/content/body-language/intermediate/gaze-without-myths.md"
+          },
+          {
+            "id": "hands-and-gestures",
+            "title": "Hands and Gestures",
+            "contentPath": "assets/content/body-language/intermediate/hands-and-gestures.md"
+          },
+          {
+            "id": "posture-and-movement",
+            "title": "Posture and Movement",
+            "contentPath": "assets/content/body-language/intermediate/posture-and-movement.md"
+          },
+          {
+            "id": "distance-and-space",
+            "title": "Distance and Space",
+            "contentPath": "assets/content/body-language/intermediate/distance-and-space.md"
+          },
+          {
+            "id": "turn-taking",
+            "title": "Turn-Taking Signals",
+            "contentPath": "assets/content/body-language/intermediate/turn-taking.md"
+          },
+          {
+            "id": "baseline-with-care",
+            "title": "Personal Patterns, Carefully",
+            "contentPath": "assets/content/body-language/intermediate/baseline-with-care.md"
+          }
+        ]
+      },
+      {
+        "id": "advanced",
+        "title": "Advanced: Apply and Check",
+        "description": "Use observation to improve conversations and avoid overclaiming",
+        "lessons": [
+          {
+            "id": "listen-with-your-body",
+            "title": "Show That You Are Listening",
+            "contentPath": "assets/content/body-language/advanced/listen-with-your-body.md"
+          },
+          {
+            "id": "when-signals-conflict",
+            "title": "When Words and Signals Differ",
+            "contentPath": "assets/content/body-language/advanced/when-signals-conflict.md"
+          },
+          {
+            "id": "meeting-scenario",
+            "title": "Scenario: A Quiet Teammate",
+            "contentPath": "assets/content/body-language/advanced/meeting-scenario.md"
+          },
+          {
+            "id": "conflict-scenario",
+            "title": "Scenario: Tense Conversation",
+            "contentPath": "assets/content/body-language/advanced/conflict-scenario.md"
+          },
+          {
+            "id": "interview-scenario",
+            "title": "Scenario: A Job Interview",
+            "contentPath": "assets/content/body-language/advanced/interview-scenario.md"
+          },
+          {
+            "id": "video-call-scenario",
+            "title": "Scenario: A Video Call",
+            "contentPath": "assets/content/body-language/advanced/video-call-scenario.md"
+          }
+        ]
+      },
+      {
+        "id": "research",
+        "title": "Research, History and Myths",
+        "description": "Understand where common claims came from and what evidence supports",
+        "lessons": [
+          {
+            "id": "darwin-history",
+            "title": "A History of the Question",
+            "contentPath": "assets/content/body-language/research/darwin-history.md"
+          },
+          {
+            "id": "kennedy-nixon-debate",
+            "title": "Historical Case: The First Televised Debate",
+            "contentPath": "assets/content/body-language/research/kennedy-nixon-debate.md"
+          },
+          {
+            "id": "bush-watch-debate",
+            "title": "Historical Case: A Glance at a Watch",
+            "contentPath": "assets/content/body-language/research/bush-watch-debate.md"
+          },
+          {
+            "id": "facial-research",
+            "title": "Research Case: Faces and Context",
+            "contentPath": "assets/content/body-language/research/facial-research.md"
+          },
+          {
+            "id": "lie-accuracy",
+            "title": "Research Case: Lie Judgments",
+            "contentPath": "assets/content/body-language/research/lie-accuracy.md"
+          },
+          {
+            "id": "the-7-38-55-myth",
+            "title": "Myth: Words Are Only Seven Percent",
+            "contentPath": "assets/content/body-language/research/the-7-38-55-myth.md"
+          },
+          {
+            "id": "fun-facts-with-limits",
+            "title": "Fun Facts That Need Footnotes",
+            "contentPath": "assets/content/body-language/research/fun-facts-with-limits.md"
+          },
+          {
+            "id": "ethical-reading",
+            "title": "A Responsible Reading Checklist",
+            "contentPath": "assets/content/body-language/research/ethical-reading.md"
+          }
+        ]
+      }
+    ]
   }
 ]

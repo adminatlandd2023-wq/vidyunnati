@@ -1,0 +1,14 @@
+# Primary and Secondary Markets
+
+**Outcome:** Understand a decision that affects risk or return.
+
+A company can raise new capital by issuing shares in a primary market, including an IPO. Once listed, most everyday trades happen between investors in the secondary market. NSE and BSE provide organized venues for matching orders and publishing prices; your broker routes an order to an exchange. A famous company can still be a poor purchase at an excessive price.
+
+## Try it
+
+Explain who receives money when you buy in an IPO versus from another investor.
+
+**Source:** [Official investor guidance](https://investor.sebi.gov.in/securities-stockmarket.html). Reviewed 25 December 2026.
+
+> [!NOTE]
+> Educational material only. Returns are uncertain; match decisions to your goals and capacity for loss.

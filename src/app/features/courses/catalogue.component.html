@@ -1,5 +1,5 @@
 <main class="catalogue-page page-container">
-  <div class="catalogue-heading"><div><p class="eyebrow">THE VIDYUNNATI LIBRARY</p><h1>Explore the <span>catalogue.</span></h1><p>Follow a learning path, deepen a skill, or discover an entirely new discipline.</p></div><div class="catalogue-count"><strong>09</strong><span>COURSES<br>AND COUNTING</span></div></div>
+  <div class="catalogue-heading"><div><p class="eyebrow">THE VIDYUNNATI LIBRARY</p><h1>Explore the <span>catalogue.</span></h1><p>Follow a learning path, deepen a skill, or discover an entirely new discipline.</p></div><div class="catalogue-count"><strong>{{ courses.length }}</strong><span>COURSES<br>AND COUNTING</span></div></div>
   <div class="catalogue-categories" *ngFor="let category of categories">
     <div class="category-heading"><div><span class="category-mark"></span><h2>{{ category.title }}</h2></div><p>{{ category.description }}</p></div>
     <div class="course-grid">

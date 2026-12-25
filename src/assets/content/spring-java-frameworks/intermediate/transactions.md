@@ -1,0 +1,17 @@
+# Transaction Boundaries
+
+**Outcome:** Use this idea to make a better framework decision or implementation.
+
+## Core idea
+
+A transaction groups database changes that must succeed or fail together. In Spring, method-level transaction behavior depends on proxying and the call path. Keep the transaction around one coherent use case; external network calls inside it can hold resources too long.
+
+## Apply the idea
+
+Sketch a checkout operation that updates inventory and creates an order. Decide where the transaction begins and what happens when the second write fails.
+
+## Try it
+
+Which changes must be atomic?
+
+**Further reading:** [Official framework documentation](https://docs.spring.io/spring-boot/reference/). Reviewed 25 December 2026.

@@ -1,0 +1,14 @@
+# When Refinancing Helps
+
+**Outcome:** Make a more resilient borrowing decision.
+
+A lower quoted rate does not automatically justify a new loan. Include processing, valuation, legal and transfer charges, remaining term and any changed collateral or insurance terms. Compare the present value or at least total remaining payments under both choices. Beware of resetting a short remaining loan into a very long one just to reduce EMI.
+
+## Try it
+
+Find the break-even month for an offer after one-time switching costs.
+
+**Source:** [Official guidance and further reading](https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12663&Mode=). Reviewed 25 December 2026.
+
+> [!NOTE]
+> Educational material only. Use the current lender agreement and, when needed, qualified advice for your situation.

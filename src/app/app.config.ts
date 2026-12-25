@@ -8,6 +8,7 @@ import { routes } from './app.routes';
 
 function markedOptionsFactory(): MarkedOptions {
   const renderer = new MarkedRenderer();
+  const escapeAttribute = (value: string): string => value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   renderer.blockquote = ({ tokens }) => {
     const rendered = Parser.parse(tokens);
     const match = rendered.match(/^\s*<p>\s*\[!(TIP|WARNING|IMPORTANT)\]\s*(?:<br\s*\/?>)?/i);
@@ -18,6 +19,11 @@ function markedOptionsFactory(): MarkedOptions {
     return `<aside class="lesson-callout lesson-callout--${type}" role="note"><div class="lesson-callout__label">${label}</div>${body}</aside>`;
   };
   renderer.html = ({ text }) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  renderer.image = ({ href, title, text }) => {
+    const src = /^(https:\/\/|assets\/)/i.test(href) ? href : '';
+    const titleAttribute = title ? ` title="${escapeAttribute(title)}"` : '';
+    return `<img src="${escapeAttribute(src)}" alt="${escapeAttribute(text)}" loading="lazy" decoding="async"${titleAttribute}>`;
+  };
   renderer.link = ({ href, title, tokens }) => {
     const linkText = Parser.parseInline(tokens);
     const safeHref = href ?? '#';
