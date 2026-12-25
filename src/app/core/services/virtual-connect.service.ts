@@ -17,8 +17,11 @@ export class VirtualConnectService {
       await httpsCallable<Record<string, never>, { ok: boolean }>(getFunctions(getApp(), 'asia-south1'), 'requestVirtualConnect')({});
       this.toast.set('An advisor will be in touch with you shortly');
       this.clearToast = setTimeout(() => this.toast.set(''), 7000);
-    } catch {
-      this.toast.set('We could not send your request. Please try again.');
+    } catch (error) {
+      const code = (error as { code?: string }).code;
+      this.toast.set(code === 'functions/failed-precondition'
+        ? 'Admin notifications are not available yet. Please try again shortly.'
+        : 'We could not send your request. Please try again.');
       this.clearToast = setTimeout(() => this.toast.set(''), 7000);
     } finally {
       this.busy.set(false);

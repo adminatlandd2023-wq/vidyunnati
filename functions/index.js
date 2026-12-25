@@ -144,14 +144,16 @@ export const requestVirtualConnect = onCall(options, async request => {
   const name = (account.displayName || caller.token.name || account.email?.split('@')[0] || 'A learner').trim().slice(0, 160);
   const requestRef = db.doc('virtualConnectRequests/' + caller.uid);
   const now = Date.now();
-  const recent = await db.runTransaction(async tx => {
+  const alreadyNotified = await db.runTransaction(async tx => {
     const previous = await tx.get(requestRef);
     const lastRequestedAt = previous.data()?.lastRequestedAt;
-    if (typeof lastRequestedAt === 'number' && now - lastRequestedAt < 10 * 60 * 1000) return true;
+    const notifiedAt = previous.data()?.notifiedAt;
+    if (typeof lastRequestedAt === 'number' && now - lastRequestedAt < 10 * 60 * 1000
+      && typeof notifiedAt === 'number' && now - notifiedAt < 10 * 60 * 1000) return true;
     tx.set(requestRef, { uid: caller.uid, name, email: account.email || null, lastRequestedAt: now, updatedAt: FieldValue.serverTimestamp() }, { merge: true });
     return false;
   });
-  if (recent) return { ok: true, alreadyRequested: true };
+  if (alreadyNotified) return { ok: true, alreadyRequested: true, notifiedDevices: 0 };
   const adminIds = [];
   let pageToken;
   do {
@@ -162,17 +164,20 @@ export const requestVirtualConnect = onCall(options, async request => {
   const deviceSnapshots = await Promise.all(adminIds.map(uid => db.collection('pushDevices').where('uid', '==', uid).limit(20).get()));
   const deviceDocs = deviceSnapshots.flatMap(snapshot => snapshot.docs);
   const uniqueDevices = [...new Map(deviceDocs.map(device => [device.data().token, device])).values()];
-  if (uniqueDevices.length) {
-    const result = await getMessaging().sendEachForMulticast({
-      tokens: uniqueDevices.map(device => device.data().token),
-      data: { kind: 'virtual-connect', userName: name },
-      webpush: { headers: { TTL: '3600' } }
-    });
-    await Promise.all(result.responses.map((response, i) =>
-      ['messaging/registration-token-not-registered', 'messaging/invalid-registration-token'].includes(response.error?.code)
-        ? uniqueDevices[i].ref.delete() : Promise.resolve()));
-  }
-  return { ok: true, alreadyRequested: false };
+  console.info('virtual connect push targets', { learnerId: caller.uid, admins: adminIds.length, devices: uniqueDevices.length });
+  if (!uniqueDevices.length) throw new HttpsError('failed-precondition', 'No admin notification device is registered yet.');
+  const result = await getMessaging().sendEachForMulticast({
+    tokens: uniqueDevices.map(device => device.data().token),
+    data: { kind: 'virtual-connect', userName: name },
+    webpush: { headers: { TTL: '3600' } }
+  });
+  await Promise.all(result.responses.map((response, i) =>
+    ['messaging/registration-token-not-registered', 'messaging/invalid-registration-token'].includes(response.error?.code)
+      ? uniqueDevices[i].ref.delete() : Promise.resolve()));
+  console.info('virtual connect push result', { learnerId: caller.uid, success: result.successCount, failure: result.failureCount });
+  if (!result.successCount) throw new HttpsError('unavailable', 'The admin notification could not be delivered.');
+  await requestRef.set({ notifiedAt: now, updatedAt: FieldValue.serverTimestamp() }, { merge: true });
+  return { ok: true, alreadyRequested: false, notifiedDevices: result.successCount };
 });
 export const notifyNewMessage = onDocumentCreated({ ...options, document: 'conversations/{conversationId}/messages/{messageId}' }, async event => {
   const message = event.data?.data();
