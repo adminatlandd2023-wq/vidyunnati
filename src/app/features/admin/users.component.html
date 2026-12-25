@@ -60,7 +60,7 @@
               <td>{{ user.emailVerified ? 'Verified' : 'Not verified' }}</td>
               <td>{{ formatDate(user.metadata.creationTime) }}</td>
               <td>{{ formatDate(user.metadata.lastSignInTime) }}</td>
-              <td><div class="user-actions"><button type="button" class="details-button" (click)="toggleDetails(user.uid)" [attr.aria-expanded]="selectedUid() === user.uid">{{ selectedUid() === user.uid ? 'Hide details' : 'View details' }}</button><button type="button" class="danger-button" *ngIf="user.role === 'Learner' && (user.membershipStatus === 'approved' || user.membershipStatus === 'revoked')" (click)="setMembershipAccess(user)" [disabled]="accessBusyUid() === user.uid">{{ accessBusyUid() === user.uid ? 'Saving…' : user.membershipStatus === 'approved' ? 'Revoke access' : 'Restore access' }}</button></div></td>
+              <td><div class="user-actions"><button type="button" class="details-button" (click)="toggleDetails(user.uid)" [attr.aria-expanded]="selectedUid() === user.uid">{{ selectedUid() === user.uid ? 'Hide details' : 'View details' }}</button><button type="button" class="danger-button" *ngIf="user.role === 'Learner'" (click)="setMembershipAccess(user)" [disabled]="accessBusyUid() === user.uid">{{ accessBusyUid() === user.uid ? 'Saving…' : user.membershipStatus === 'approved' ? 'Revoke access' : 'Restore access' }}</button></div></td>
             </tr>
             <tr class="details-row" *ngIf="selectedUid() === user.uid"><td colspan="8">
               <div class="details-panel">

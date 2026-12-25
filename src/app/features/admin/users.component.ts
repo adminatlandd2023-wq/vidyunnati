@@ -74,14 +74,14 @@ export class UsersComponent implements OnInit {
   }
 
   async setMembershipAccess(user: PlatformUser): Promise<void> {
-    const revoke = user.membershipStatus === 'approved';
+    const revoke = user.membershipStatus === 'approved' && !user.disabled;
     const nextStatus = revoke ? 'revoked' : 'approved';
     const action = revoke ? 'Revoke' : 'Restore';
     if (!window.confirm(`${action} Vidyunnati access for ${this.displayName(user)}?`)) return;
     this.accessBusyUid.set(user.uid); this.membershipError.set('');
     try {
       await this.usersService.setMembershipAccess(user.uid, nextStatus);
-      this.users.update(items => items.map(item => item.uid === user.uid ? { ...item, membershipStatus: nextStatus } : item));
+      this.users.update(items => items.map(item => item.uid === user.uid ? { ...item, membershipStatus: nextStatus, disabled: nextStatus === 'approved' ? false : item.disabled } : item));
     } catch { this.membershipError.set(`Access could not be ${revoke ? 'revoked' : 'restored'}. Please try again.`); }
     finally { this.accessBusyUid.set(''); }
   }

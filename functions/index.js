@@ -143,8 +143,9 @@ export const requestMembershipAccess = onCall(options, async request => {
 export const getMembershipStatus = onCall(options, async request => {
   const caller = identity(request);
   const account = await getAuth().getUser(caller.uid).catch(() => null);
-  if (!account || account.disabled) throw new HttpsError('permission-denied', 'Account unavailable.');
+  if (!account) throw new HttpsError('permission-denied', 'Account unavailable.');
   if (admin(caller.token) || admin(account.customClaims || {})) return { status: 'approved', email: account.email || null };
+  if (account.disabled) return { status: 'revoked', email: account.email || null };
   const requestedEmail = account.email?.toLowerCase();
   if (!requestedEmail) return { status: 'not_requested', email: null };
   const snapshot = await membershipRef(requestedEmail).get();
@@ -196,12 +197,13 @@ export const setMembershipAccess = onCall(options, async request => {
   if (!['approved', 'revoked'].includes(status)) throw new HttpsError('invalid-argument', 'Invalid membership status.');
   if (uid === caller.uid) throw new HttpsError('failed-precondition', 'You cannot change your own access.');
   const account = await getAuth().getUser(uid).catch(() => null);
-  if (!account || !account.email || account.disabled) throw new HttpsError('not-found', 'Active account not found.');
+  if (!account || !account.email) throw new HttpsError('not-found', 'Account not found.');
   await membershipRef(account.email).set({
     email: account.email.toLowerCase(), uid, status, updatedAt: FieldValue.serverTimestamp(),
     ...(status === 'approved' ? { approvedBy: caller.uid, approvedAt: FieldValue.serverTimestamp() } : { revokedBy: caller.uid, revokedAt: FieldValue.serverTimestamp() })
   }, { merge: true });
   if (status === 'approved') {
+    if (account.disabled) await getAuth().updateUser(uid, { disabled: false });
     await db.doc('membershipRequests/' + key(account.email)).set({ email: account.email.toLowerCase(), uid, status: 'approved', updatedAt: FieldValue.serverTimestamp() }, { merge: true });
   } else {
     await getAuth().revokeRefreshTokens(uid);
