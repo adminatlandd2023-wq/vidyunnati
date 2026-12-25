@@ -2,6 +2,17 @@
 
 **Outcome:** Use this idea to make a better framework decision or implementation.
 
+## Flow at a glance
+
+```mermaid
+flowchart TD
+  A["Incoming request"] --> B["Security filter chain"]
+  B --> C["Establish identity"]
+  C --> D{"Authorized for route?"}
+  D -->|Yes| E["Controller"]
+  D -->|No| F["Reject request"]
+```
+
 ## Core idea
 
 Spring Security evaluates requests through configured filters and authorization rules. A default setup is not a complete product policy. Identify which routes are public, authenticated, and role-restricted, then test those rules.

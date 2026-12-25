@@ -2,6 +2,17 @@
 
 **Outcome:** Compare reconfigurable and fixed-function hardware.
 
+## Flow at a glance
+
+```mermaid
+flowchart TD
+  A["Specialized workload"] --> B{"Design likely to change?"}
+  B -->|Yes| C["Evaluate FPGA flexibility"]
+  B -->|No| D["Evaluate ASIC economics"]
+  C --> E["Measure power, speed and cost"]
+  D --> E
+```
+
 An FPGA contains configurable logic that can be wired into different circuits after manufacture. An ASIC is fabricated for a particular design. An FPGA can speed development and serve changing requirements, while a mature ASIC may provide better efficiency or unit economics at high volume. Neither is automatically best for every task.
 
 ## Apply the idea

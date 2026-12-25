@@ -2,6 +2,16 @@
 
 **Outcome:** Explain and use exceptions and recovery in a small Java program.
 
+## Flow at a glance
+
+```mermaid
+flowchart TD
+  A["Call method"] --> B{"Failure thrown?"}
+  B -->|No| C["Return value"]
+  B -->|Yes| D["Find matching handler"]
+  D --> E["Handle or propagate"]
+```
+
 ## Core idea
 
 An exception reports that a normal operation could not finish. Catch an error where you can add context or recover; do not swallow it silently. Use `try` with resources for closeable files and streams so cleanup still occurs when work fails.

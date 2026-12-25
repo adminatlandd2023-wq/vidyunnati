@@ -2,6 +2,18 @@
 
 **Outcome:** Separate power, display, memory, storage, and software faults.
 
+## Flow at a glance
+
+```mermaid
+flowchart TD
+  A["Record symptom"] --> B["Check one likely cause"]
+  B --> C["Change one variable"]
+  C --> D["Retest"]
+  D --> E{"Fixed?"}
+  E -->|No| B
+  E -->|Yes| F["Document fix"]
+```
+
 Start by naming the symptom precisely: no power, no POST, no display, no boot device, intermittent crash, or poor performance. Record when it began and what changed. A diagnostic LED, firmware status, or event log is evidence; an assumption based on a single symptom is not. Work from reversible, low-risk checks to more invasive ones.
 
 ## Apply the idea

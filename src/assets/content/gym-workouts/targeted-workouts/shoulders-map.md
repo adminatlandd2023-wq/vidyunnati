@@ -2,14 +2,16 @@
 
 **Outcome:** Train pressing and raising without chasing height.
 
-The shoulder complex moves the arm in several directions. Pressing, lateral raises, and rear-shoulder work offer different challenges. Use a range you can control and a load that does not force shrugging or a backward lean. Painful motion is a reason to change the exercise, not to push harder.
+**Dumbbell Shoulder Press - movement positions**
 
-## In practice
+| Position 1 | Position 2 |
+| --- | --- |
+| ![Dumbbell Shoulder Press, first position](assets/visuals/gym/open/dumbbell-shoulder-press/start.webp) | ![Dumbbell Shoulder Press, second position](assets/visuals/gym/open/dumbbell-shoulder-press/end.webp) |
 
-A light lateral raise can complement a press, while rows already challenge some rear-shoulder muscles.
+**Lateral Raise - movement positions**
 
-## Try it
+| Position 1 | Position 2 |
+| --- | --- |
+| ![Lateral Raise, first position](assets/visuals/gym/open/lateral-raises/start.webp) | ![Lateral Raise, second position](assets/visuals/gym/open/lateral-raises/end.webp) |
 
-Choose one press and one raise or pull that feel comfortable.
-
-**Source:** [ACE Exercise Library](https://www.acefitness.org/resources/everyone/exercise-library/). Reviewed 25 December 2026.
+[Illustrations: Open Exercise Illustrations (CC0)](https://github.com/hitmanrepo/open-exercise-illustrations/tree/2786aefa4b36a08faeca8114e0d1eb0af3ef6732). Use the written form cues alongside the artwork.

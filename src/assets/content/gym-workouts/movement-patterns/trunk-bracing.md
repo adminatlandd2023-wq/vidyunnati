@@ -2,6 +2,14 @@
 
 **Outcome:** Resist unwanted movement while breathing.
 
+**Farmer's Walk - movement positions**
+
+| Position 1 | Position 2 |
+| --- | --- |
+| ![Farmer's Walk, first position](assets/visuals/gym/open/farmers-walk/start.webp) | ![Farmer's Walk, second position](assets/visuals/gym/open/farmers-walk/end.webp) |
+
+[Illustrations: Open Exercise Illustrations (CC0)](https://github.com/hitmanrepo/open-exercise-illustrations/tree/2786aefa4b36a08faeca8114e0d1eb0af3ef6732). Use the written form cues alongside the artwork.
+
 The trunk supports many lifting patterns by controlling motion, not by staying rigid everywhere. Breathe normally during easy practice and avoid holding your breath for an extended period. A light carry or dead bug can teach steady positioning without heavy loading.
 
 ## In practice

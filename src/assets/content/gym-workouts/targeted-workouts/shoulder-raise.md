@@ -2,6 +2,14 @@
 
 **Outcome:** Raise light weights without momentum.
 
+**Lateral Raise - movement positions**
+
+| Position 1 | Position 2 |
+| --- | --- |
+| ![Lateral Raise, first position](assets/visuals/gym/open/lateral-raises/start.webp) | ![Lateral Raise, second position](assets/visuals/gym/open/lateral-raises/end.webp) |
+
+[Illustrations: Open Exercise Illustrations (CC0)](https://github.com/hitmanrepo/open-exercise-illustrations/tree/2786aefa4b36a08faeca8114e0d1eb0af3ef6732). Use the written form cues alongside the artwork.
+
 Stand balanced and let the arms rise out to the sides in a comfortable arc. Keep a soft elbow and avoid throwing the torso or shrugging to lift higher. The goal is controlled shoulder movement; the dumbbells do not need to reach a prescribed height for everyone.
 
 ## In practice

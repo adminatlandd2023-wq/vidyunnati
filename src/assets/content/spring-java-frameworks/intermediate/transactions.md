@@ -2,6 +2,17 @@
 
 **Outcome:** Use this idea to make a better framework decision or implementation.
 
+## Flow at a glance
+
+```mermaid
+flowchart TD
+  A["Service method enters transaction"] --> B["Update inventory"]
+  B --> C["Create order"]
+  C --> D{"Method succeeds?"}
+  D -->|Yes| E["Commit"]
+  D -->|No| F["Roll back"]
+```
+
 ## Core idea
 
 A transaction groups database changes that must succeed or fail together. In Spring, method-level transaction behavior depends on proxying and the call path. Keep the transaction around one coherent use case; external network calls inside it can hold resources too long.

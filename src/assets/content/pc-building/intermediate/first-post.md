@@ -2,6 +2,17 @@
 
 **Outcome:** Interpret the first startup without guessing.
 
+## Flow at a glance
+
+```mermaid
+flowchart TD
+  A["Press power"] --> B{"Power and diagnostics?"}
+  B -->|No| C["Check PSU and cables"]
+  B -->|Yes| D{"Firmware image?"}
+  D -->|No| E["Check display and POST indicators"]
+  D -->|Yes| F["Enter firmware setup"]
+```
+
 Connect the monitor, keyboard, and power. Watch for motherboard diagnostic LEDs, beep codes, or an image showing firmware setup. The first boot can take longer while memory is trained. If there is no display, distinguish no power, no POST, and no operating system. These are different problems with different checks.
 
 ## Apply the idea

@@ -2,6 +2,14 @@
 
 **Outcome:** Use a stable variation to train each leg.
 
+**Step-Up - movement positions**
+
+| Position 1 | Position 2 |
+| --- | --- |
+| ![Step-Up, first position](assets/visuals/gym/open/step-ups/start.webp) | ![Step-Up, second position](assets/visuals/gym/open/step-ups/end.webp) |
+
+[Illustrations: Open Exercise Illustrations (CC0)](https://github.com/hitmanrepo/open-exercise-illustrations/tree/2786aefa4b36a08faeca8114e0d1eb0af3ef6732). Use the written form cues alongside the artwork.
+
 Step-ups, split squats, and supported lunges place more work on one leg at a time. Balance can limit the movement before strength does. Begin with a low step or use a support; increase difficulty after the same range and control are repeatable.
 
 ## In practice

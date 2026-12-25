@@ -2,6 +2,16 @@
 
 **Outcome:** Decide whether a missing optional note and a corrupted required file deserve the same response.
 
+## Flow at a glance
+
+```mermaid
+flowchart TD
+  A["Run operation"] --> B{"Exception?"}
+  B -->|No| C["Continue"]
+  B -->|Yes| D["Matching catch handler"]
+  D --> E["Finally cleanup when present"]
+```
+
 ## Core idea
 
 Exceptions report failures that normal return values cannot represent. Catch a specific exception where you can recover or add useful context. Let other errors travel to an application boundary that can log and report them. `finally` is for cleanup, but `using` is usually clearer for disposable resources. Avoid using exceptions to validate routine user input.

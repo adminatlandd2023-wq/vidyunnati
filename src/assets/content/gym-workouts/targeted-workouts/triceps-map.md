@@ -2,14 +2,16 @@
 
 **Outcome:** Recognize the elbow extension role of the triceps.
 
-The triceps straighten the elbow and help in chest and overhead presses. An isolation exercise such as a pushdown can add focused work, but it should not crowd out the main movement patterns. Keep the upper arm reasonably steady and avoid locking out forcefully.
+**Dumbbell Chest Press - movement positions**
 
-## In practice
+| Position 1 | Position 2 |
+| --- | --- |
+| ![Dumbbell Chest Press, first position](assets/visuals/gym/open/dumbbell-chest-press/start.webp) | ![Dumbbell Chest Press, second position](assets/visuals/gym/open/dumbbell-chest-press/end.webp) |
 
-After a press, a cable pushdown can provide a light, repeatable triceps movement.
+**Tricep Pushdown - movement positions**
 
-## Try it
+| Position 1 | Position 2 |
+| --- | --- |
+| ![Tricep Pushdown, first position](assets/visuals/gym/open/tricep-pushdowns/start.webp) | ![Tricep Pushdown, second position](assets/visuals/gym/open/tricep-pushdowns/end.webp) |
 
-Bend and straighten your elbow without weight. Feel where the upper arm starts to drift.
-
-**Source:** [ACE Exercise Library](https://www.acefitness.org/resources/everyone/exercise-library/). Reviewed 25 December 2026.
+[Illustrations: Open Exercise Illustrations (CC0)](https://github.com/hitmanrepo/open-exercise-illustrations/tree/2786aefa4b36a08faeca8114e0d1eb0af3ef6732). Use the written form cues alongside the artwork.

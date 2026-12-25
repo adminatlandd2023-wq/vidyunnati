@@ -2,6 +2,15 @@
 
 **Outcome:** Connect URLs to page components.
 
+## Flow at a glance
+
+```mermaid
+flowchart LR
+  A["URL"] --> B["Router matches path"]
+  B --> C["Selected component"]
+  C --> D["Router outlet renders view"]
+```
+
 Routes describe which component appears for a URL. A router outlet marks where that page is rendered.
 
 ```typescript

@@ -2,6 +2,16 @@
 
 **Outcome:** Keep an older search response from replacing a newer one.
 
+## Flow at a glance
+
+```mermaid
+flowchart LR
+  A["Search term changes"] --> B["Debounce"]
+  B --> C["switchMap starts latest request"]
+  C --> D["Previous inner subscription ends"]
+  C --> E["Show latest result"]
+```
+
 If a user types quickly, several requests can overlap. `switchMap` unsubscribes from the previous inner Observable when a new search term arrives.
 
 ```typescript

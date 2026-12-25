@@ -2,6 +2,15 @@
 
 **Outcome:** Share a focused capability without copying it between components.
 
+## Flow at a glance
+
+```mermaid
+flowchart LR
+  A["Register provider"] --> B["Injector resolves token"]
+  B --> C["Service instance"]
+  C --> D["Component uses service"]
+```
+
 A service is a class for reusable behavior, such as loading courses. Dependency injection supplies that class to consumers.
 
 ```typescript

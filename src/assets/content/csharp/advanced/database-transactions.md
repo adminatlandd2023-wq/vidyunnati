@@ -2,6 +2,17 @@
 
 **Outcome:** Describe what happens if the second update fails.
 
+## Flow at a glance
+
+```mermaid
+flowchart TD
+  A["Begin transaction"] --> B["Save completion"]
+  B --> C["Update count"]
+  C --> D{"All writes succeed?"}
+  D -->|Yes| E["Commit"]
+  D -->|No| F["Rollback"]
+```
+
 ## Core idea
 
 A transaction groups changes that must succeed or fail together. Updating a completion record and a related count separately can leave inconsistent data after a failure. Keep transactions short, define retry behavior for conflicts, and make externally retried commands idempotent. Database constraints should reinforce critical invariants.

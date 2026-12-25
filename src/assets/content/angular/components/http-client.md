@@ -2,6 +2,17 @@
 
 **Outcome:** Request typed data and plan for failure.
 
+## Flow at a glance
+
+```mermaid
+flowchart LR
+  A["Component requests data"] --> B["HttpClient Observable"]
+  B --> C["HTTP response"]
+  C --> D{"Result?"}
+  D -->|Success| E["Show data or empty state"]
+  D -->|Failure| F["Show error state"]
+```
+
 `HttpClient` returns an Observable. The generic type helps TypeScript, but it does not validate the server's response at runtime.
 
 ```typescript

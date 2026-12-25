@@ -2,6 +2,15 @@
 
 **Outcome:** Explain how simple switches become a programmable system.
 
+## Flow at a glance
+
+```mermaid
+flowchart TD
+  A["Application"] --> B["Operating system"]
+  B --> C["Firmware and drivers"]
+  C --> D["Hardware components"]
+```
+
 Computers combine electronic switches into logic gates, gates into circuits, and circuits into components that store and transform bits. The stored-program idea made one machine useful for many tasks: change the instructions and data rather than rebuilding the circuit. Modern chips contain enormous numbers of transistors, but the same layers still help when diagnosing a slow or failed PC.
 
 ## Apply the idea

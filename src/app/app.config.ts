@@ -22,7 +22,8 @@ function markedOptionsFactory(): MarkedOptions {
   renderer.image = ({ href, title, text }) => {
     const src = /^(https:\/\/|assets\/)/i.test(href) ? href : '';
     const titleAttribute = title ? ` title="${escapeAttribute(title)}"` : '';
-    return `<img src="${escapeAttribute(src)}" alt="${escapeAttribute(text)}" loading="lazy" decoding="async"${titleAttribute}>`;
+    const imageClass = src.startsWith('assets/visuals/gym/open/') ? ' class="lesson-exercise-frame"' : '';
+    return `<img src="${escapeAttribute(src)}" alt="${escapeAttribute(text)}" loading="lazy" decoding="async"${imageClass}${titleAttribute}>`;
   };
   renderer.link = ({ href, title, tokens }) => {
     const linkText = Parser.parseInline(tokens);

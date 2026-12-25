@@ -2,14 +2,16 @@
 
 **Outcome:** Choose a knee-dominant leg movement.
 
-Quadriceps straighten the knee and work in squats, step-ups, and many machine variations. Start with a depth and stance that support balanced foot pressure. A stable box or step can make repetitions easier to compare. Avoid forcing knee position to match someone else?s body.
+**Box Squat - movement positions**
 
-## In practice
+| Position 1 | Position 2 |
+| --- | --- |
+| ![Box Squat, first position](assets/visuals/gym/open/box-squat/start.webp) | ![Box Squat, second position](assets/visuals/gym/open/box-squat/end.webp) |
 
-A low step-up can train one leg at a time. Keep the whole foot on the step and lower slowly.
+**Step-Up - movement positions**
 
-## Try it
+| Position 1 | Position 2 |
+| --- | --- |
+| ![Step-Up, first position](assets/visuals/gym/open/step-ups/start.webp) | ![Step-Up, second position](assets/visuals/gym/open/step-ups/end.webp) |
 
-Try two bodyweight step-ups per side using a hand support if needed.
-
-**Source:** [ACE Exercise Library](https://www.acefitness.org/resources/everyone/exercise-library/). Reviewed 25 December 2026.
+[Illustrations: Open Exercise Illustrations (CC0)](https://github.com/hitmanrepo/open-exercise-illustrations/tree/2786aefa4b36a08faeca8114e0d1eb0af3ef6732). Use the written form cues alongside the artwork.

@@ -2,6 +2,15 @@
 
 **Outcome:** Use this idea to make a better framework decision or implementation.
 
+## Flow at a glance
+
+```mermaid
+flowchart LR
+  A["Declare components"] --> B["Spring creates beans"]
+  B --> C["Inject dependencies"]
+  C --> D["Application service runs"]
+```
+
 ## Core idea
 
 A Spring bean is an object created and managed by the application context. Constructor injection makes required collaborators explicit and supports tests with replacements. A service should receive its repository rather than constructing a database connection itself.

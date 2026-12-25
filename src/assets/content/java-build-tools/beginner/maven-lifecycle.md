@@ -2,6 +2,17 @@
 
 **Outcome:** Read and improve a Java build using this concept.
 
+## Flow at a glance
+
+```mermaid
+flowchart LR
+  A["validate"] --> B["compile"]
+  B --> C["test"]
+  C --> D["package"]
+  D --> E["verify"]
+  E --> F["install"]
+```
+
 ## Core idea
 
 Maven binds plugin goals to lifecycle phases. Running a later phase such as `package` also runs earlier required phases, including compilation and tests according to the project configuration. `clean` belongs to a separate lifecycle.

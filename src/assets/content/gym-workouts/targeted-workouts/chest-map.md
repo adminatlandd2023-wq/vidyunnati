@@ -2,14 +2,16 @@
 
 **Outcome:** Understand what a chest-focused session trains.
 
-The pectoral muscles help move the upper arm across the body. Pressing also uses the front shoulders and triceps, so a chest session is never only chest. Choose one main press, then add another angle only when it serves a goal.
+**Incline Push-Up - movement positions**
 
-## In practice
+| Position 1 | Position 2 |
+| --- | --- |
+| ![Incline Push-Up, first position](assets/visuals/gym/open/incline-push-up/start.webp) | ![Incline Push-Up, second position](assets/visuals/gym/open/incline-push-up/end.webp) |
 
-An incline push-up and a dumbbell press are two ways to practise horizontal pushing. Keep one variation long enough to learn it.
+**Dumbbell Chest Press - movement positions**
 
-## Try it
+| Position 1 | Position 2 |
+| --- | --- |
+| ![Dumbbell Chest Press, first position](assets/visuals/gym/open/dumbbell-chest-press/start.webp) | ![Dumbbell Chest Press, second position](assets/visuals/gym/open/dumbbell-chest-press/end.webp) |
 
-Name the other muscle groups that assist a chest press before planning another arm exercise.
-
-**Source:** [ACE Exercise Library](https://www.acefitness.org/resources/everyone/exercise-library/). Reviewed 25 December 2026.
+[Illustrations: Open Exercise Illustrations (CC0)](https://github.com/hitmanrepo/open-exercise-illustrations/tree/2786aefa4b36a08faeca8114e0d1eb0af3ef6732). Use the written form cues alongside the artwork.

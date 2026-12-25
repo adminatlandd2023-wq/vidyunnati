@@ -2,6 +2,14 @@
 
 **Outcome:** Use a light practice set to inspect form.
 
+**Dumbbell Chest Press - movement positions**
+
+| Position 1 | Position 2 |
+| --- | --- |
+| ![Dumbbell Chest Press, first position](assets/visuals/gym/open/dumbbell-chest-press/start.webp) | ![Dumbbell Chest Press, second position](assets/visuals/gym/open/dumbbell-chest-press/end.webp) |
+
+[Illustrations: Open Exercise Illustrations (CC0)](https://github.com/hitmanrepo/open-exercise-illustrations/tree/2786aefa4b36a08faeca8114e0d1eb0af3ef6732). Use the written form cues alongside the artwork.
+
 A general warm-up raises overall activity, but the first work exercise also deserves rehearsal. Try the movement with no load or a lighter load. Notice grip, balance, range of motion, and whether the equipment fits. Adjust before the demanding set.
 
 ## In practice

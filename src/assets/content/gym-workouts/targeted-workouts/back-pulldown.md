@@ -2,6 +2,14 @@
 
 **Outcome:** Fit the machine and pull to a comfortable point.
 
+**Lat Pulldown - movement positions**
+
+| Position 1 | Position 2 |
+| --- | --- |
+| ![Lat Pulldown, first position](assets/visuals/gym/open/lat-pulldown/start.webp) | ![Lat Pulldown, second position](assets/visuals/gym/open/lat-pulldown/end.webp) |
+
+[Illustrations: Open Exercise Illustrations (CC0)](https://github.com/hitmanrepo/open-exercise-illustrations/tree/2786aefa4b36a08faeca8114e0d1eb0af3ef6732). Use the written form cues alongside the artwork.
+
 Adjust the seat and thigh pad before choosing the load. Sit tall, use a comfortable grip, and draw the bar down while elbows travel toward the sides. Avoid pulling the bar behind the neck or leaning far back to turn the exercise into a row.
 
 ## In practice

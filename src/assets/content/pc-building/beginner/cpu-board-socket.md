@@ -2,6 +2,16 @@
 
 **Outcome:** Check socket, chipset, firmware, and power support together.
 
+## Flow at a glance
+
+```mermaid
+flowchart TD
+  A["Choose CPU"] --> B["Check motherboard socket"]
+  B --> C["Check firmware support"]
+  C --> D["Check cooler and memory fit"]
+  D --> E["Approve parts list"]
+```
+
 A matching brand does not make a CPU and motherboard compatible. The processor needs the correct socket and board support, often expressed through the board maker?s CPU support list. That list may state a minimum firmware version. If a board ships with older firmware, you may need an update method that works before the new CPU is installed.
 
 ## Apply the idea

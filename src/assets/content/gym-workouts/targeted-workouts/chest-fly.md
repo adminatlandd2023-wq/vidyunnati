@@ -2,14 +2,16 @@
 
 **Outcome:** Use a light, controlled arc after pressing.
 
-A fly moves the arms across the body with slightly bent elbows. It uses less elbow extension than a press, so heavy loads are rarely necessary. Stay within a shoulder range that feels comfortable and avoid dropping the arms far behind the body.
+**Dumbbell Fly - movement positions**
 
-## In practice
+| Position 1 | Position 2 |
+| --- | --- |
+| ![Dumbbell Fly, first position](assets/visuals/gym/open/dumbbell-fly/start.webp) | ![Dumbbell Fly, second position](assets/visuals/gym/open/dumbbell-fly/end.webp) |
 
-A cable fly can provide a consistent line of resistance. Stand balanced and bring the handles forward without swinging the trunk.
+**Cable Fly High To Low - movement positions**
 
-## Try it
+| Position 1 | Position 2 |
+| --- | --- |
+| ![Cable Fly High To Low, first position](assets/visuals/gym/open/cable-fly-high-to-low/start.webp) | ![Cable Fly High To Low, second position](assets/visuals/gym/open/cable-fly-high-to-low/end.webp) |
 
-With light resistance, trace the path once and identify where you would stop lowering.
-
-**Source:** [ACE Exercise Library](https://www.acefitness.org/resources/everyone/exercise-library/). Reviewed 25 December 2026.
+[Illustrations: Open Exercise Illustrations (CC0)](https://github.com/hitmanrepo/open-exercise-illustrations/tree/2786aefa4b36a08faeca8114e0d1eb0af3ef6732). Use the written form cues alongside the artwork.

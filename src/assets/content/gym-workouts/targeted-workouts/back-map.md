@@ -2,14 +2,16 @@
 
 **Outcome:** Plan both horizontal and vertical pulls.
 
-The back includes several muscles that move and stabilize the shoulder blade and upper arm. Rows and pulldowns challenge overlapping areas from different directions. A balanced plan does not require every machine in the room; choose a couple of repeatable patterns.
+**Chest-Supported Dumbbell Row - movement positions**
 
-## In practice
+| Position 1 | Position 2 |
+| --- | --- |
+| ![Chest-Supported Dumbbell Row, first position](assets/visuals/gym/open/chest-supported-dumbbell-row/start.webp) | ![Chest-Supported Dumbbell Row, second position](assets/visuals/gym/open/chest-supported-dumbbell-row/end.webp) |
 
-Pair a supported row with a comfortable pulldown. Compare the path of the elbow and how the trunk stays steady.
+**Lat Pulldown - movement positions**
 
-## Try it
+| Position 1 | Position 2 |
+| --- | --- |
+| ![Lat Pulldown, first position](assets/visuals/gym/open/lat-pulldown/start.webp) | ![Lat Pulldown, second position](assets/visuals/gym/open/lat-pulldown/end.webp) |
 
-List one row and one vertical pull available to you. Pick the easiest variation to control.
-
-**Source:** [ACE Exercise Library](https://www.acefitness.org/resources/everyone/exercise-library/). Reviewed 25 December 2026.
+[Illustrations: Open Exercise Illustrations (CC0)](https://github.com/hitmanrepo/open-exercise-illustrations/tree/2786aefa4b36a08faeca8114e0d1eb0af3ef6732). Use the written form cues alongside the artwork.

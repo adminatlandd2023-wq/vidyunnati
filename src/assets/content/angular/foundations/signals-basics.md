@@ -2,6 +2,15 @@
 
 **Outcome:** Store a changing value and derive another value from it.
 
+## Flow at a glance
+
+```mermaid
+flowchart LR
+  A["User action"] --> B["Set signal value"]
+  B --> C["Computed values update"]
+  C --> D["Template reads new state"]
+```
+
 A signal holds a value. Read it by calling it, and change it with `set` or `update`. A `computed` signal derives a value from signals it reads.
 
 ```typescript

@@ -284,6 +284,22 @@
     border-radius: 7px
 }
 
+:host ::ng-deep .markdown-content table:has(.lesson-exercise-frame) {
+    table-layout: fixed
+}
+
+:host ::ng-deep .markdown-content table:has(.lesson-exercise-frame) td {
+    padding: 7px;
+    background: #17141c
+}
+
+:host ::ng-deep .markdown-content .lesson-exercise-frame {
+    display: block;
+    width: 100%;
+    max-height: 340px;
+    object-fit: contain
+}
+
 :host ::ng-deep .markdown-content table {
     border-collapse: collapse;
     width: 100%;

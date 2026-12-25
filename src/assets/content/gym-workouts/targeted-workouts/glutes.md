@@ -2,14 +2,16 @@
 
 **Outcome:** Train hip extension with control.
 
-The glutes help extend the hip. A bridge, hinge, and squat all challenge them differently. In a bridge, keep feet planted and lift the hips without throwing the lower back into an exaggerated arch. Adjust foot position until the movement feels stable.
+**Glute Bridge - movement positions**
 
-## In practice
+| Position 1 | Position 2 |
+| --- | --- |
+| ![Glute Bridge, first position](assets/visuals/gym/open/glute-bridge/start.webp) | ![Glute Bridge, second position](assets/visuals/gym/open/glute-bridge/end.webp) |
 
-A bodyweight bridge can precede a loaded hinge. If a single-leg version makes the pelvis twist, return to two legs.
+**Dumbbell Romanian Deadlift - movement positions**
 
-## Try it
+| Position 1 | Position 2 |
+| --- | --- |
+| ![Dumbbell Romanian Deadlift, first position](assets/visuals/gym/open/dumbbell-romanian-deadlift/start.webp) | ![Dumbbell Romanian Deadlift, second position](assets/visuals/gym/open/dumbbell-romanian-deadlift/end.webp) |
 
-Perform three easy bridges and note whether both feet stay evenly planted.
-
-**Source:** [ACE Exercise Library](https://www.acefitness.org/resources/everyone/exercise-library/). Reviewed 25 December 2026.
+[Illustrations: Open Exercise Illustrations (CC0)](https://github.com/hitmanrepo/open-exercise-illustrations/tree/2786aefa4b36a08faeca8114e0d1eb0af3ef6732). Use the written form cues alongside the artwork.

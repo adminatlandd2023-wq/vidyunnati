@@ -2,6 +2,15 @@
 
 **Outcome:** Write the dependency list for a course service.
 
+## Flow at a glance
+
+```mermaid
+flowchart LR
+  A["Register interface and service"] --> B["Container constructs service"]
+  B --> C["Constructor receives dependency"]
+  C --> D["Use and test through interface"]
+```
+
 ## Core idea
 
 Dependency injection supplies collaborators to a class instead of constructing them inside it. This keeps responsibilities visible and lets tests replace an external service. Register a lifetime that matches the object's state: a singleton should not accidentally capture request-specific data. Keep simple value objects as ordinary values; they do not need container registration.

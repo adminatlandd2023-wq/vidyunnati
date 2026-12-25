@@ -2,14 +2,16 @@
 
 **Outcome:** Use the trunk to manage motion.
 
-Abdominal muscles flex and stabilize the trunk. Training them can include controlled spinal movement, resisting rotation, and keeping a steady position while arms or legs move. Endless crunch repetitions are not required for a useful core programme.
+**Dead Bug - movement positions**
 
-## In practice
+| Position 1 | Position 2 |
+| --- | --- |
+| ![Dead Bug, first position](assets/visuals/gym/open/dead-bug/start.webp) | ![Dead Bug, second position](assets/visuals/gym/open/dead-bug/end.webp) |
 
-A dead bug challenges trunk control while a carry challenges it during walking. Both can be scaled without adding weight.
+**Farmer's Walk - movement positions**
 
-## Try it
+| Position 1 | Position 2 |
+| --- | --- |
+| ![Farmer's Walk, first position](assets/visuals/gym/open/farmers-walk/start.webp) | ![Farmer's Walk, second position](assets/visuals/gym/open/farmers-walk/end.webp) |
 
-Pick one trunk exercise and explain what motion you are trying to control.
-
-**Source:** [ACE Exercise Library](https://www.acefitness.org/resources/everyone/exercise-library/). Reviewed 25 December 2026.
+[Illustrations: Open Exercise Illustrations (CC0)](https://github.com/hitmanrepo/open-exercise-illustrations/tree/2786aefa4b36a08faeca8114e0d1eb0af3ef6732). Use the written form cues alongside the artwork.

@@ -1,36 +1,27 @@
 # Squat, Hinge, Push and Pull
 
-Many strength exercises can be grouped into a few broad movement patterns. Learning those patterns helps a beginner understand a training programme without memorising a long list of unrelated exercises.
+**Box Squat - movement positions**
 
-## Squat
+| Position 1 | Position 2 |
+| --- | --- |
+| ![Box Squat, first position](assets/visuals/gym/open/box-squat/start.webp) | ![Box Squat, second position](assets/visuals/gym/open/box-squat/end.webp) |
 
-A squat pattern involves bending the hips and knees while maintaining a stable trunk and balanced foot pressure. A bodyweight box squat is one way to practise control and comfortable depth before adding load.
+**Dumbbell Romanian Deadlift - movement positions**
 
-## Hip hinge
+| Position 1 | Position 2 |
+| --- | --- |
+| ![Dumbbell Romanian Deadlift, first position](assets/visuals/gym/open/dumbbell-romanian-deadlift/start.webp) | ![Dumbbell Romanian Deadlift, second position](assets/visuals/gym/open/dumbbell-romanian-deadlift/end.webp) |
 
-A hinge pattern moves the hips backwards while the trunk inclines as a unit. The knees bend slightly, but the movement is led primarily by the hips. The pattern appears in exercises such as a Romanian deadlift.
+**Incline Push-Up - movement positions**
 
-## Push and pull
+| Position 1 | Position 2 |
+| --- | --- |
+| ![Incline Push-Up, first position](assets/visuals/gym/open/incline-push-up/start.webp) | ![Incline Push-Up, second position](assets/visuals/gym/open/incline-push-up/end.webp) |
 
-A push moves resistance away from the body; a pull brings resistance toward the body. Both patterns can be trained horizontally or vertically, depending on the exercise and equipment.
+**Seated Cable Row - movement positions**
 
-```mermaid
-flowchart TD
-  A[Strength session] --> B[Squat]
-  A --> C[Hip hinge]
-  A --> D[Push]
-  A --> E[Pull]
-```
+| Position 1 | Position 2 |
+| --- | --- |
+| ![Seated Cable Row, first position](assets/visuals/gym/open/seated-cable-row/start.webp) | ![Seated Cable Row, second position](assets/visuals/gym/open/seated-cable-row/end.webp) |
 
-## Choose appropriate variations
-
-Start with a version that allows controlled movement and stable technique. Adjust range of motion, load, and equipment to the learner rather than forcing everyone into the same exercise variation.
-
-> [!TIP]
-> Record the exercise variation and load, not only the exercise name. A controlled bodyweight squat and a heavily loaded barbell squat are not the same training demand.
-
-## Progress with consistency
-
-Repeat a movement long enough to learn it. Increase difficulty gradually when technique is stable and recovery is adequate. A qualified coach can help assess technique and choose appropriate variations.
-
-**Further reading:** [ACE exercise library](https://www.acefitness.org/resources/everyone/exercise-library/). Reviewed 25 December 2026.
+[Illustrations: Open Exercise Illustrations (CC0)](https://github.com/hitmanrepo/open-exercise-illustrations/tree/2786aefa4b36a08faeca8114e0d1eb0af3ef6732). Use the written form cues alongside the artwork.

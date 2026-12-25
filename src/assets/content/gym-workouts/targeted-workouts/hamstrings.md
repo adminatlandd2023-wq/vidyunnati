@@ -2,14 +2,16 @@
 
 **Outcome:** See two roles of the hamstrings.
 
-Hamstrings help extend the hip and bend the knee. A Romanian deadlift emphasizes the hinge role; a leg curl emphasizes knee flexion. Choose manageable variations and maintain a controlled return rather than chasing the heaviest load on a machine.
+**Dumbbell Romanian Deadlift - movement positions**
 
-## In practice
+| Position 1 | Position 2 |
+| --- | --- |
+| ![Dumbbell Romanian Deadlift, first position](assets/visuals/gym/open/dumbbell-romanian-deadlift/start.webp) | ![Dumbbell Romanian Deadlift, second position](assets/visuals/gym/open/dumbbell-romanian-deadlift/end.webp) |
 
-Pair a light hinge with a seated or lying leg curl if both fit your plan. Stop a hinge when you can no longer move at the hips comfortably.
+**Seated Leg Curl - movement positions**
 
-## Try it
+| Position 1 | Position 2 |
+| --- | --- |
+| ![Seated Leg Curl, first position](assets/visuals/gym/open/seated-leg-curl/start.webp) | ![Seated Leg Curl, second position](assets/visuals/gym/open/seated-leg-curl/end.webp) |
 
-Name one hip-hinge and one knee-curl option available at your gym.
-
-**Source:** [ACE Exercise Library](https://www.acefitness.org/resources/everyone/exercise-library/). Reviewed 25 December 2026.
+[Illustrations: Open Exercise Illustrations (CC0)](https://github.com/hitmanrepo/open-exercise-illustrations/tree/2786aefa4b36a08faeca8114e0d1eb0af3ef6732). Use the written form cues alongside the artwork.

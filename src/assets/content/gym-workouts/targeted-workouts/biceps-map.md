@@ -2,6 +2,14 @@
 
 **Outcome:** Connect elbow flexion to useful exercise choices.
 
+**Biceps Curl - movement positions**
+
+| Position 1 | Position 2 |
+| --- | --- |
+| ![Biceps Curl, first position](assets/visuals/gym/open/biceps-curl/start.webp) | ![Biceps Curl, second position](assets/visuals/gym/open/biceps-curl/end.webp) |
+
+[Illustrations: Open Exercise Illustrations (CC0)](https://github.com/hitmanrepo/open-exercise-illustrations/tree/2786aefa4b36a08faeca8114e0d1eb0af3ef6732). Use the written form cues alongside the artwork.
+
 The biceps help bend the elbow and rotate the forearm. Pulling exercises already involve the elbow flexors, so direct curls may be a small addition rather than the whole workout. Keep the shoulder quiet enough that the elbow does the intended work.
 
 ## In practice

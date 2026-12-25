@@ -2,6 +2,16 @@
 
 **Outcome:** Trace where control returns while the HTTP request is pending.
 
+## Flow at a glance
+
+```mermaid
+flowchart LR
+  A["Start async I/O"] --> B["Await Task"]
+  B --> C["Caller can continue"]
+  C --> D["I/O completes"]
+  D --> E["Resume method or report error"]
+```
+
 ## Core idea
 
 An async method returns a Task or Task<T>. `await` pauses the method until the operation completes without blocking a thread for ordinary I/O. Propagate asynchronous work through the call chain instead of calling `.Result` in application code. Async does not make CPU-heavy work faster; it helps when waiting for external operations.
