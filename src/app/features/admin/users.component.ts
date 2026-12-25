@@ -21,6 +21,8 @@ export class UsersComponent implements OnInit {
   readonly membershipRequests = signal<MembershipRequest[]>([]);
   readonly membershipError = signal('');
   readonly approvingEmail = signal('');
+  readonly rejectingEmail = signal('');
+  readonly accessBusyUid = signal('');
   readonly nextPageToken = signal<string | null>(null);
   readonly searchTerm = signal('');
   readonly roleFilter = signal('all');
@@ -59,6 +61,29 @@ export class UsersComponent implements OnInit {
       this.membershipRequests.update(items => items.map(item => item.email === request.email ? { ...item, status: 'approved' } : item));
     } catch { this.membershipError.set('The membership could not be approved. Please try again.'); }
     finally { this.approvingEmail.set(''); }
+  }
+
+  async rejectMembership(request: MembershipRequest): Promise<void> {
+    if (!window.confirm(`Reject the membership request from ${request.email}?`)) return;
+    this.rejectingEmail.set(request.email); this.membershipError.set('');
+    try {
+      await this.usersService.rejectMembership(request.email);
+      this.membershipRequests.update(items => items.map(item => item.email === request.email ? { ...item, status: 'rejected' } : item));
+    } catch { this.membershipError.set('The membership request could not be rejected. Please try again.'); }
+    finally { this.rejectingEmail.set(''); }
+  }
+
+  async setMembershipAccess(user: PlatformUser): Promise<void> {
+    const revoke = user.membershipStatus === 'approved';
+    const nextStatus = revoke ? 'revoked' : 'approved';
+    const action = revoke ? 'Revoke' : 'Restore';
+    if (!window.confirm(`${action} Vidyunnati access for ${this.displayName(user)}?`)) return;
+    this.accessBusyUid.set(user.uid); this.membershipError.set('');
+    try {
+      await this.usersService.setMembershipAccess(user.uid, nextStatus);
+      this.users.update(items => items.map(item => item.uid === user.uid ? { ...item, membershipStatus: nextStatus } : item));
+    } catch { this.membershipError.set(`Access could not be ${revoke ? 'revoked' : 'restored'}. Please try again.`); }
+    finally { this.accessBusyUid.set(''); }
   }
 
   private async loadMembershipRequests(): Promise<void> {

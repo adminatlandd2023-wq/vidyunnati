@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { getApp } from 'firebase/app';
 import { getFunctions, httpsCallable } from 'firebase/functions';
 
-export type MembershipStatus = 'approved' | 'pending' | 'not_requested';
+export type MembershipStatus = 'approved' | 'pending' | 'rejected' | 'revoked' | 'not_requested';
 export interface MembershipRequest { id: string; email: string; name?: string | null; status: MembershipStatus; requestedAt?: unknown; updatedAt?: unknown; }
 
 @Injectable({ providedIn: 'root' })

@@ -11,6 +11,7 @@ export interface PlatformUser {
   photoURL: string | null;
   phoneNumber: string | null;
   disabled: boolean;
+  membershipStatus: 'approved' | 'pending' | 'rejected' | 'revoked' | 'not_requested';
   role: 'Admin' | 'Advisor' | 'Learner';
   customClaims: Record<string, unknown>;
   tenantId: string | null;
@@ -54,4 +55,12 @@ export class AdminUsersService {
 
   async listMembershipRequests(): Promise<MembershipRequest[]> { return this.membership.listRequests(); }
   async approveMembership(email: string): Promise<void> { return this.membership.approve(email); }
+  async rejectMembership(email: string): Promise<void> {
+    const callable = httpsCallable<{ email: string }, { ok: boolean }>(getFunctions(getApp(), 'asia-south1'), 'rejectMembershipRequest');
+    await callable({ email });
+  }
+  async setMembershipAccess(uid: string, status: 'approved' | 'revoked'): Promise<void> {
+    const callable = httpsCallable<{ uid: string; status: string }, { ok: boolean }>(getFunctions(getApp(), 'asia-south1'), 'setMembershipAccess');
+    await callable({ uid, status });
+  }
 }

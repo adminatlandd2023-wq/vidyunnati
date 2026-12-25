@@ -23,8 +23,8 @@
     <div class="request-list" *ngIf="membershipRequests().length">
       <div class="request-row" *ngFor="let request of membershipRequests()">
         <div><strong>{{ request.name || 'Unnamed learner' }}</strong><span>{{ request.email }}</span></div>
-        <span class="status" [class.status--disabled]="request.status !== 'approved'">{{ request.status === 'approved' ? 'Approved' : 'Pending payment' }}</span>
-        <button type="button" class="secondary-button" *ngIf="request.status !== 'approved'" (click)="approveMembership(request)" [disabled]="approvingEmail() === request.email">{{ approvingEmail() === request.email ? 'Approving…' : 'Approve access' }}</button>
+        <span class="status" [class.status--disabled]="request.status !== 'approved'">{{ request.status === 'approved' ? 'Approved' : request.status === 'rejected' ? 'Rejected' : 'Pending payment' }}</span>
+        <div class="request-actions" *ngIf="request.status === 'pending'"><button type="button" class="secondary-button" (click)="approveMembership(request)" [disabled]="approvingEmail() === request.email || rejectingEmail() === request.email">{{ approvingEmail() === request.email ? 'Approving…' : 'Approve access' }}</button><button type="button" class="danger-button" (click)="rejectMembership(request)" [disabled]="approvingEmail() === request.email || rejectingEmail() === request.email">{{ rejectingEmail() === request.email ? 'Rejecting…' : 'Reject' }}</button></div>
       </div>
     </div>
   </section>
@@ -49,19 +49,20 @@
 
     <div class="table-scroll" *ngIf="visibleUsers().length">
       <table>
-        <thead><tr><th>User</th><th>Role</th><th>Account</th><th>Email</th><th>Created</th><th>Last sign-in</th><th></th></tr></thead>
+        <thead><tr><th>User</th><th>Role</th><th>Access</th><th>Account</th><th>Email</th><th>Created</th><th>Last sign-in</th><th></th></tr></thead>
         <tbody>
           <ng-container *ngFor="let user of visibleUsers()">
             <tr>
               <td><div class="user-cell"><span class="user-avatar">{{ initials(user) }}</span><div><strong>{{ displayName(user) }}</strong><small>{{ user.email || 'No email' }}</small></div></div></td>
               <td><span class="role-pill" [class.role-pill--admin]="user.role === 'Admin'">{{ user.role }}</span></td>
+              <td><span class="status" [class.status--disabled]="user.membershipStatus !== 'approved'">{{ user.membershipStatus === 'approved' ? 'Approved' : user.membershipStatus === 'revoked' ? 'Revoked' : 'Not approved' }}</span></td>
               <td><span class="status" [class.status--disabled]="user.disabled">{{ user.disabled ? 'Disabled' : 'Enabled' }}</span></td>
               <td>{{ user.emailVerified ? 'Verified' : 'Not verified' }}</td>
               <td>{{ formatDate(user.metadata.creationTime) }}</td>
               <td>{{ formatDate(user.metadata.lastSignInTime) }}</td>
-              <td><button type="button" class="details-button" (click)="toggleDetails(user.uid)" [attr.aria-expanded]="selectedUid() === user.uid">{{ selectedUid() === user.uid ? 'Hide details' : 'View details' }}</button></td>
+              <td><div class="user-actions"><button type="button" class="details-button" (click)="toggleDetails(user.uid)" [attr.aria-expanded]="selectedUid() === user.uid">{{ selectedUid() === user.uid ? 'Hide details' : 'View details' }}</button><button type="button" class="danger-button" *ngIf="user.role === 'Learner' && (user.membershipStatus === 'approved' || user.membershipStatus === 'revoked')" (click)="setMembershipAccess(user)" [disabled]="accessBusyUid() === user.uid">{{ accessBusyUid() === user.uid ? 'Saving…' : user.membershipStatus === 'approved' ? 'Revoke access' : 'Restore access' }}</button></div></td>
             </tr>
-            <tr class="details-row" *ngIf="selectedUid() === user.uid"><td colspan="7">
+            <tr class="details-row" *ngIf="selectedUid() === user.uid"><td colspan="8">
               <div class="details-panel">
                 <div class="details-title"><h3>{{ displayName(user) }}</h3><span>Firebase account details</span></div>
                 <div class="details-grid">

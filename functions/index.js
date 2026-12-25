@@ -59,8 +59,12 @@ export const listPlatformUsers = onCall(options, async request => {
     throw new HttpsError('invalid-argument', 'Invalid page token.');
 
   const page = await getAuth().listUsers(100, pageToken);
+  const users = await Promise.all(page.users.map(async user => ({
+    user,
+    membershipStatus: user.email ? (await membershipRef(user.email).get()).data()?.status || 'not_requested' : 'not_requested'
+  })));
   return {
-    users: page.users.map(user => ({
+    users: users.map(({ user, membershipStatus }) => ({
       uid: user.uid,
       email: user.email || null,
       emailVerified: user.emailVerified,
@@ -69,6 +73,7 @@ export const listPlatformUsers = onCall(options, async request => {
       phoneNumber: user.phoneNumber || null,
       disabled: user.disabled,
       role: admin(user.customClaims || {}) ? 'Admin' : user.customClaims?.role === 'Advisor' ? 'Advisor' : 'Learner',
+      membershipStatus,
       customClaims: user.customClaims || {},
       tenantId: user.tenantId || null,
       tokensValidAfterTime: user.tokensValidAfterTime || null,
@@ -170,6 +175,38 @@ export const approveMembershipRequest = onCall(options, async request => {
     email: requestedEmail, uid: account?.uid || null, status: 'approved', updatedAt: FieldValue.serverTimestamp()
   }, { merge: true });
   return { ok: true, status: 'approved' };
+});
+export const rejectMembershipRequest = onCall(options, async request => {
+  const caller = identity(request);
+  if (!admin(caller.token)) throw new HttpsError('permission-denied', 'Admin access required.');
+  const requestedEmail = email(request.data?.email);
+  if (!EMAIL_PATTERN.test(requestedEmail)) throw new HttpsError('invalid-argument', 'Enter a valid email address.');
+  const requestRef = db.doc('membershipRequests/' + key(requestedEmail));
+  const requested = await requestRef.get();
+  if (!requested.exists || requested.data()?.status !== 'pending')
+    throw new HttpsError('failed-precondition', 'A pending membership request was not found for this email.');
+  await requestRef.set({ status: 'rejected', rejectedBy: caller.uid, rejectedAt: FieldValue.serverTimestamp(), updatedAt: FieldValue.serverTimestamp() }, { merge: true });
+  return { ok: true, status: 'rejected' };
+});
+export const setMembershipAccess = onCall(options, async request => {
+  const caller = identity(request);
+  if (!admin(caller.token)) throw new HttpsError('permission-denied', 'Admin access required.');
+  const uid = field(request.data?.uid, 200);
+  const status = request.data?.status;
+  if (!['approved', 'revoked'].includes(status)) throw new HttpsError('invalid-argument', 'Invalid membership status.');
+  if (uid === caller.uid) throw new HttpsError('failed-precondition', 'You cannot change your own access.');
+  const account = await getAuth().getUser(uid).catch(() => null);
+  if (!account || !account.email || account.disabled) throw new HttpsError('not-found', 'Active account not found.');
+  await membershipRef(account.email).set({
+    email: account.email.toLowerCase(), uid, status, updatedAt: FieldValue.serverTimestamp(),
+    ...(status === 'approved' ? { approvedBy: caller.uid, approvedAt: FieldValue.serverTimestamp() } : { revokedBy: caller.uid, revokedAt: FieldValue.serverTimestamp() })
+  }, { merge: true });
+  if (status === 'approved') {
+    await db.doc('membershipRequests/' + key(account.email)).set({ email: account.email.toLowerCase(), uid, status: 'approved', updatedAt: FieldValue.serverTimestamp() }, { merge: true });
+  } else {
+    await getAuth().revokeRefreshTokens(uid);
+  }
+  return { ok: true, status };
 });
 export const startConversation = onCall(options, async request => {
   const caller = identity(request);
