@@ -24,6 +24,7 @@ export const routes: Routes = [
       { path: 'messages', loadComponent: () => import('./features/advisor-messaging/messaging.component').then(m => m.MessagingComponent) },
       { path: 'dashboard', loadComponent: () => import('./features/dashboard/dashboard.component').then((m) => m.DashboardComponent) },
       { path: 'catalogue', loadComponent: () => import('./features/courses/catalogue.component').then((m) => m.CatalogueComponent) },
+      { path: 'courses/:courseId/complete', loadComponent: () => import('./features/courses/course-complete.component').then((m) => m.CourseCompleteComponent) },
       { path: 'courses/:courseId', loadComponent: () => import('./features/courses/course-overview.component').then((m) => m.CourseOverviewComponent) },
       { path: 'courses/:courseId/:moduleId/:lessonId', loadComponent: () => import('./features/courses/lesson.component').then((m) => m.LessonComponent) },
       { path: 'admin/users', loadComponent: () => import('./features/admin/users.component').then((m) => m.UsersComponent), canActivate: [adminGuard] },

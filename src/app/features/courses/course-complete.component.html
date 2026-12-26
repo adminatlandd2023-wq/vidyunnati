@@ -1,0 +1,14 @@
+<main class="course-complete-page" *ngIf="course as completedCourse; else loadingState">
+  <section class="completion-card" aria-labelledby="completion-title">
+    <div class="completion-mark" aria-hidden="true">✓</div>
+    <p class="eyebrow">A MILESTONE WORTH CELEBRATING</p>
+    <h1 id="completion-title">You completed<br><span>{{ completedCourse.title }}.</span></h1>
+    <p class="completion-copy">Every lesson is complete. Take a moment to celebrate the work you put in, then revisit the course or choose what to learn next.</p>
+    <div class="completion-stat"><strong>100%</strong><span>COURSE COMPLETE</span></div>
+    <div class="completion-actions">
+      <a class="primary-action" [routerLink]="['/courses', completedCourse.id]">Review course <span aria-hidden="true">→</span></a>
+      <a class="secondary-action" routerLink="/catalogue">Back to catalogue</a>
+    </div>
+  </section>
+</main>
+<ng-template #loadingState><div class="completion-loading" *ngIf="loading">Preparing your course completion…</div></ng-template>

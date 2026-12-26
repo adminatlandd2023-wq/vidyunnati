@@ -1,7 +1,7 @@
 <main class="overview-page page-container" *ngIf="course as activeCourse; else loadingState">
   <nav class="breadcrumbs"><a routerLink="/dashboard">Dashboard</a><span>›</span><a routerLink="/catalogue">Courses</a><span>›</span><strong>{{ activeCourse.title }}</strong></nav>
   <header class="overview-header">
-    <div class="overview-copy"><p class="eyebrow">{{ activeCourse.eyebrow }}</p><h1>{{ activeCourse.title }}</h1><p class="overview-description">{{ activeCourse.description }}</p><div class="overview-actions"><button class="button button-primary" (click)="continueLearning()">Continue Learning <span>↗</span></button><span class="module-count">{{ activeCourse.modules.length }} MODULES <i>·</i> {{ progressValue.totalLessons }} LESSONS</span></div></div>
+    <div class="overview-copy"><p class="eyebrow">{{ activeCourse.eyebrow }}</p><h1>{{ activeCourse.title }}</h1><p class="overview-description">{{ activeCourse.description }}</p><div class="overview-actions"><button class="button button-primary" (click)="continueLearning()">{{ isCourseComplete ? 'Review course' : 'Continue Learning' }} <span>↗</span></button><span class="module-count">{{ activeCourse.modules.length }} MODULES <i>·</i> {{ progressValue.totalLessons }} LESSONS</span></div></div>
     <div class="overview-progress"><div class="progress-circle" [style.--progress]="progressValue.percentage + '%'" ><div><strong>{{ progressValue.percentage }}%</strong><span>COMPLETE</span></div></div><div class="progress-stat"><strong>{{ progressValue.completedLessons }} / {{ progressValue.totalLessons }}</strong><span>Lessons completed</span></div></div>
   </header>
   <section class="modules-section">

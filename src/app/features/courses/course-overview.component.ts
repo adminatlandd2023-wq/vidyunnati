@@ -40,6 +40,10 @@ export class CourseOverviewComponent implements OnInit {
   toggleModule(moduleId: string): void { this.expandedModules.has(moduleId) ? this.expandedModules.delete(moduleId) : this.expandedModules.add(moduleId); }
   isComplete(lesson: Lesson): boolean { return this.progress.isLessonComplete(this.auth.currentUser()?.username ?? '', this.course?.id ?? '', lesson.id); }
 
+  get isCourseComplete(): boolean {
+    return this.progressValue.totalLessons > 0 && this.progressValue.completedLessons === this.progressValue.totalLessons;
+  }
+
   continueLearning(): void {
     if (!this.course) return;
     const username = this.auth.currentUser()?.username ?? '';

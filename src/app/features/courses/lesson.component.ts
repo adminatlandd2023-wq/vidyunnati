@@ -205,7 +205,26 @@ export class LessonComponent implements OnInit, OnDestroy {
     const username = this.auth.currentUser()?.username ?? '';
     this.progress.markLessonComplete(username, this.course.id, this.lesson.id);
     this.isAlreadyComplete = true;
+    const courseProgress = this.progress.getCourseProgress(username, this.course);
+    if (courseProgress.totalLessons > 0 && courseProgress.completedLessons === courseProgress.totalLessons) {
+      void this.router.navigate(['/courses', this.course.id, 'complete']);
+      return;
+    }
+    if (this.next) {
+      this.goTo(this.next);
+      return;
+    }
     this.completeMessage = true;
+  }
+
+  isCourseComplete(): boolean {
+    if (!this.course) return false;
+    const progress = this.progress.getCourseProgress(this.auth.currentUser()?.username ?? '', this.course);
+    return progress.totalLessons > 0 && progress.completedLessons === progress.totalLessons;
+  }
+
+  viewCourseCompletion(): void {
+    if (this.course && this.isCourseComplete()) void this.router.navigate(['/courses', this.course.id, 'complete']);
   }
 
   goTo(pointer?: LessonPointer): void {
