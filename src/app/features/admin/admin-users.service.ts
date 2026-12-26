@@ -4,6 +4,7 @@ import { getFunctions, httpsCallable } from 'firebase/functions';
 import { MembershipRequest, MembershipService } from '../../core/services/membership.service';
 
 export interface PlatformUser {
+  hasAuthAccount: boolean;
   uid: string;
   email: string | null;
   emailVerified: boolean;
@@ -39,6 +40,7 @@ export interface PlatformUser {
 }
 
 export interface PlatformUsersPage {
+  requests: MembershipRequest[];
   users: PlatformUser[];
   nextPageToken: string | null;
 }
@@ -59,8 +61,8 @@ export class AdminUsersService {
     const callable = httpsCallable<{ email: string }, { ok: boolean }>(getFunctions(getApp(), 'asia-south1'), 'rejectMembershipRequest');
     await callable({ email });
   }
-  async setMembershipAccess(uid: string, status: 'approved' | 'revoked'): Promise<void> {
-    const callable = httpsCallable<{ uid: string; status: string }, { ok: boolean }>(getFunctions(getApp(), 'asia-south1'), 'setMembershipAccess');
-    await callable({ uid, status });
+  async setMembershipAccess(email: string, status: 'approved' | 'revoked'): Promise<void> {
+    const callable = httpsCallable<{ email: string; status: string }, { ok: boolean }>(getFunctions(getApp(), 'asia-south1'), 'setMembershipAccess');
+    await callable({ email, status });
   }
 }

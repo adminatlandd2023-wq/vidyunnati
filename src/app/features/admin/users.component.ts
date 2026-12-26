@@ -29,7 +29,7 @@ export class UsersComponent implements OnInit {
   readonly statusFilter = signal('all');
   readonly selectedUid = signal<string | null>(null);
 
-  readonly directoryUsers = computed(() => this.users().filter(user => !['pending', 'rejected'].includes(user.membershipStatus)));
+  readonly directoryUsers = computed(() => this.users().filter(user => user.role !== 'Learner' || user.membershipStatus === 'approved'));
 
   readonly visibleUsers = computed(() => {
     const search = this.searchTerm().trim().toLocaleLowerCase();
@@ -51,16 +51,17 @@ export class UsersComponent implements OnInit {
     this.selectedUid.set(null);
     this.nextPageToken.set(null);
     this.error.set('');
+    this.membershipError.set('');
+    this.membershipRequests.set([]);
     this.loading.set(true);
     void this.loadPage(undefined, generation);
-    void this.loadMembershipRequests();
   }
 
   async approveMembership(request: MembershipRequest): Promise<void> {
     this.approvingEmail.set(request.email); this.membershipError.set('');
     try {
       await this.usersService.approveMembership(request.email);
-      this.membershipRequests.update(items => items.map(item => item.email === request.email ? { ...item, status: 'approved' } : item));
+      this.refresh();
     } catch { this.membershipError.set('The membership could not be approved. Please try again.'); }
     finally { this.approvingEmail.set(''); }
   }
@@ -70,7 +71,7 @@ export class UsersComponent implements OnInit {
     this.rejectingEmail.set(request.email); this.membershipError.set('');
     try {
       await this.usersService.rejectMembership(request.email);
-      this.membershipRequests.update(items => items.map(item => item.email === request.email ? { ...item, status: 'rejected' } : item));
+      this.refresh();
     } catch { this.membershipError.set('The membership request could not be rejected. Please try again.'); }
     finally { this.rejectingEmail.set(''); }
   }
@@ -82,15 +83,14 @@ export class UsersComponent implements OnInit {
     if (!window.confirm(`${action} Vidyunnati access for ${this.displayName(user)}?`)) return;
     this.accessBusyUid.set(user.uid); this.membershipError.set('');
     try {
-      await this.usersService.setMembershipAccess(user.uid, nextStatus);
-      this.users.update(items => items.map(item => item.uid === user.uid ? { ...item, membershipStatus: nextStatus, disabled: nextStatus === 'approved' ? false : item.disabled } : item));
+      await this.usersService.setMembershipAccess(user.email!, nextStatus);
+      this.refresh();
     } catch { this.membershipError.set(`Access could not be ${revoke ? 'revoked' : 'restored'}. Please try again.`); }
     finally { this.accessBusyUid.set(''); }
   }
 
-  private async loadMembershipRequests(): Promise<void> {
-    try { this.membershipRequests.set(await this.usersService.listMembershipRequests()); }
-    catch { this.membershipError.set('Membership requests could not be loaded.'); }
+  requestStatusLabel(status: string): string {
+    return ({ pending: 'Pending payment', revoked: 'Revoked', rejected: 'Rejected', needs_review: 'Needs review' } as Record<string, string>)[status] || 'Needs review';
   }
 
   loadMore(): void {
@@ -122,6 +122,7 @@ export class UsersComponent implements OnInit {
       const page = await this.usersService.list(pageToken);
       if (generation !== this.generation) return;
       this.users.update(users => [...users, ...page.users]);
+      this.membershipRequests.set(page.requests);
       this.nextPageToken.set(page.nextPageToken);
       this.error.set('');
     } catch (error: unknown) {
@@ -130,6 +131,7 @@ export class UsersComponent implements OnInit {
       this.error.set(code.includes('permission-denied')
         ? 'Your Admin access could not be verified. Sign out and sign in again if your role was just changed.'
         : 'User accounts could not be loaded. Check your connection and try again.');
+      this.membershipError.set(this.error());
     } finally {
       if (generation === this.generation) {
         this.loading.set(false);

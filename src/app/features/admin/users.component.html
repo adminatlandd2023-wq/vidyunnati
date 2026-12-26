@@ -3,7 +3,7 @@
     <div>
       <p class="eyebrow">ADMINISTRATION</p>
       <h1>Platform <span>users.</span></h1>
-      <p>Firebase Authentication accounts registered with Vidyunnati.</p>
+      <p>Manage membership requests and approved accounts.</p>
     </div>
     <div class="heading-actions">
       <span class="user-count"><strong>{{ users().length }}</strong> accounts loaded</span>
@@ -16,20 +16,21 @@
     <p>The platform does not currently store course enrollments or learning progress on the server. Lesson progress is kept in each learner’s browser, so it cannot be shown here.</p>
   </section>
 
-  <section class="users-directory membership-requests" aria-label="Membership access requests">
+  <section class="users-directory membership-requests" aria-label="Membership access requests" [attr.aria-busy]="loading()">
     <div class="directory-tools"><div><h2>Membership requests</h2><p>Approve access only after payment is confirmed outside this website.</p></div></div>
     <div class="feedback feedback--error" *ngIf="membershipError()" role="alert">{{ membershipError() }}</div>
-    <div class="feedback" *ngIf="!membershipRequests().length">No membership requests yet.</div>
+    <div class="feedback grid-loading" *ngIf="loading()" role="status"><span class="grid-spinner" aria-hidden="true"></span>Loading membership requests…</div>
+    <div class="feedback" *ngIf="!loading() && !membershipError() && !membershipRequests().length">No membership requests awaiting review.</div>
     <div class="request-list" *ngIf="membershipRequests().length">
       <div class="request-row" *ngFor="let request of membershipRequests()">
         <div><strong>{{ request.name || 'Unnamed learner' }}</strong><span>{{ request.email }}</span></div>
-        <span class="status" [class.status--disabled]="request.status !== 'approved'">{{ request.status === 'approved' ? 'Approved' : request.status === 'rejected' ? 'Rejected' : 'Pending payment' }}</span>
-        <div class="request-actions" *ngIf="request.status === 'pending'"><button type="button" class="secondary-button" (click)="approveMembership(request)" [disabled]="approvingEmail() === request.email || rejectingEmail() === request.email">{{ approvingEmail() === request.email ? 'Approving…' : 'Approve access' }}</button><button type="button" class="danger-button" (click)="rejectMembership(request)" [disabled]="approvingEmail() === request.email || rejectingEmail() === request.email">{{ rejectingEmail() === request.email ? 'Rejecting…' : 'Reject' }}</button></div>
+        <span class="status" [class.status--disabled]="request.status !== 'approved'">{{ requestStatusLabel(request.status) }}</span>
+        <div class="request-actions" *ngIf="request.email"><button type="button" class="secondary-button" (click)="approveMembership(request)" [disabled]="approvingEmail() === request.email || rejectingEmail() === request.email">{{ approvingEmail() === request.email ? 'Approving…' : request.status === 'revoked' ? 'Restore access' : request.status === 'rejected' ? 'Reconsider & approve' : 'Approve access' }}</button><button type="button" class="danger-button" *ngIf="request.status !== 'rejected'" (click)="rejectMembership(request)" [disabled]="approvingEmail() === request.email || rejectingEmail() === request.email">{{ rejectingEmail() === request.email ? 'Rejecting…' : 'Reject' }}</button></div>
       </div>
     </div>
   </section>
 
-  <section class="users-directory" aria-label="User directory">
+  <section class="users-directory" aria-label="User directory" [attr.aria-busy]="loading()">
     <div class="directory-tools">
       <div>
         <h2>Account directory</h2>
@@ -42,9 +43,9 @@
       </div>
     </div>
 
-    <div class="feedback" *ngIf="loading()">Loading user accounts…</div>
+    <div class="feedback grid-loading" *ngIf="loading()" role="status"><span class="grid-spinner" aria-hidden="true"></span>Loading accounts…</div>
     <div class="feedback feedback--error" *ngIf="error()" role="alert">{{ error() }} <button type="button" (click)="nextPageToken() ? loadMore() : refresh()">Try again</button></div>
-    <div class="feedback" *ngIf="!loading() && !error() && !users().length">No Firebase accounts were found.</div>
+    <div class="feedback" *ngIf="!loading() && !error() && !users().length">No approved accounts were found.</div>
     <div class="feedback" *ngIf="!loading() && directoryUsers().length && !visibleUsers().length">No registered accounts match these filters.</div>
 
     <div class="table-scroll" *ngIf="visibleUsers().length">
@@ -55,8 +56,8 @@
             <tr>
               <td><div class="user-cell"><span class="user-avatar">{{ initials(user) }}</span><div><strong>{{ displayName(user) }}</strong><small>{{ user.email || 'No email' }}</small></div></div></td>
               <td><span class="role-pill" [class.role-pill--admin]="user.role === 'Admin'">{{ user.role }}</span></td>
-              <td><span class="status" [class.status--disabled]="user.membershipStatus !== 'approved'">{{ user.membershipStatus === 'approved' ? 'Approved' : user.membershipStatus === 'revoked' ? 'Revoked' : user.membershipStatus === 'rejected' ? 'Rejected' : 'Not approved' }}</span></td>
-              <td><span class="status" [class.status--disabled]="user.disabled">{{ user.disabled ? 'Disabled' : 'Enabled' }}</span></td>
+              <td><span class="status" [class.status--disabled]="user.membershipStatus !== 'approved'">{{ user.role !== 'Learner' ? 'Role-based access' : 'Approved' }}</span></td>
+              <td><span class="status" [class.status--disabled]="user.disabled">{{ !user.hasAuthAccount ? 'Awaiting first sign-in' : user.disabled ? 'Disabled' : 'Enabled' }}</span></td>
               <td>{{ user.emailVerified ? 'Verified' : 'Not verified' }}</td>
               <td>{{ formatDate(user.metadata.creationTime) }}</td>
               <td>{{ formatDate(user.metadata.lastSignInTime) }}</td>
@@ -67,7 +68,7 @@
                 <div class="details-title"><h3>{{ displayName(user) }}</h3><span>Firebase account details</span></div>
                 <div class="details-grid">
                   <section><h4>Profile</h4><dl>
-                    <div><dt>User ID</dt><dd class="breakable">{{ user.uid }}</dd></div>
+                    <div><dt>User ID</dt><dd class="breakable">{{ user.hasAuthAccount ? user.uid : 'Created on first sign-in' }}</dd></div>
                     <div><dt>Display name</dt><dd>{{ user.displayName || 'Not set' }}</dd></div>
                     <div><dt>Email</dt><dd class="breakable">{{ user.email || 'Not set' }}</dd></div>
                     <div><dt>Phone</dt><dd>{{ user.phoneNumber || 'Not set' }}</dd></div>

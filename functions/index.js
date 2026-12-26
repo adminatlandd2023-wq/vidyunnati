@@ -7,6 +7,7 @@ import { onDocumentCreated } from 'firebase-functions/v2/firestore';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { EMAIL_PATTERN, EMAIL_REQUEST_LIMIT, IP_REQUEST_LIMIT, nextWindow } from './membership-policy.js';
+import { buildDirectory, membershipState } from './membership-directory.js';
 initializeApp();
 const db = getFirestore();
 const courses = JSON.parse(readFileSync(new URL('./courses.json', import.meta.url), 'utf8').replace(/^\uFEFF/, ''));
@@ -54,27 +55,12 @@ export const listPlatformUsers = onCall(options, async request => {
   if (!currentAccount || currentAccount.disabled || !admin(currentAccount.customClaims || {}))
     throw new HttpsError('permission-denied', 'Admin access required.');
 
-  const pageToken = request.data?.pageToken;
-  if (pageToken !== undefined && (typeof pageToken !== 'string' || !pageToken || pageToken.length > 2048))
-    throw new HttpsError('invalid-argument', 'Invalid page token.');
-
-  const page = await getAuth().listUsers(100, pageToken);
-  const users = await Promise.all(page.users.map(async user => {
-    if (!user.email) return { user, membershipStatus: 'not_requested' };
-    const [membership, request] = await Promise.all([
-      membershipRef(user.email).get(),
-      db.doc('membershipRequests/' + key(user.email.toLowerCase())).get()
-    ]);
-    const membershipStatus = membership.data()?.status;
-    const requestStatus = request.data()?.status;
-    const combinedStatus = membershipStatus === 'revoked' ? 'revoked'
-      : requestStatus === 'pending' || requestStatus === 'rejected' ? requestStatus
-        : membershipStatus === 'approved' || requestStatus === 'approved' ? 'approved'
-          : membershipStatus || 'not_requested';
-    return { user, membershipStatus: combinedStatus };
-  }));
+  const directory = await loadDirectory();
+  const users = directory.users;
   return {
-    users: users.map(({ user, membershipStatus }) => ({
+    requests: directory.requests,
+    users: users.map(({ user, membershipStatus, hasAuthAccount }) => ({
+      hasAuthAccount,
       uid: user.uid,
       email: user.email || null,
       emailVerified: user.emailVerified,
@@ -108,7 +94,7 @@ export const listPlatformUsers = onCall(options, async request => {
         phoneNumber: factor.phoneNumber || null
       }))
     })),
-    nextPageToken: page.pageToken || null
+    nextPageToken: null
   };
 });
 export const requestMembershipAccess = onCall(options, async request => {
@@ -158,67 +144,75 @@ export const getMembershipStatus = onCall(options, async request => {
   if (account.disabled) return { status: 'revoked', email: account.email || null };
   const requestedEmail = account.email?.toLowerCase();
   if (!requestedEmail) return { status: 'not_requested', email: null };
-  const snapshot = await membershipRef(requestedEmail).get();
-  return { status: snapshot.data()?.status || 'not_requested', email: requestedEmail };
+  const [snapshot, application] = await Promise.all([membershipRef(requestedEmail).get(), db.doc('membershipRequests/' + key(requestedEmail)).get()]);
+  return { status: membershipState(snapshot.data(), application.data()), email: requestedEmail };
 });
+async function requireCurrentAdmin(request) {
+  const caller = identity(request);
+  const account = await getAuth().getUser(caller.uid);
+  if (account.disabled || !admin(account.customClaims || {}))
+    throw new HttpsError('permission-denied', 'Admin access required.');
+  return caller;
+}
+async function loadDirectory() {
+  const accounts = [];
+  let pageToken;
+  do {
+    const page = await getAuth().listUsers(1000, pageToken);
+    accounts.push(...page.users);
+    pageToken = page.pageToken;
+  } while (pageToken);
+  const [memberships, requests] = await Promise.all([
+    db.collection('memberships').get(), db.collection('membershipRequests').get()
+  ]);
+  return buildDirectory(accounts, memberships.docs.map(d => d.data()), requests.docs.map(d => d.data()));
+}
 export const listMembershipRequests = onCall(options, async request => {
-  const caller = identity(request);
-  if (!admin(caller.token)) throw new HttpsError('permission-denied', 'Admin access required.');
-  const snapshot = await db.collection('membershipRequests').orderBy('updatedAt', 'desc').limit(100).get();
-  return { requests: snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() })) };
+  await requireCurrentAdmin(request);
+  return { requests: (await loadDirectory()).requests };
 });
-export const approveMembershipRequest = onCall(options, async request => {
-  const caller = identity(request);
-  if (!admin(caller.token)) throw new HttpsError('permission-denied', 'Admin access required.');
-  const requestedEmail = email(request.data?.email);
-  if (!EMAIL_PATTERN.test(requestedEmail))
-    throw new HttpsError('invalid-argument', 'Enter a valid email address.');
-  const requestRef = db.doc('membershipRequests/' + key(requestedEmail));
-  const requested = await requestRef.get();
-  if (!requested.exists || requested.data()?.status !== 'pending')
-    throw new HttpsError('failed-precondition', 'A pending membership request was not found for this email.');
-  const account = await getAuth().getUserByEmail(requestedEmail).catch(() => null);
-  await membershipRef(requestedEmail).set({
-    email: requestedEmail, uid: account?.uid || null, status: 'approved',
-    approvedBy: caller.uid, approvedAt: FieldValue.serverTimestamp(), updatedAt: FieldValue.serverTimestamp()
-  }, { merge: true });
-  await db.doc('membershipRequests/' + key(requestedEmail)).set({
-    email: requestedEmail, uid: account?.uid || null, status: 'approved', updatedAt: FieldValue.serverTimestamp()
-  }, { merge: true });
-  return { ok: true, status: 'approved' };
-});
-export const rejectMembershipRequest = onCall(options, async request => {
-  const caller = identity(request);
-  if (!admin(caller.token)) throw new HttpsError('permission-denied', 'Admin access required.');
+async function changeMembership(request, status) {
+  const caller = await requireCurrentAdmin(request);
   const requestedEmail = email(request.data?.email);
   if (!EMAIL_PATTERN.test(requestedEmail)) throw new HttpsError('invalid-argument', 'Enter a valid email address.');
+  let account;
+  try { account = await getAuth().getUserByEmail(requestedEmail); }
+  catch (error) { if (error.code !== 'auth/user-not-found') throw error; }
+  if (account && (account.uid === caller.uid || admin(account.customClaims || {}) || account.customClaims?.role === 'Advisor'))
+    throw new HttpsError('failed-precondition', 'Staff access is managed through account roles.');
+  const memberRef = membershipRef(requestedEmail);
   const requestRef = db.doc('membershipRequests/' + key(requestedEmail));
-  const requested = await requestRef.get();
-  if (!requested.exists || requested.data()?.status !== 'pending')
-    throw new HttpsError('failed-precondition', 'A pending membership request was not found for this email.');
-  await requestRef.set({ status: 'rejected', rejectedBy: caller.uid, rejectedAt: FieldValue.serverTimestamp(), updatedAt: FieldValue.serverTimestamp() }, { merge: true });
-  return { ok: true, status: 'rejected' };
-});
+  await db.runTransaction(async tx => {
+    const [member, application] = await Promise.all([tx.get(memberRef), tx.get(requestRef)]);
+    if (!member.exists && !application.exists && !account)
+      throw new HttpsError('not-found', 'No account or access request exists for this email.');
+    const current = membershipState(member.data(), application.data());
+    if (status === 'revoked' && current !== 'approved')
+      throw new HttpsError('failed-precondition', 'Only approved access can be revoked.');
+    if (status === 'rejected' && current === 'approved')
+      throw new HttpsError('failed-precondition', 'Revoke approved access before rejecting.');
+    const data = { email: requestedEmail, uid: account?.uid || null, status,
+      name: account?.displayName || application.data()?.name || member.data()?.name || requestedEmail,
+      updatedBy: caller.uid, updatedAt: FieldValue.serverTimestamp() };
+    tx.set(memberRef, data, { merge: true });
+    tx.set(requestRef, data, { merge: true });
+  });
+  if (account && status === 'approved' && account.disabled) await getAuth().updateUser(account.uid, { disabled: false });
+  if (account && status === 'revoked') await getAuth().revokeRefreshTokens(account.uid);
+  return { ok: true, status };
+}
+export const approveMembershipRequest = onCall(options, request => changeMembership(request, 'approved'));
+export const rejectMembershipRequest = onCall(options, request => changeMembership(request, 'rejected'));
 export const setMembershipAccess = onCall(options, async request => {
-  const caller = identity(request);
-  if (!admin(caller.token)) throw new HttpsError('permission-denied', 'Admin access required.');
-  const uid = field(request.data?.uid, 200);
   const status = request.data?.status;
   if (!['approved', 'revoked'].includes(status)) throw new HttpsError('invalid-argument', 'Invalid membership status.');
-  if (uid === caller.uid) throw new HttpsError('failed-precondition', 'You cannot change your own access.');
-  const account = await getAuth().getUser(uid).catch(() => null);
-  if (!account || !account.email) throw new HttpsError('not-found', 'Account not found.');
-  await membershipRef(account.email).set({
-    email: account.email.toLowerCase(), uid, status, updatedAt: FieldValue.serverTimestamp(),
-    ...(status === 'approved' ? { approvedBy: caller.uid, approvedAt: FieldValue.serverTimestamp() } : { revokedBy: caller.uid, revokedAt: FieldValue.serverTimestamp() })
-  }, { merge: true });
-  if (status === 'approved') {
-    if (account.disabled) await getAuth().updateUser(uid, { disabled: false });
-    await db.doc('membershipRequests/' + key(account.email)).set({ email: account.email.toLowerCase(), uid, status: 'approved', updatedAt: FieldValue.serverTimestamp() }, { merge: true });
-  } else {
-    await getAuth().revokeRefreshTokens(uid);
+  // Accept older deployed clients while the new frontend rolls out.
+  if (!request.data?.email && request.data?.uid) {
+    await requireCurrentAdmin(request);
+    const account = await getAuth().getUser(field(request.data.uid));
+    request.data.email = account.email;
   }
-  return { ok: true, status };
+  return changeMembership(request, status);
 });
 export const startConversation = onCall(options, async request => {
   const caller = identity(request);
