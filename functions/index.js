@@ -59,10 +59,20 @@ export const listPlatformUsers = onCall(options, async request => {
     throw new HttpsError('invalid-argument', 'Invalid page token.');
 
   const page = await getAuth().listUsers(100, pageToken);
-  const users = await Promise.all(page.users.map(async user => ({
-    user,
-    membershipStatus: user.email ? (await membershipRef(user.email).get()).data()?.status || 'not_requested' : 'not_requested'
-  })));
+  const users = await Promise.all(page.users.map(async user => {
+    if (!user.email) return { user, membershipStatus: 'not_requested' };
+    const [membership, request] = await Promise.all([
+      membershipRef(user.email).get(),
+      db.doc('membershipRequests/' + key(user.email.toLowerCase())).get()
+    ]);
+    const membershipStatus = membership.data()?.status;
+    const requestStatus = request.data()?.status;
+    const combinedStatus = membershipStatus === 'revoked' ? 'revoked'
+      : requestStatus === 'pending' || requestStatus === 'rejected' ? requestStatus
+        : membershipStatus === 'approved' || requestStatus === 'approved' ? 'approved'
+          : membershipStatus || 'not_requested';
+    return { user, membershipStatus: combinedStatus };
+  }));
   return {
     users: users.map(({ user, membershipStatus }) => ({
       uid: user.uid,

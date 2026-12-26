@@ -33,7 +33,7 @@
     <div class="directory-tools">
       <div>
         <h2>Account directory</h2>
-        <p>Search and filter the {{ users().length }} accounts loaded so far.</p>
+        <p>Search and filter {{ directoryUsers().length }} registered accounts.</p>
       </div>
       <div class="filters">
         <label class="search-label"><span class="visually-hidden">Search loaded users</span><input type="search" placeholder="Name, email, phone or UID" [value]="searchTerm()" (input)="searchTerm.set($any($event.target).value)" /></label>
@@ -45,7 +45,7 @@
     <div class="feedback" *ngIf="loading()">Loading user accounts…</div>
     <div class="feedback feedback--error" *ngIf="error()" role="alert">{{ error() }} <button type="button" (click)="nextPageToken() ? loadMore() : refresh()">Try again</button></div>
     <div class="feedback" *ngIf="!loading() && !error() && !users().length">No Firebase accounts were found.</div>
-    <div class="feedback" *ngIf="!loading() && users().length && !visibleUsers().length">No loaded accounts match these filters.</div>
+    <div class="feedback" *ngIf="!loading() && directoryUsers().length && !visibleUsers().length">No registered accounts match these filters.</div>
 
     <div class="table-scroll" *ngIf="visibleUsers().length">
       <table>
@@ -55,12 +55,12 @@
             <tr>
               <td><div class="user-cell"><span class="user-avatar">{{ initials(user) }}</span><div><strong>{{ displayName(user) }}</strong><small>{{ user.email || 'No email' }}</small></div></div></td>
               <td><span class="role-pill" [class.role-pill--admin]="user.role === 'Admin'">{{ user.role }}</span></td>
-              <td><span class="status" [class.status--disabled]="user.membershipStatus !== 'approved'">{{ user.membershipStatus === 'approved' ? 'Approved' : user.membershipStatus === 'revoked' ? 'Revoked' : 'Not approved' }}</span></td>
+              <td><span class="status" [class.status--disabled]="user.membershipStatus !== 'approved'">{{ user.membershipStatus === 'approved' ? 'Approved' : user.membershipStatus === 'revoked' ? 'Revoked' : user.membershipStatus === 'rejected' ? 'Rejected' : 'Not approved' }}</span></td>
               <td><span class="status" [class.status--disabled]="user.disabled">{{ user.disabled ? 'Disabled' : 'Enabled' }}</span></td>
               <td>{{ user.emailVerified ? 'Verified' : 'Not verified' }}</td>
               <td>{{ formatDate(user.metadata.creationTime) }}</td>
               <td>{{ formatDate(user.metadata.lastSignInTime) }}</td>
-              <td><div class="user-actions"><button type="button" class="details-button" (click)="toggleDetails(user.uid)" [attr.aria-expanded]="selectedUid() === user.uid">{{ selectedUid() === user.uid ? 'Hide details' : 'View details' }}</button><button type="button" class="danger-button" *ngIf="user.role === 'Learner'" (click)="setMembershipAccess(user)" [disabled]="accessBusyUid() === user.uid">{{ accessBusyUid() === user.uid ? 'Saving…' : user.membershipStatus === 'approved' ? 'Revoke access' : 'Restore access' }}</button></div></td>
+              <td><div class="user-actions"><button type="button" class="details-button" (click)="toggleDetails(user.uid)" [attr.aria-expanded]="selectedUid() === user.uid">{{ selectedUid() === user.uid ? 'Hide details' : 'View details' }}</button><button type="button" class="danger-button" *ngIf="user.role === 'Learner' && (user.membershipStatus === 'approved' || user.membershipStatus === 'revoked' || user.disabled)" (click)="setMembershipAccess(user)" [disabled]="accessBusyUid() === user.uid">{{ accessBusyUid() === user.uid ? 'Saving…' : user.membershipStatus === 'approved' && !user.disabled ? 'Revoke access' : 'Restore access' }}</button></div></td>
             </tr>
             <tr class="details-row" *ngIf="selectedUid() === user.uid"><td colspan="8">
               <div class="details-panel">
@@ -110,6 +110,6 @@
         </tbody>
       </table>
     </div>
-    <div class="directory-footer" *ngIf="users().length"><span>Showing {{ visibleUsers().length }} of {{ users().length }} loaded accounts</span><button type="button" class="secondary-button" *ngIf="nextPageToken()" (click)="loadMore()" [disabled]="loadingMore()">{{ loadingMore() ? 'Loading…' : 'Load more users' }}</button></div>
+    <div class="directory-footer" *ngIf="users().length || nextPageToken()"><span>Showing {{ visibleUsers().length }} of {{ directoryUsers().length }} registered accounts</span><button type="button" class="secondary-button" *ngIf="nextPageToken()" (click)="loadMore()" [disabled]="loadingMore()">{{ loadingMore() ? 'Loading…' : 'Load more users' }}</button></div>
   </section>
 </main>

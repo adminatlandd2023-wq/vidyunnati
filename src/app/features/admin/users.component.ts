@@ -29,9 +29,11 @@ export class UsersComponent implements OnInit {
   readonly statusFilter = signal('all');
   readonly selectedUid = signal<string | null>(null);
 
+  readonly directoryUsers = computed(() => this.users().filter(user => !['pending', 'rejected'].includes(user.membershipStatus)));
+
   readonly visibleUsers = computed(() => {
     const search = this.searchTerm().trim().toLocaleLowerCase();
-    return this.users()
+    return this.directoryUsers()
       .filter(user => this.roleFilter() === 'all' || user.role === this.roleFilter())
       .filter(user => this.statusFilter() === 'all' || (this.statusFilter() === 'disabled') === user.disabled)
       .filter(user => !search || [user.uid, user.email, user.displayName, user.phoneNumber,
