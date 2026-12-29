@@ -20,8 +20,22 @@ export class CatalogueComponent implements OnInit {
   private readonly courseService = inject(CourseService);
   private readonly progress = inject(ProgressService);
   courses: Course[] = [];
+  loading = true;
+  error = '';
 
-  ngOnInit(): void { this.courseService.getCourses().subscribe((courses) => this.courses = courses); }
+  ngOnInit(): void { this.loadCourses(); }
+  loadCourses(retryRequest = false): void {
+    this.loading = true;
+    this.error = '';
+    this.courses = [];
+    (retryRequest ? this.courseService.reload() : this.courseService.getCourses()).subscribe({
+      next: courses => { this.courses = courses; this.loading = false; },
+      error: () => {
+        this.loading = false;
+        this.error = 'The catalogue could not be loaded. Check your connection and try again.';
+      }
+    });
+  }
   coursesFor(categoryId: string): Course[] { return this.courses.filter((course) => course.categoryId === categoryId); }
   progressFor(course: Course): CourseProgress { return this.progress.getCourseProgress(this.auth.currentUser()?.username ?? '', course); }
 }
