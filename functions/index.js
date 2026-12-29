@@ -13,6 +13,7 @@ initializeApp();
 const db = getFirestore();
 const courses = JSON.parse(readFileSync(new URL('./courses.json', import.meta.url), 'utf8').replace(/^\uFEFF/, ''));
 const options = { region: 'asia-south1', maxInstances: 5 };
+const membershipAdminOptions = { ...options, cpu: 'gcf_gen1', maxInstances: 2 };
 const admin = token => token.admin === true || token.role === 'Admin';
 function identity(request) {
   if (!request.auth) throw new HttpsError('unauthenticated', 'Sign in first.');
@@ -301,8 +302,8 @@ async function changeMembership(request, status) {
   return { ok: true, status };
 }
 export const approveMembershipRequest = onCall(options, request => changeMembership(request, 'approved'));
-export const rejectMembershipRequest = onCall(options, request => changeMembership(request, 'rejected'));
-export const setMembershipAccess = onCall(options, async request => {
+export const rejectMembershipRequest = onCall(membershipAdminOptions, request => changeMembership(request, 'rejected'));
+export const setMembershipAccess = onCall(membershipAdminOptions, async request => {
   const status = request.data?.status;
   if (!['approved', 'revoked'].includes(status)) throw new HttpsError('invalid-argument', 'Invalid membership status.');
   // Accept older deployed clients while the new frontend rolls out.
