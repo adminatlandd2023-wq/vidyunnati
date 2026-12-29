@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { buildInvoiceTestSnapshot, buildIssuedInvoiceSnapshot, financialYearCode, firstBillableMonth, issuedInvoiceNumber, servicePeriod, testInvoiceNumber } from './invoice-test-policy.js';
 import { renderInvoicePdf, renderInvoiceTestPdf } from './invoice-pdf.js';
 import { buildInvoiceMessage, buildTestInvoiceMessage } from './gmail-delivery.js';
-import { billingDate, invoiceDocumentId, invoiceEligibility } from './invoice-production.js';
+import { billingDate, invoiceDocumentId, invoiceEligibility, runBillingMonth } from './invoice-production.js';
 
 const customer = { email: 'learner@example.com', legalName: 'Learner Name', billingName: 'Learner Name',
   billingAddress: { line1: '1 Main Street', city: 'Dallas', stateProvince: 'Texas', postalCode: '75001', country: 'United States' },
@@ -81,4 +81,21 @@ test('production billing excludes after-25 starts and is stable under reruns', (
   assert.equal(invoiceEligibility({ ...subscription, status: 'revoked' }, '2026-12'), 'Subscription is not active.');
   assert.equal(invoiceDocumentId('CUST-0003', '2026-12'), 'CUST-0003_2026-12');
   assert.equal(billingDate(new Date('2026-12-24T20:00:00Z')), '2026-12-25');
+});
+
+test('the approved December cutoff exception does not change later monthly eligibility', () => {
+  const active = { ...subscription, status: 'active', billingFrequency: 'Monthly', billingCycle: 'Calendar month', billingTiming: 'Arrears' };
+  assert.equal(invoiceEligibility(active, '2026-12'), 'First billable month is 2027-01.');
+  assert.equal(invoiceEligibility(active, '2026-12', { cutoffOverride: true }), null);
+  assert.equal(invoiceEligibility(active, '2027-01'), null);
+  const invoice = buildIssuedInvoiceSnapshot({ ...args, subscription: active, serviceMonth: '2026-12',
+    number: 'SAHUF/2627/003', issueDate: '2026-12-29', cutoffOverride: true });
+  assert.match(invoice.billingException, /December 2026/);
+  assert.throws(() => buildIssuedInvoiceSnapshot({ ...args, subscription: active, serviceMonth: '2026-12',
+    number: 'SAHUF/2627/003', issueDate: '2026-12-29' }), /first billable month/);
+});
+
+test('the cutoff exception cannot be used by scheduled or later-month billing', async () => {
+  await assert.rejects(runBillingMonth({}, { serviceMonth: '2026-12', source: 'scheduled', cutoffOverride: true }), /only authorized/);
+  await assert.rejects(runBillingMonth({}, { serviceMonth: '2027-01', source: 'manual-december-override', cutoffOverride: true }), /only authorized/);
 });

@@ -44,3 +44,5 @@ The issued PDF has no TEST or DRAFT watermark. Test PDFs retain their separate `
 - International customers are directed to reply for transfer instructions because a SWIFT code is not in Business settings.
 
 The monthly schedule runs at 10:00 AM Asia/Kolkata on the 25th. Only active subscriptions whose first billable month has begun are invoiced. Issued invoices and test previews use separate Firestore collections and numbering sequences.
+
+For December 2026 only, the business requested invoices for all active subscribers. Two subscriptions that started after the 25th were included through an explicit, audited manual exception. The scheduled function does not use this exception; normal eligibility applies from January 2027.

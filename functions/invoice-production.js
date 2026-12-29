@@ -23,11 +23,13 @@ export function invoiceDocumentId(customerId, serviceMonth) {
   return `${customerId}_${serviceMonth}`;
 }
 
-export function invoiceEligibility(subscription, serviceMonth) {
+export function invoiceEligibility(subscription, serviceMonth, { cutoffOverride = false } = {}) {
   if (subscription?.status !== 'active') return 'Subscription is not active.';
   const firstMonth = firstBillableMonth(subscription.startDate);
   if (!firstMonth) return 'Subscription start date needs review.';
-  if (serviceMonth < firstMonth) return `First billable month is ${firstMonth}.`;
+  const overrideApplies = cutoffOverride === true && serviceMonth === '2026-12' &&
+    subscription.startDate?.slice(0, 7) === serviceMonth;
+  if (serviceMonth < firstMonth && !overrideApplies) return `First billable month is ${firstMonth}.`;
   if (subscription.endDate && subscription.endDate < `${serviceMonth}-01`) return 'Subscription ended before this service month.';
   return null;
 }
@@ -39,7 +41,7 @@ function safeFailure(error) {
   return 'Invoice operation failed. Review function logs.';
 }
 
-async function prepareInvoice(db, { customerId, serviceMonth, settings, sac, issueDate }) {
+async function prepareInvoice(db, { customerId, serviceMonth, settings, sac, issueDate, cutoffOverride }) {
   const id = invoiceDocumentId(customerId, serviceMonth);
   const ref = db.doc('invoices/' + id);
   const subscriptionRef = db.doc('subscriptions/' + customerId);
@@ -52,13 +54,13 @@ async function prepareInvoice(db, { customerId, serviceMonth, settings, sac, iss
     if (existing.exists) { result = existing.data(); return; }
     if (!subscriptionDoc.exists || !customerDoc.exists) throw new Error('Customer subscription is incomplete.');
     const subscription = subscriptionDoc.data();
-    const ineligible = invoiceEligibility(subscription, serviceMonth);
+    const ineligible = invoiceEligibility(subscription, serviceMonth, { cutoffOverride });
     if (ineligible) throw new Error(ineligible);
     const sequenceDoc = await tx.get(sequenceRef);
     const next = Number(sequenceDoc.data()?.next || 1);
     const number = issuedInvoiceNumber(settings.invoiceNumberPrefix, financialYear, next);
     const invoice = buildIssuedInvoiceSnapshot({ customer: customerDoc.data(), subscription, settings, sac,
-      customerId, serviceMonth, number, issueDate, generatedAt: new Date().toISOString() });
+      customerId, serviceMonth, number, issueDate, generatedAt: new Date().toISOString(), cutoffOverride });
     if (!emailPattern.test(invoice.customer.email)) throw new Error('Customer email is invalid.');
     result = { invoice, status: 'preparing', paymentStatus: 'unpaid', amountPaidMinor: 0,
       emailStatus: 'not_sent', emailAttemptCount: 0 };
@@ -88,7 +90,8 @@ async function ensurePdf(db, bucket, record) {
       customerId: record.data.invoice.customerId, storagePath: path, createdAt: FieldValue.serverTimestamp() }, { merge: true });
     batch.set(db.doc('audit_logs/invoice-issued-' + record.id), { type: 'invoice_issued', invoiceId: record.id,
       number: record.data.invoice.number, customerId: record.data.invoice.customerId,
-      serviceMonth: record.data.invoice.serviceMonth, createdAt: FieldValue.serverTimestamp() }, { merge: true });
+      serviceMonth: record.data.invoice.serviceMonth, billingException: record.data.invoice.billingException,
+      createdAt: FieldValue.serverTimestamp() }, { merge: true });
     await batch.commit();
     return { ...record.data, status: 'issued', storagePath: path };
   } catch (error) {
@@ -130,8 +133,10 @@ async function sendOnce(db, bucket, record, data, config) {
   return 'accepted_by_gmail';
 }
 
-export async function runBillingMonth(db, { serviceMonth, dryRun = false, source = 'manual', now = new Date(), gmailConfig = null }) {
+export async function runBillingMonth(db, { serviceMonth, dryRun = false, source = 'manual', now = new Date(), gmailConfig = null, cutoffOverride = false }) {
   if (!validServiceMonth(serviceMonth)) throw new Error('Choose a valid service month.');
+  if (cutoffOverride && (serviceMonth !== '2026-12' || source !== 'manual-december-override'))
+    throw new Error('The after-25 cutoff exception is only authorized for the manual December 2026 run.');
   const today = billingDate(now);
   if (serviceMonth > today.slice(0, 7)) throw new Error('Future service months cannot be issued.');
   const [subscriptions, settingsDoc] = await Promise.all([
@@ -145,7 +150,7 @@ export async function runBillingMonth(db, { serviceMonth, dryRun = false, source
   const eligible = [];
   const skipped = [];
   for (const doc of candidates) {
-    const reason = invoiceEligibility(doc.data(), serviceMonth);
+    const reason = invoiceEligibility(doc.data(), serviceMonth, { cutoffOverride });
     if (reason) skipped.push({ customerId: doc.id, reason });
     else eligible.push({ customerId: doc.id, email: doc.data().email });
   }
@@ -157,22 +162,23 @@ export async function runBillingMonth(db, { serviceMonth, dryRun = false, source
         const customer = await db.doc('customers/' + item.customerId).get();
         buildIssuedInvoiceSnapshot({ customer: customer.data(), subscription: candidates.find(candidate => candidate.id === item.customerId).data(),
           settings, sac, customerId: item.customerId, serviceMonth, issueDate: today,
-          number: issuedInvoiceNumber(settings.invoiceNumberPrefix, financialYearCode(today.slice(0, 7)), 1), generatedAt: now.toISOString() });
+          number: issuedInvoiceNumber(settings.invoiceNumberPrefix, financialYearCode(today.slice(0, 7)), 1),
+          generatedAt: now.toISOString(), cutoffOverride });
         return { ...item, status: 'ready_to_issue', emailStatus: null };
       } catch (error) { return { ...item, status: 'blocked', reason: safeFailure(error), emailStatus: null }; }
     }));
-    return { serviceMonth, source, dryRun: true, eligible: existing, skipped };
+    return { serviceMonth, source, dryRun: true, cutoffOverride, eligible: existing, skipped };
   }
   if (!gmailConfig?.clientId || !gmailConfig?.clientSecret || !gmailConfig?.refreshToken || !gmailConfig?.sender)
     throw new Error('Gmail sender is not configured.');
   const bucket = getStorage().bucket(bucketName);
   if (!(await bucket.exists())[0]) throw new Error('Invoice PDF storage bucket is missing.');
   const runRef = db.collection('billing_runs').doc();
-  await runRef.create({ serviceMonth, source, status: 'running', startedAt: FieldValue.serverTimestamp(), eligibleCount: eligible.length });
+  await runRef.create({ serviceMonth, source, cutoffOverride, status: 'running', startedAt: FieldValue.serverTimestamp(), eligibleCount: eligible.length });
   const results = [];
   for (const candidate of eligible) {
     try {
-      const record = await prepareInvoice(db, { customerId: candidate.customerId, serviceMonth, settings, sac, issueDate: today });
+      const record = await prepareInvoice(db, { customerId: candidate.customerId, serviceMonth, settings, sac, issueDate: today, cutoffOverride });
       const data = await ensurePdf(db, bucket, record);
       const emailStatus = await sendOnce(db, bucket, record, data, gmailConfig);
       results.push({ customerId: candidate.customerId, invoiceNumber: data.invoice.number, status: data.status, emailStatus });
@@ -183,7 +189,7 @@ export async function runBillingMonth(db, { serviceMonth, dryRun = false, source
   }
   const failedCount = results.filter(item => item.status === 'failed' || item.emailStatus !== 'accepted_by_gmail').length +
     skipped.filter(item => item.reason === 'Subscription start date needs review.').length;
-  const summary = { serviceMonth, source, dryRun: false, eligibleCount: eligible.length, skipped,
+  const summary = { serviceMonth, source, dryRun: false, cutoffOverride, eligibleCount: eligible.length, skipped,
     results, failedCount, completedAt: FieldValue.serverTimestamp() };
   await runRef.update({ ...summary, status: failedCount ? 'needs_review' : 'complete' });
   return { ...summary, runId: runRef.id, completedAt: undefined };

@@ -45,11 +45,13 @@ export function issuedInvoiceNumber(prefix, financialYear, sequence) {
   return `${prefix}/${financialYear}/${String(sequence).padStart(3, '0')}`;
 }
 
-function buildInvoiceSnapshot({ customer, subscription, settings, sac, customerId, serviceMonth, number, generatedAt, issueDate, test }) {
+function buildInvoiceSnapshot({ customer, subscription, settings, sac, customerId, serviceMonth, number, generatedAt, issueDate, test, cutoffOverride = false }) {
   if (!validServiceMonth(serviceMonth)) throw new Error('Choose a valid service month.');
   const firstMonth = firstBillableMonth(subscription?.startDate);
   if (!firstMonth) throw new Error('Review the subscription start date before testing an invoice.');
-  if (serviceMonth < firstMonth) throw new Error(`The first billable month is ${firstMonth}.`);
+  const overrideApplied = !test && cutoffOverride === true && serviceMonth === '2026-12' &&
+    subscription.startDate?.slice(0, 7) === serviceMonth && serviceMonth < firstMonth;
+  if (serviceMonth < firstMonth && !overrideApplied) throw new Error(`The first billable month is ${firstMonth}.`);
   const present = value => typeof value === 'string' && !!value.trim() && value.trim() !== 'TO BE PROVIDED';
   if (!present(customer?.email) || !present(customer?.billingName) || !present(customer?.billingAddress?.line1) ||
       !present(customer?.billingAddress?.city) || !present(customer?.billingAddress?.stateProvince) ||
@@ -71,6 +73,7 @@ function buildInvoiceSnapshot({ customer, subscription, settings, sac, customerI
   const period = servicePeriod(serviceMonth, Number(subscription.paymentDueDay || 5));
   return {
     test, number, financialYear: financialYearCode(test ? serviceMonth : issueDate.slice(0, 7)), customerId,
+    billingException: overrideApplied ? 'User-approved December 2026 after-25 cutoff exception' : null,
     subscriptionId: subscription.subscriptionId, serviceMonth,
     servicePeriodStart: period.start, servicePeriodEnd: period.end,
     illustrativeIssueDate: period.illustrativeIssueDate, issueDate: test ? null : issueDate, dueDate: period.dueDate,
