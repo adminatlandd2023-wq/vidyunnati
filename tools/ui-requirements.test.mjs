@@ -57,3 +57,11 @@ test('operational admin text has larger type while decoration stays compact', ()
     assert.match(read('src/app/features/admin/' + file), /font-size:13px/);
   }
 });
+
+test('catalogue keeps its page, grid, card, and loading styles together', () => {
+  const css = read('src/app/features/courses/catalogue.component.scss');
+  for (const rule of [':host{display:block}', '.catalogue-page{', '.catalogue-heading{', '.course-grid{display:grid', '.course-card{', '.course-image{', '.course-card-body{', '.catalogue-feedback{']) {
+    assert.ok(css.includes(rule), `Missing catalogue style: ${rule}`);
+  }
+  assert.match(css, /@media\(max-width:767px\)/);
+});
