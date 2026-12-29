@@ -1,0 +1,46 @@
+import { Injectable } from '@angular/core';
+import { getApp } from 'firebase/app';
+import { getFunctions, httpsCallable } from 'firebase/functions';
+
+export interface BillingCustomer { id: string; customerId: string; email: string; legalName?: string; billingName?: string; billingAddress?: Record<string, string>; countryOfResidence?: string; servicesCountry?: string; }
+export interface Subscription { id: string; subscriptionId: string; customerId: string; status: string; currency: string; monthlyFeeMinor: number; pricingTerms?: Array<{ effectiveFrom: string; monthlyFeeMinor: number; currency: string }>; startDate: string; billingTiming: string; paymentDueDay: number; }
+export interface BillingMaster { id: string; type: 'sac' | 'purpose'; code: string; description: string; verified?: boolean; }
+export interface BillingData { customers: BillingCustomer[]; subscriptions: Subscription[]; masters: BillingMaster[]; todos: Array<{ id: string; title: string; status: string }>; }
+export type BusinessSettings = Record<string, string>;
+
+@Injectable({ providedIn: 'root' })
+export class AdminBillingService {
+  private functions() { return getFunctions(getApp(), 'asia-south1'); }
+  async list(): Promise<BillingData> {
+    const callable = httpsCallable<void, BillingData>(this.functions(), 'listBillingData', { timeout: 30000 });
+    return (await callable()).data;
+  }
+  async savePricing(customerId: string, effectiveFrom: string, monthlyFee: number): Promise<void> {
+    const callable = httpsCallable<{ customerId: string; effectiveFrom: string; monthlyFee: number }, { ok: boolean }>(this.functions(), 'saveSubscriptionPricing');
+    await callable({ customerId, effectiveFrom, monthlyFee });
+  }
+  async saveMaster(type: 'sac' | 'purpose', code: string, description: string, verified: boolean): Promise<void> {
+    const callable = httpsCallable<{ type: string; code: string; description: string; verified: boolean }, { ok: boolean }>(this.functions(), 'saveBillingMaster');
+    await callable({ type, code, description, verified });
+  }
+  async businessSettings(): Promise<BusinessSettings | null> {
+    const callable = httpsCallable<void, { settings: BusinessSettings | null }>(this.functions(), 'getBusinessSettings');
+    return (await callable()).data.settings;
+  }
+  async saveBusinessSettings(settings: BusinessSettings): Promise<void> {
+    const callable = httpsCallable<{ settings: BusinessSettings }, { ok: boolean }>(this.functions(), 'saveBusinessSettings');
+    await callable({ settings });
+  }
+  async invoicePreview(customerId: string): Promise<{ previewId: string; customerId: string; recipient: string; customerName: string; servicePeriod: string; currency: string; amount: number; dueDate: string; test: boolean }> {
+    const callable = httpsCallable<{ customerId: string }, { ok: boolean; preview: { previewId: string; customerId: string; recipient: string; customerName: string; servicePeriod: string; currency: string; amount: number; dueDate: string; test: boolean } }>(this.functions(), 'sendInvoicePreview');
+    return (await callable({ customerId })).data.preview;
+  }
+  async sendInvoiceTestEmail(previewId: string, recipient: string): Promise<string> {
+    const callable = httpsCallable<{ previewId: string; recipient: string }, { mailId: string }>(this.functions(), 'sendInvoiceTestEmail');
+    return (await callable({ previewId, recipient })).data.mailId;
+  }
+  async invoiceTestEmailStatus(mailId: string): Promise<{ status: string; error: string | null }> {
+    const callable = httpsCallable<{ mailId: string }, { status: string; error: string | null }>(this.functions(), 'getInvoiceTestEmailStatus');
+    return (await callable({ mailId })).data;
+  }
+}

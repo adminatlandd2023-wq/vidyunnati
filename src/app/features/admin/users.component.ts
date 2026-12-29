@@ -90,7 +90,7 @@ export class UsersComponent implements OnInit {
   }
 
   requestStatusLabel(status: string): string {
-    return ({ pending: 'Pending payment', revoked: 'Revoked', rejected: 'Rejected', needs_review: 'Needs review' } as Record<string, string>)[status] || 'Needs review';
+    return ({ pending: 'Pending payment', revoked: 'Revoked', rejected: 'Rejected', paused: 'Paused', unpaid: 'Unpaid', needs_review: 'Needs review' } as Record<string, string>)[status] || 'Needs review';
   }
 
   loadMore(): void {
@@ -114,6 +114,16 @@ export class UsersComponent implements OnInit {
     if (!value) return 'Not available';
     const date = new Date(value);
     return Number.isNaN(date.getTime()) ? 'Not available' : date.toLocaleString();
+  }
+
+  formatRequestDate(value: unknown): string {
+    if (typeof value === 'string') return this.formatDate(value);
+    if (value && typeof value === 'object') {
+      const data = value as { seconds?: number; _seconds?: number };
+      const seconds = data.seconds ?? data._seconds;
+      if (typeof seconds === 'number') return this.formatDate(new Date(seconds * 1000).toISOString());
+    }
+    return 'Not available';
   }
 
   private async loadPage(pageToken: string | undefined, generation: number): Promise<void> {

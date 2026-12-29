@@ -19,7 +19,6 @@ export class AuthService {
 
   private profileVersion = 0;
   private pendingProfile?: { user: User; ready: Promise<void> };
-  private approvedMembershipUid = '';
   private membershipCheck?: { uid: string; ready: Promise<MembershipStatus> };
 
   constructor() {
@@ -51,7 +50,7 @@ export class AuthService {
         await this.firebase.signOut();
         this.currentUser.set(null);
         const error = new Error(accessStatus === 'pending'
-          ? 'Your access request is awaiting approval. We will enable your account after payment is confirmed.'
+          ? 'Your access request is awaiting approval. We will let you know when your account is ready.'
           : 'This Google account is not authorised for Vidyunnati. Request membership access first.');
         Object.assign(error, { code: accessStatus === 'pending' ? 'membership/pending' : 'membership/not-approved' });
         throw error;
@@ -64,7 +63,6 @@ export class AuthService {
     try {
       await this.firebase.signOut();
     } finally {
-      this.approvedMembershipUid = '';
       this.membershipCheck = undefined;
       this.currentUser.set(null);
     }
@@ -117,6 +115,8 @@ export class AuthService {
     const createdAt = user.metadata.creationTime ? new Date(user.metadata.creationTime) : new Date();
     const dateJoined = Number.isNaN(createdAt.getTime()) ? '' : createdAt.toISOString().slice(0, 7);
 
+    void this.membership.syncCustomerIdentity().catch(() => undefined);
+
     this.currentUser.set({
       firstName,
       lastName: lastNameParts.join(' '),
@@ -130,12 +130,8 @@ export class AuthService {
   }
 
   private membershipStatus(user: User): Promise<MembershipStatus> {
-    if (this.approvedMembershipUid === user.uid) return Promise.resolve('approved');
     if (this.membershipCheck?.uid === user.uid) return this.membershipCheck.ready;
-    const ready = this.membership.status().then(result => {
-      if (result.status === 'approved') this.approvedMembershipUid = user.uid;
-      return result.status;
-    }).finally(() => {
+    const ready = this.membership.status().then(result => result.status).finally(() => {
       if (this.membershipCheck?.ready === ready) this.membershipCheck = undefined;
     });
     this.membershipCheck = { uid: user.uid, ready };

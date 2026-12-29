@@ -12,7 +12,7 @@ export interface PlatformUser {
   photoURL: string | null;
   phoneNumber: string | null;
   disabled: boolean;
-  membershipStatus: 'approved' | 'pending' | 'rejected' | 'revoked' | 'not_requested';
+  membershipStatus: 'approved' | 'pending' | 'rejected' | 'revoked' | 'paused' | 'unpaid' | 'needs_review' | 'not_requested';
   role: 'Admin' | 'Advisor' | 'Learner';
   customClaims: Record<string, unknown>;
   tenantId: string | null;

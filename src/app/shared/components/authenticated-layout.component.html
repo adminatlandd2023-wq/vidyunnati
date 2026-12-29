@@ -4,7 +4,7 @@
     <nav class="app-nav-links" aria-label="Member navigation">
       <a routerLink="/dashboard" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}">Dashboard</a>
       <a routerLink="/catalogue" routerLinkActive="active">Courses</a>
-      <a *ngIf="auth.isAdmin()" routerLink="/admin/users" routerLinkActive="active">Users</a>
+      <a *ngIf="auth.isAdmin()" routerLink="/admin/users" routerLinkActive="active">Admin</a>
     </nav>
     <app-course-search class="member-search" />
     <button class="connect-trigger" *ngIf="auth.currentUser() as user" [hidden]="user.role === 'Admin'" (click)="virtualConnect.request()" [disabled]="virtualConnect.busy()">{{ virtualConnect.busy() ? 'Sending...' : 'Request a call' }}</button>
@@ -24,7 +24,7 @@
   <nav class="mobile-nav-drawer" [class.mobile-nav-drawer--open]="mobileOpen" aria-label="Mobile member navigation">
     <a routerLink="/dashboard" (click)="mobileOpen = false">Dashboard</a>
     <a routerLink="/catalogue" (click)="mobileOpen = false">Courses</a>
-    <a *ngIf="auth.isAdmin()" routerLink="/admin/users" (click)="mobileOpen = false">Users</a>
+    <a *ngIf="auth.isAdmin()" routerLink="/admin/users" (click)="mobileOpen = false">Admin</a>
     <button *ngIf="!auth.isAdmin()" (click)="virtualConnect.request(); mobileOpen = false" [disabled]="virtualConnect.busy()">{{ virtualConnect.busy() ? 'Sending...' : 'Request a call' }}</button>
     <button (click)="logout()">Log out</button>
   </nav>

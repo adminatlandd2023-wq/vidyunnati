@@ -1,0 +1,7 @@
+<main class="admin-page page-container">
+  <header class="admin-heading"><div><p class="eyebrow">ADMINISTRATION</p><h1>Admin <span>workspace.</span></h1><p>Manage access, customers, subscriptions and billing configuration.</p></div></header>
+  <nav class="admin-tabs" aria-label="Admin sections">
+    <a *ngFor="let tab of tabs" [routerLink]="tab.path" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}">{{ tab.label }}</a>
+  </nav>
+  <router-outlet />
+</main>

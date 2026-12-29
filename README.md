@@ -48,6 +48,16 @@ Google sign-in is admission-controlled: the Google account email must have an ap
 
 The public request-access callable has a Firestore-backed limit of three requests per email and ten requests per source IP per hour. Firebase App Check with reCAPTCHA v3 is the built-in additional control to enable when a production web site key is available; it is not enforced yet so local and existing deployments do not break.
 
+## Invoice test email delivery
+
+The Admin → Invoice test screen can queue a test email after generating a preview. To enable delivery, install Firebase's **Trigger Email** extension with its collection set to `mail` and configure an SMTP provider and sender address. Then set `business_settings/default.invoiceTestEmailEnabled` to `true` in Firestore. Until that flag is enabled, the send callable returns a configuration error and does not queue mail. The callable writes to `mail` through the Admin SDK; browser clients remain denied by `firestore.rules`.
+
+The screen reports the queue status separately from confirmed delivery. The extension updates `mail/{id}.delivery`, which the Admin can check from the screen. Test emails do not create invoices or payment records.
+
+## Business settings
+
+An Admin enters the legal, banking, and invoice defaults in **Admin → Business settings**. These values are stored in `business_settings/default` and are never seeded from source code. The browser cannot read the document directly under `firestore.rules`; admin-only Cloud Functions handle reads and writes, and an `audit_logs` entry records which fields changed without copying their values. Fill this screen before generating production invoices. Existing Firestore settings, if any, appear in the form for review.
+
 ## Trusted role assignment
 
 Sign in once with the intended administrator account, then use the Firebase Admin SDK script under `tools/firebase-admin` to assign the `Admin` custom claim. Keep the service-account JSON outside the repository and set `GOOGLE_APPLICATION_CREDENTIALS` to its secure path. See the setup guide for exact steps.

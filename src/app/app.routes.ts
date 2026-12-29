@@ -6,6 +6,7 @@ import { WelcomeComponent } from './features/auth/welcome.component';
 import { AuthenticatedLayoutComponent } from './shared/components/authenticated-layout.component';
 import { LegalPageComponent } from './features/legal/legal-page.component';
 import { RequestAccessComponent } from './features/membership/request-access.component';
+import { adminUnsavedGuard } from './features/admin/admin-unsaved.guard';
 
 export const routes: Routes = [
   { path: '', component: PublicHomeComponent, pathMatch: 'full', canActivate: [guestOnlyGuard] },
@@ -27,7 +28,14 @@ export const routes: Routes = [
       { path: 'courses/:courseId/complete', loadComponent: () => import('./features/courses/course-complete.component').then((m) => m.CourseCompleteComponent) },
       { path: 'courses/:courseId', loadComponent: () => import('./features/courses/course-overview.component').then((m) => m.CourseOverviewComponent) },
       { path: 'courses/:courseId/:moduleId/:lessonId', loadComponent: () => import('./features/courses/lesson.component').then((m) => m.LessonComponent) },
-      { path: 'admin/users', loadComponent: () => import('./features/admin/users.component').then((m) => m.UsersComponent), canActivate: [adminGuard] },
+      { path: 'admin', loadComponent: () => import('./features/admin/admin.component').then((m) => m.AdminComponent), canActivate: [adminGuard], children: [
+        { path: 'users', loadComponent: () => import('./features/admin/users.component').then((m) => m.UsersComponent), canDeactivate: [adminUnsavedGuard] },
+        { path: 'billing', loadComponent: () => import('./features/admin/billing.component').then((m) => m.BillingComponent), canDeactivate: [adminUnsavedGuard] },
+        { path: 'masters', loadComponent: () => import('./features/admin/billing-masters.component').then((m) => m.BillingMastersComponent), canDeactivate: [adminUnsavedGuard] },
+        { path: 'business', loadComponent: () => import('./features/admin/business-settings.component').then((m) => m.BusinessSettingsComponent), canDeactivate: [adminUnsavedGuard] },
+        { path: 'invoice-test', loadComponent: () => import('./features/admin/invoice-test.component').then((m) => m.InvoiceTestComponent), canDeactivate: [adminUnsavedGuard] },
+        { path: '', pathMatch: 'full', redirectTo: 'users' }
+      ] },
       { path: '', pathMatch: 'full', redirectTo: 'dashboard' }
     ]
   },

@@ -1,0 +1,59 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+
+const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
+const access = read('src/app/features/membership/request-access.component.html');
+const accessCode = read('src/app/features/membership/request-access.component.ts');
+const users = read('src/app/features/admin/users.component.html');
+const usersCss = read('src/app/features/admin/users.component.scss');
+
+test('payment integration backlog includes price, review time, and approval evidence', () => {
+  const functions = read('functions/index.js');
+  assert.match(functions, /Show the member price and expected review time/);
+  assert.match(functions, /Show billing and payment verification details and require deliberate confirmation/);
+});
+
+test('access request groups fields and reports invalid inputs beside each required control', () => {
+  for (const group of ['About you', 'Billing details', 'Service location']) assert.ok(access.includes(`<legend>${group}</legend>`));
+  for (const id of ['name', 'email', 'billingName', 'billingAddressLine1', 'city', 'stateProvince', 'postalCode', 'country']) {
+    assert.match(access, new RegExp(`id="${id}"[^>]*class\.input-error`));
+  }
+  assert.match(accessCode, /markAllAsTouched\(\)/);
+  assert.match(access, /\[disabled\]="busy\(\)"/);
+});
+
+test('membership review exposes request billing and activity details', () => {
+  for (const label of ['Requested', 'Billing name', 'Billing address', 'Residence country', 'Service country', 'Customer ID', 'Account created', 'Last sign-in']) assert.ok(users.includes(`<b>${label}</b>`));
+  assert.match(read('functions/membership-directory.js'), /billingAddress: customer\?\.billingAddress/);
+});
+
+test('account details keep diagnostics in a separate Technical info disclosure', () => {
+  const disclosure = users.indexOf('<details class="technical-details"><summary>Technical info</summary>');
+  assert.ok(disclosure > users.indexOf('<h4>Profile</h4>'));
+  assert.ok(users.indexOf('<h4>Custom claims</h4>') > disclosure);
+  assert.ok(users.indexOf('<h4>Account identifiers and tokens</h4>') > disclosure);
+});
+
+test('billing editors show actionable errors beside fields', () => {
+  const pricing = read('src/app/features/admin/billing.component.html');
+  const masters = read('src/app/features/admin/billing-masters.component.html');
+  for (const id of ['fee-error', 'date-error']) assert.match(pricing, new RegExp(`id="${id}"[^>]*field-error`));
+  for (const id of ['code-error', 'description-error']) assert.match(masters, new RegExp(`class="field-error" id="${id}"`));
+  assert.match(pricing, /saveError\(\)/);
+  assert.match(masters, /saveError\(\)/);
+});
+
+test('admin screens have one main heading and mobile cards retain labels', () => {
+  assert.equal((read('src/app/features/admin/admin.component.html').match(/<main\b/g) || []).length, 1);
+  assert.equal((users.match(/<main\b/g) || []).length, 0);
+  for (const label of ['User', 'Role', 'Access', 'Account', 'Email verified', 'Created', 'Last sign-in', 'Actions']) assert.ok(users.includes(`data-label="${label}"`));
+  assert.match(usersCss, /content:attr\(data-label\)/);
+});
+
+test('operational admin text has larger type while decoration stays compact', () => {
+  assert.match(usersCss, /\.user-count[^\n]*font-size:13px/);
+  for (const file of ['billing.component.scss', 'billing-masters.component.scss', 'invoice-test.component.scss']) {
+    assert.match(read('src/app/features/admin/' + file), /font-size:13px/);
+  }
+});

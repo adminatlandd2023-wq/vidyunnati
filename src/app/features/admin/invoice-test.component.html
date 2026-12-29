@@ -1,0 +1,19 @@
+<section class="invoice-panel">
+  <div class="panel-heading"><h2>Invoice test</h2><p>Preview an invoice, then send a test copy to an email address you choose. No invoice or payment record is created.</p></div>
+  <div class="feedback feedback--error" *ngIf="error()" role="alert">{{ error() }}</div>
+  <div class="invoice-body" *ngIf="!loading(); else loadingState">
+    <label>Select learner<select name="customerId" [ngModel]="customerId" (ngModelChange)="selectCustomer($event)"><option value="">Choose a customer</option><option *ngFor="let customer of customers()" [value]="customer.customerId">{{ customer.billingName || customer.legalName || customer.email }} · {{ customer.email }}</option></select></label>
+    <button class="primary-button" type="button" (click)="send()" [disabled]="sending()">{{ sending() ? 'Preparing preview…' : 'Generate preview' }}</button>
+    <article class="preview-card" *ngIf="preview() as item">
+      <p class="eyebrow">TEST EMAIL PREVIEW</p><h3>Vidyunnati monthly service invoice</h3>
+      <p>Customer: {{ item.customerName }} · {{ item.recipient }}</p>
+      <div class="preview-grid"><span>Service period<strong>{{ item.servicePeriod }}</strong></span><span>Total<strong>{{ item.currency }} {{ item.amount | number:'1.2-2' }}</strong></span><span>Payment due<strong>{{ item.dueDate }}</strong></span></div>
+      <p class="test-note">Test copy only. No invoice number, invoice register entry, or payment history update.</p>
+      <label>Send test copy to<input type="email" name="testRecipient" [(ngModel)]="testRecipient" autocomplete="email" placeholder="your@email.com" /></label>
+      <button class="primary-button" type="button" (click)="emailPreview()" [disabled]="emailing() || !!mailId || !testRecipient.trim()">{{ emailing() ? 'Queueing email…' : 'Email test preview' }}</button>
+      <p class="success-copy" *ngIf="deliveryStatus()" role="status">{{ deliveryStatus() }}</p>
+      <button class="status-button" type="button" *ngIf="mailId" (click)="checkDelivery()">Check delivery status</button>
+    </article>
+  </div>
+</section>
+<ng-template #loadingState><div class="feedback">Loading customers…</div></ng-template>

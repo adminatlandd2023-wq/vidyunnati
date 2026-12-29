@@ -1,0 +1,15 @@
+<section class="billing-panel">
+  <div class="panel-heading"><div><h2>Customers & subscriptions</h2><p>Configure monthly pricing per customer with future effective dates.</p></div><label><span class="visually-hidden">Search customers</span><input type="search" placeholder="Search name or email" [(ngModel)]="search" /></label></div>
+  <div class="feedback feedback--error" *ngIf="error()" role="alert">{{ error() }}</div><div class="feedback" *ngIf="loading()">Loading customer records…</div>
+  <div class="customer-layout" *ngIf="!loading()">
+    <div class="customer-list"><button type="button" *ngFor="let customer of visibleCustomers()" [class.selected]="selectedCustomer === customer.customerId" (click)="select(customer)"><strong>{{ customer.billingName || customer.legalName || 'Unnamed customer' }}</strong><span>{{ customer.email }}</span><small>{{ customer.customerId }} · {{ subscription(customer.customerId)?.status || 'No subscription' }}</small></button><p class="feedback" *ngIf="!visibleCustomers().length">No customers found.</p></div>
+    <form class="edit-card" (ngSubmit)="savePricing()" *ngIf="selectedCustomer; else chooseCustomer" novalidate>
+      <p class="eyebrow">SUBSCRIPTION PRICING</p><h3>{{ selectedCustomer }}</h3><p class="subcopy">New terms apply to service months on or after the effective date. Existing invoices keep their original price.</p>
+      <label>Monthly fee <span class="input-with-prefix" [class.input-error]="feeError()"><span>$</span><input type="number" name="monthlyFee" min="0" step="0.01" [(ngModel)]="monthlyFee" (ngModelChange)="markChanged()" [attr.aria-invalid]="!!feeError()" aria-describedby="fee-error" /></span></label><small id="fee-error" class="field-error" *ngIf="feeError()">{{ feeError() }}</small>
+      <label>Effective from <input type="date" name="effectiveFrom" [(ngModel)]="effectiveFrom" (ngModelChange)="markChanged()" [class.input-error]="dateError()" [attr.aria-invalid]="!!dateError()" aria-describedby="date-error" /></label><small id="date-error" class="field-error" *ngIf="dateError()">{{ dateError() }}</small>
+      <div class="term-history" *ngIf="selectedSubscription()?.pricingTerms?.length"><span>Pricing history</span><small *ngFor="let term of selectedSubscription()?.pricingTerms">{{ term.effectiveFrom }} · {{ term.currency }} {{ term.monthlyFeeMinor / 100 | number:'1.2-2' }}</small></div>
+      <div class="edit-actions"><button class="primary-button" type="submit" [disabled]="saving()">{{ saving() ? 'Saving…' : 'Save pricing term' }}</button><span class="success-copy" *ngIf="notice()">{{ notice() }}</span></div><p class="field-error" *ngIf="saveError()" role="alert">{{ saveError() }}</p>
+    </form>
+    <ng-template #chooseCustomer><div class="edit-card empty-edit"><strong>Select a customer</strong><p>Choose a customer to view the subscription and add a dated monthly price.</p></div></ng-template>
+  </div>
+</section>

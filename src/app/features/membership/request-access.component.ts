@@ -1,6 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component, inject, signal } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import { FormsModule, NgForm, NgModel } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { MembershipService } from '../../core/services/membership.service';
 
@@ -10,11 +10,30 @@ import { MembershipService } from '../../core/services/membership.service';
 })
 export class RequestAccessComponent {
   private readonly membership = inject(MembershipService);
-  email = ''; name = ''; readonly busy = signal(false); readonly submitted = signal(false); readonly error = signal('');
+  email = ''; name = ''; phoneNumber = ''; billingName = ''; billingAddressLine1 = ''; billingAddressLine2 = '';
+  city = ''; stateProvince = ''; postalCode = ''; country = ''; countryCode = ''; countryOfResidence = ''; servicesCountry = '';
+  readonly busy = signal(false); readonly submitted = signal(false); readonly error = signal('');
+  readonly attempted = signal(false);
 
-  async submit(): Promise<void> {
+  fieldError(control: NgModel, label: string): string {
+    if (!(control.touched || this.attempted()) || !control.invalid) return '';
+    return control.errors?.['email'] ? 'Enter a valid email address.' : `${label} is required.`;
+  }
+
+  async submit(form: NgForm): Promise<void> {
+    this.attempted.set(true);
+    if (form.invalid) { form.control.markAllAsTouched(); return; }
     this.error.set(''); this.busy.set(true);
-    try { await this.membership.requestAccess(this.email, this.name); this.submitted.set(true); }
+    try {
+      await this.membership.requestAccess(this.email, this.name, {
+        legalName: this.name, billingName: this.billingName, phoneNumber: this.phoneNumber,
+        billingAddressLine1: this.billingAddressLine1, billingAddressLine2: this.billingAddressLine2,
+        city: this.city, stateProvince: this.stateProvince, postalCode: this.postalCode,
+        country: this.country, countryCode: this.countryCode, countryOfResidence: this.countryOfResidence || this.country,
+        servicesCountry: this.servicesCountry || this.country
+      });
+      this.submitted.set(true);
+    }
     catch (error: unknown) {
       const code = typeof error === 'object' && error !== null && 'code' in error ? String(error.code) : '';
       this.error.set(code.includes('already-exists')

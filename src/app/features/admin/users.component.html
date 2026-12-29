@@ -1,8 +1,7 @@
-<main class="users-page page-container">
+<section class="users-page">
   <div class="users-heading">
     <div>
-      <p class="eyebrow">ADMINISTRATION</p>
-      <h1>Platform <span>users.</span></h1>
+      <h2>Users</h2>
       <p>Manage membership requests and approved accounts.</p>
     </div>
     <div class="heading-actions">
@@ -17,13 +16,14 @@
   </section>
 
   <section class="users-directory membership-requests" aria-label="Membership access requests" [attr.aria-busy]="loading()">
-    <div class="directory-tools"><div><h2>Membership requests</h2><p>Approve access only after payment is confirmed outside this website.</p></div></div>
+    <div class="directory-tools"><div><h2>Membership requests</h2><p>Approval starts access and monthly billing in arrears. Confirm the request details before approving.</p></div></div>
     <div class="feedback feedback--error" *ngIf="membershipError()" role="alert">{{ membershipError() }}</div>
     <div class="feedback grid-loading" *ngIf="loading()" role="status"><span class="grid-spinner" aria-hidden="true"></span>Loading membership requests…</div>
     <div class="feedback" *ngIf="!loading() && !membershipError() && !membershipRequests().length">No membership requests awaiting review.</div>
     <div class="request-list" *ngIf="membershipRequests().length">
       <div class="request-row" *ngFor="let request of membershipRequests()">
-        <div><strong>{{ request.name || 'Unnamed learner' }}</strong><span>{{ request.email }}</span></div>
+        <div class="request-identity"><strong>{{ request.legalName || request.name || 'Unnamed learner' }}</strong><span>{{ request.email }}</span><span *ngIf="request.phoneNumber">{{ request.phoneNumber }}</span></div>
+        <div class="request-facts"><span><b>Requested</b>{{ formatRequestDate(request.requestedAt) }}</span><span><b>Billing name</b>{{ request.billingName || 'Not provided' }}</span><span><b>Billing address</b>{{ request.billingAddress?.line1 || 'Not provided' }}<ng-container *ngIf="request.billingAddress?.line2">, {{ request.billingAddress?.line2 }}</ng-container>, {{ request.billingAddress?.city || '—' }}, {{ request.billingAddress?.stateProvince || '—' }} {{ request.billingAddress?.postalCode || '' }}, {{ request.billingAddress?.country || '—' }} {{ request.billingAddress?.countryCode || '' }}</span><span><b>Residence country</b>{{ request.countryOfResidence || 'Not provided' }}</span><span><b>Service country</b>{{ request.servicesCountry || 'Not provided' }}</span><span><b>Customer ID</b>{{ request.customerId || 'Not assigned' }}</span><span><b>Account created</b>{{ formatDate(request.accountCreatedAt || null) }}</span><span><b>Last sign-in</b>{{ formatDate(request.lastSignInAt || null) }}</span></div>
         <span class="status" [class.status--disabled]="request.status !== 'approved'">{{ requestStatusLabel(request.status) }}</span>
         <div class="request-actions" *ngIf="request.email"><button type="button" class="secondary-button" (click)="approveMembership(request)" [disabled]="approvingEmail() === request.email || rejectingEmail() === request.email">{{ approvingEmail() === request.email ? 'Approving…' : request.status === 'revoked' ? 'Restore access' : request.status === 'rejected' ? 'Reconsider & approve' : 'Approve access' }}</button><button type="button" class="danger-button" *ngIf="request.status !== 'rejected'" (click)="rejectMembership(request)" [disabled]="approvingEmail() === request.email || rejectingEmail() === request.email">{{ rejectingEmail() === request.email ? 'Rejecting…' : 'Reject' }}</button></div>
       </div>
@@ -54,26 +54,23 @@
         <tbody>
           <ng-container *ngFor="let user of visibleUsers()">
             <tr>
-              <td><div class="user-cell"><span class="user-avatar">{{ initials(user) }}</span><div><strong>{{ displayName(user) }}</strong><small>{{ user.email || 'No email' }}</small></div></div></td>
-              <td><span class="role-pill" [class.role-pill--admin]="user.role === 'Admin'">{{ user.role }}</span></td>
-              <td><span class="status" [class.status--disabled]="user.membershipStatus !== 'approved'">{{ user.role !== 'Learner' ? 'Role-based access' : 'Approved' }}</span></td>
-              <td><span class="status" [class.status--disabled]="user.disabled">{{ !user.hasAuthAccount ? 'Awaiting first sign-in' : user.disabled ? 'Disabled' : 'Enabled' }}</span></td>
-              <td>{{ user.emailVerified ? 'Verified' : 'Not verified' }}</td>
-              <td>{{ formatDate(user.metadata.creationTime) }}</td>
-              <td>{{ formatDate(user.metadata.lastSignInTime) }}</td>
-              <td><div class="user-actions"><button type="button" class="details-button" (click)="toggleDetails(user.uid)" [attr.aria-expanded]="selectedUid() === user.uid">{{ selectedUid() === user.uid ? 'Hide details' : 'View details' }}</button><button type="button" class="danger-button" *ngIf="user.role === 'Learner' && (user.membershipStatus === 'approved' || user.membershipStatus === 'revoked' || user.disabled)" (click)="setMembershipAccess(user)" [disabled]="accessBusyUid() === user.uid">{{ accessBusyUid() === user.uid ? 'Saving…' : user.membershipStatus === 'approved' && !user.disabled ? 'Revoke access' : 'Restore access' }}</button></div></td>
+              <td data-label="User"><div class="user-cell"><span class="user-avatar">{{ initials(user) }}</span><div><strong>{{ displayName(user) }}</strong><small>{{ user.email || 'No email' }}</small></div></div></td>
+              <td data-label="Role"><span class="role-pill" [class.role-pill--admin]="user.role === 'Admin'">{{ user.role }}</span></td>
+              <td data-label="Access"><span class="status" [class.status--disabled]="user.membershipStatus !== 'approved'">{{ user.role !== 'Learner' ? 'Role-based access' : 'Approved' }}</span></td>
+              <td data-label="Account"><span class="status" [class.status--disabled]="user.disabled">{{ !user.hasAuthAccount ? 'Awaiting first sign-in' : user.disabled ? 'Disabled' : 'Enabled' }}</span></td>
+              <td data-label="Email verified">{{ user.emailVerified ? 'Verified' : 'Not verified' }}</td>
+              <td data-label="Created">{{ formatDate(user.metadata.creationTime) }}</td>
+              <td data-label="Last sign-in">{{ formatDate(user.metadata.lastSignInTime) }}</td>
+              <td data-label="Actions"><div class="user-actions"><button type="button" class="details-button" (click)="toggleDetails(user.uid)" [attr.aria-expanded]="selectedUid() === user.uid">{{ selectedUid() === user.uid ? 'Hide details' : 'View details' }}</button><button type="button" class="danger-button" *ngIf="user.role === 'Learner' && (user.membershipStatus === 'approved' || user.membershipStatus === 'revoked' || user.disabled)" (click)="setMembershipAccess(user)" [disabled]="accessBusyUid() === user.uid">{{ accessBusyUid() === user.uid ? 'Saving…' : user.membershipStatus === 'approved' && !user.disabled ? 'Revoke access' : 'Restore access' }}</button></div></td>
             </tr>
             <tr class="details-row" *ngIf="selectedUid() === user.uid"><td colspan="8">
               <div class="details-panel">
-                <div class="details-title"><h3>{{ displayName(user) }}</h3><span>Firebase account details</span></div>
+                <div class="details-title"><h3>{{ displayName(user) }}</h3><span>Profile and access</span></div>
                 <div class="details-grid">
                   <section><h4>Profile</h4><dl>
-                    <div><dt>User ID</dt><dd class="breakable">{{ user.hasAuthAccount ? user.uid : 'Created on first sign-in' }}</dd></div>
                     <div><dt>Display name</dt><dd>{{ user.displayName || 'Not set' }}</dd></div>
                     <div><dt>Email</dt><dd class="breakable">{{ user.email || 'Not set' }}</dd></div>
                     <div><dt>Phone</dt><dd>{{ user.phoneNumber || 'Not set' }}</dd></div>
-                    <div><dt>Photo URL</dt><dd class="breakable">{{ user.photoURL || 'Not set' }}</dd></div>
-                    <div><dt>Tenant ID</dt><dd class="breakable">{{ user.tenantId || 'Not set' }}</dd></div>
                   </dl></section>
                   <section><h4>Account and activity</h4><dl>
                     <div><dt>Role</dt><dd>{{ user.role }}</dd></div>
@@ -81,10 +78,16 @@
                     <div><dt>Email verified</dt><dd>{{ user.emailVerified ? 'Yes' : 'No' }}</dd></div>
                     <div><dt>Created</dt><dd>{{ formatDate(user.metadata.creationTime) }}</dd></div>
                     <div><dt>Last sign-in</dt><dd>{{ formatDate(user.metadata.lastSignInTime) }}</dd></div>
-                    <div><dt>Last token refresh</dt><dd>{{ formatDate(user.metadata.lastRefreshTime) }}</dd></div>
-                    <div><dt>Tokens valid after</dt><dd>{{ formatDate(user.tokensValidAfterTime) }}</dd></div>
                   </dl></section>
                 </div>
+                <details class="technical-details"><summary>Technical info</summary>
+                <section class="details-section"><h4>Account identifiers and tokens</h4><dl>
+                  <div><dt>User ID</dt><dd class="breakable">{{ user.hasAuthAccount ? user.uid : 'Created on first sign-in' }}</dd></div>
+                  <div><dt>Photo URL</dt><dd class="breakable">{{ user.photoURL || 'Not set' }}</dd></div>
+                  <div><dt>Tenant ID</dt><dd class="breakable">{{ user.tenantId || 'Not set' }}</dd></div>
+                  <div><dt>Last token refresh</dt><dd>{{ formatDate(user.metadata.lastRefreshTime) }}</dd></div>
+                  <div><dt>Tokens valid after</dt><dd>{{ formatDate(user.tokensValidAfterTime) }}</dd></div>
+                </dl></section>
                 <section class="details-section"><h4>Linked sign-in providers ({{ user.providerData.length }})</h4>
                   <p *ngIf="!user.providerData.length">No linked providers listed.</p>
                   <div class="provider-card" *ngFor="let provider of user.providerData"><strong>{{ provider.providerId }}</strong><dl>
@@ -105,6 +108,7 @@
                   </dl></div>
                 </section>
                 <section class="details-section"><h4>Custom claims</h4><pre>{{ user.customClaims | json }}</pre></section>
+                </details>
               </div>
             </td></tr>
           </ng-container>
@@ -113,4 +117,4 @@
     </div>
     <div class="directory-footer" *ngIf="users().length || nextPageToken()"><span>Showing {{ visibleUsers().length }} of {{ directoryUsers().length }} registered accounts</span><button type="button" class="secondary-button" *ngIf="nextPageToken()" (click)="loadMore()" [disabled]="loadingMore()">{{ loadingMore() ? 'Loading…' : 'Load more users' }}</button></div>
   </section>
-</main>
+</section>
