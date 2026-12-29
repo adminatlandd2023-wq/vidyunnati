@@ -209,5 +209,24 @@ export function createProductionInvoiceFunctions({ db, requireCurrentAdmin }) {
     const result = await runBillingMonth(db, { serviceMonth: today.slice(0, 7), source: 'scheduled', gmailConfig: gmailOAuthConfig.value() });
     if (result.failedCount) throw new Error(`${result.failedCount} invoices need billing review. Run ${result.runId}.`);
   });
-  return { runInvoiceMonth, scheduledInvoiceRun };
+  const retryInvoiceEmail = onCall(runtime, async request => {
+    await requireCurrentAdmin(request);
+    const invoiceId = typeof request.data?.invoiceId === 'string' ? request.data.invoiceId.trim() : '';
+    if (!invoiceId || invoiceId.length > 120) throw new HttpsError('invalid-argument', 'Choose an invoice to retry.');
+    const ref = db.doc('invoices/' + invoiceId);
+    const snapshot = await ref.get();
+    if (!snapshot.exists) throw new HttpsError('not-found', 'Invoice not found.');
+    const current = snapshot.data();
+    if (current.status !== 'issued' || current.emailStatus !== 'failed')
+      throw new HttpsError('failed-precondition', 'Only an issued invoice with a confirmed failed email can be retried.');
+    await ref.update({ emailStatus: 'not_sent', lastError: FieldValue.delete(), retryRequestedAt: FieldValue.serverTimestamp() });
+    try {
+      const data = { ...current, emailStatus: 'not_sent' };
+      const status = await sendOnce(db, getStorage().bucket(bucketName), { id: invoiceId, ref, data }, data, gmailOAuthConfig.value());
+      return { ok: true, status };
+    } catch (error) {
+      throw new HttpsError('unavailable', error.message || 'Invoice email could not be retried.');
+    }
+  });
+  return { runInvoiceMonth, scheduledInvoiceRun, retryInvoiceEmail };
 }

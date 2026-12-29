@@ -11,6 +11,7 @@ import { buildDirectory, membershipState, subscriptionAccessStatus } from './mem
 import { missingRequiredCustomerFields, customerDetailsForApproval, subscriptionDetailsForApproval, pricingTermsWithChange, priceForServiceMonth } from './billing-policy.js';
 import { createInvoiceTestCallables } from './invoice-callables.js';
 import { createProductionInvoiceFunctions } from './invoice-production.js';
+import { createInvoiceRegisterCallables } from './invoice-register-callables.js';
 initializeApp();
 const db = getFirestore();
 const courses = JSON.parse(readFileSync(new URL('./courses.json', import.meta.url), 'utf8').replace(/^\uFEFF/, ''));
@@ -428,7 +429,8 @@ export const saveBusinessSettings = onCall(options, async request => {
   return { ok: true };
 });
 export const { sendInvoicePreview, sendInvoiceTestEmail, getInvoiceTestEmailStatus } = createInvoiceTestCallables({ db, requireCurrentAdmin, options });
-export const { runInvoiceMonth, scheduledInvoiceRun } = createProductionInvoiceFunctions({ db, requireCurrentAdmin });
+export const { runInvoiceMonth, scheduledInvoiceRun, retryInvoiceEmail } = createProductionInvoiceFunctions({ db, requireCurrentAdmin });
+export const { listInvoiceRegister, recordPayment } = createInvoiceRegisterCallables({ db, requireCurrentAdmin, options });
 export const startConversation = onCall(options, async request => {
   const caller = identity(request);
   const course = courseFor(field(request.data?.courseId));

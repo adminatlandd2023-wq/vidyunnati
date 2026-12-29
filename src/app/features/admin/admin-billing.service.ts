@@ -8,6 +8,10 @@ export interface BillingMaster { id: string; type: 'sac' | 'purpose'; code: stri
 export interface BillingData { customers: BillingCustomer[]; subscriptions: Subscription[]; masters: BillingMaster[]; todos: Array<{ id: string; title: string; status: string }>; }
 export type BusinessSettings = Record<string, string>;
 export interface InvoiceTestPreview { previewId: string; number: string; customerId: string; recipient: string; customerName: string; servicePeriod: string; currency: string; amount: number; dueDate: string; test: boolean; pdfBase64: string; }
+export interface InvoiceRegisterRow { id: string; customerId: string; customerName: string; customerEmail: string; invoice?: { number: string; serviceMonth: string; totalMinor: number; dueDate: string; }; status: string; paymentStatus?: string; amountPaidMinor?: number; emailStatus?: string; lastError?: string; storagePath?: string; }
+export interface BillingRunRow { id: string; serviceMonth: string; source: string; status: string; failedCount?: number; eligibleCount?: number; }
+export interface PaymentRow { id: string; paymentId: string; customerId: string; invoiceId?: string; paymentDate: string; paymentCurrency: string; grossForeignAmountMinor: number; reconciliationStatus: string; bankReference?: string; }
+export interface InvoiceRegisterData { invoices: InvoiceRegisterRow[]; billingRuns: BillingRunRow[]; payments: PaymentRow[]; }
 
 @Injectable({ providedIn: 'root' })
 export class AdminBillingService {
@@ -43,5 +47,17 @@ export class AdminBillingService {
   async invoiceTestEmailStatus(mailId: string): Promise<{ status: string; error: string | null }> {
     const callable = httpsCallable<{ mailId: string }, { status: string; error: string | null }>(this.functions(), 'getInvoiceTestEmailStatus');
     return (await callable({ mailId })).data;
+  }
+  async invoiceRegister(): Promise<InvoiceRegisterData> {
+    const callable = httpsCallable<void, InvoiceRegisterData>(this.functions(), 'listInvoiceRegister', { timeout: 30000 });
+    return (await callable()).data;
+  }
+  async retryInvoiceEmail(invoiceId: string): Promise<string> {
+    const callable = httpsCallable<{ invoiceId: string }, { status: string }>(this.functions(), 'retryInvoiceEmail', { timeout: 60000 });
+    return (await callable({ invoiceId })).data.status;
+  }
+  async recordPayment(input: { customerId: string; invoiceId?: string; paymentDate: string; amountMinor: number; currency: string; bankReference: string; }): Promise<{ reconciliationStatus: string; paymentStatus?: string; allocatedMinor: number; unallocatedMinor: number; duplicate?: boolean }> {
+    const callable = httpsCallable<typeof input, { reconciliationStatus: string; paymentStatus?: string; allocatedMinor: number; unallocatedMinor: number; duplicate?: boolean }>(this.functions(), 'recordPayment');
+    return (await callable(input)).data;
   }
 }

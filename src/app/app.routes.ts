@@ -33,6 +33,7 @@ export const routes: Routes = [
         { path: 'billing', loadComponent: () => import('./features/admin/billing.component').then((m) => m.BillingComponent), canDeactivate: [adminUnsavedGuard] },
         { path: 'masters', loadComponent: () => import('./features/admin/billing-masters.component').then((m) => m.BillingMastersComponent), canDeactivate: [adminUnsavedGuard] },
         { path: 'business', loadComponent: () => import('./features/admin/business-settings.component').then((m) => m.BusinessSettingsComponent), canDeactivate: [adminUnsavedGuard] },
+        { path: 'invoices', loadComponent: () => import('./features/admin/invoice-register.component').then((m) => m.InvoiceRegisterComponent), canDeactivate: [adminUnsavedGuard] },
         { path: 'invoice-test', loadComponent: () => import('./features/admin/invoice-test.component').then((m) => m.InvoiceTestComponent), canDeactivate: [adminUnsavedGuard] },
         { path: '', pathMatch: 'full', redirectTo: 'users' }
       ] },

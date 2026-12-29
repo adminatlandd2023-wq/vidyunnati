@@ -14,6 +14,7 @@ export class AdminComponent {
     { label: 'Customers & subscriptions', path: '/admin/billing' },
     { label: 'Billing setup', path: '/admin/masters' },
     { label: 'Business settings', path: '/admin/business' },
+    { label: 'Invoice register', path: '/admin/invoices' },
     { label: 'Invoice test', path: '/admin/invoice-test' }
   ];
 
