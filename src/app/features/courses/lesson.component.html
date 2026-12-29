@@ -35,3 +35,4 @@
   </div>
 </main>
 <div class="loading-state" *ngIf="loading">Loading lesson…</div>
+<div class="loading-state lesson-error" *ngIf="!loading && lessonError" role="alert"><p>{{ lessonError }}</p><button class="button button-primary" type="button" (click)="retryLesson()">Try again</button></div>

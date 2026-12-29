@@ -43,11 +43,17 @@ export class LessonComponent implements OnInit, OnDestroy {
   previous?: LessonPointer;
   next?: LessonPointer;
   loading = true;
+  lessonError = '';
 
   ngOnInit(): void {
+    this.subscribeToLesson();
+    window.addEventListener('scroll', this.scrollHandler, { passive: true });
+  }
+
+  private subscribeToLesson(): void {
     this.routeSubscription = this.route.paramMap.pipe(
       switchMap((params) => this.courseService.getCourse(params.get('courseId') ?? ''))
-    ).subscribe((course) => {
+    ).subscribe({ next: (course) => {
       const params = this.route.snapshot.paramMap;
       const moduleId = params.get('moduleId') ?? '';
       const lessonId = params.get('lessonId') ?? '';
@@ -66,6 +72,7 @@ export class LessonComponent implements OnInit, OnDestroy {
       }
 
       this.course = course;
+      this.lessonError = '';
       this.currentModule = module;
       this.lesson = lesson;
       this.markdownUrl = lesson.contentPath;
@@ -83,8 +90,10 @@ export class LessonComponent implements OnInit, OnDestroy {
       this.isAlreadyComplete = this.progress.isLessonComplete(username, course.id, lesson.id);
       this.setAdjacentLessons(course, location);
       window.scrollTo({ top: 0, behavior: 'auto' });
-    });
-    window.addEventListener('scroll', this.scrollHandler, { passive: true });
+    }, error: () => {
+      this.loading = false;
+      this.lessonError = 'The lesson could not be loaded. Check your connection and try again.';
+    }});
   }
 
   ngOnDestroy(): void {
@@ -242,6 +251,14 @@ export class LessonComponent implements OnInit, OnDestroy {
   }
 
   closeDrawers(): void { this.leftOpen = false; this.rightOpen = false; }
+
+  retryLesson(): void {
+    this.loading = true;
+    this.lessonError = '';
+    this.routeSubscription?.unsubscribe();
+    this.courseService.reload();
+    this.subscribeToLesson();
+  }
 
 
   getCoursePercentage(): number {

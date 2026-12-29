@@ -65,3 +65,13 @@ test('catalogue keeps its page, grid, card, and loading styles together', () => 
   }
   assert.match(css, /@media\(max-width:767px\)/);
 });
+
+test('lesson refresh failures leave loading and expose retry', () => {
+  const lesson = read('src/app/features/courses/lesson.component.ts');
+  const template = read('src/app/features/courses/lesson.component.html');
+  assert.match(lesson, /lessonError = ''/);
+  assert.match(lesson, /error: \(\) =>/);
+  assert.match(lesson, /retryLesson\(\)/);
+  assert.match(template, /Try again/);
+  assert.match(read('src/app/core/services/course.service.ts'), /courseData from '\.\.\/\.\.\/\.\.\/assets\/data\/courses\.json'/);
+});

@@ -1,16 +1,14 @@
-import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
-import { Observable, defer, map, retry, shareReplay } from 'rxjs';
+import { Observable, map, of, shareReplay } from 'rxjs';
 import { Course } from '../models';
+import courseData from '../../../assets/data/courses.json';
 
 @Injectable({ providedIn: 'root' })
 export class CourseService {
-  private readonly http = inject(HttpClient);
   private coursesRequest$?: Observable<Course[]>;
 
   getCourses(): Observable<Course[]> {
-    this.coursesRequest$ ??= defer(() => this.http.get<Course[]>('assets/data/courses.json')).pipe(
-      retry({ count: 2, delay: 250 }),
+    this.coursesRequest$ ??= of(courseData as Course[]).pipe(
       map(courses => {
         if (!Array.isArray(courses)) throw new Error('The course catalogue has an invalid format.');
         return courses;
