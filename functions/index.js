@@ -10,6 +10,7 @@ import { EMAIL_PATTERN, EMAIL_REQUEST_LIMIT, IP_REQUEST_LIMIT, nextWindow } from
 import { buildDirectory, membershipState, subscriptionAccessStatus } from './membership-directory.js';
 import { missingRequiredCustomerFields, customerDetailsForApproval, subscriptionDetailsForApproval, pricingTermsWithChange, priceForServiceMonth } from './billing-policy.js';
 import { createInvoiceTestCallables } from './invoice-callables.js';
+import { createProductionInvoiceFunctions } from './invoice-production.js';
 initializeApp();
 const db = getFirestore();
 const courses = JSON.parse(readFileSync(new URL('./courses.json', import.meta.url), 'utf8').replace(/^\uFEFF/, ''));
@@ -427,6 +428,7 @@ export const saveBusinessSettings = onCall(options, async request => {
   return { ok: true };
 });
 export const { sendInvoicePreview, sendInvoiceTestEmail, getInvoiceTestEmailStatus } = createInvoiceTestCallables({ db, requireCurrentAdmin, options });
+export const { runInvoiceMonth, scheduledInvoiceRun } = createProductionInvoiceFunctions({ db, requireCurrentAdmin });
 export const startConversation = onCall(options, async request => {
   const caller = identity(request);
   const course = courseFor(field(request.data?.courseId));

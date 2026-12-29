@@ -39,7 +39,13 @@ export function testInvoiceNumber(prefix, financialYear, sequence) {
   return `TEST-${prefix}/${financialYear}/${String(sequence).padStart(4, '0')}`;
 }
 
-export function buildInvoiceTestSnapshot({ customer, subscription, settings, sac, customerId, serviceMonth, number, generatedAt }) {
+export function issuedInvoiceNumber(prefix, financialYear, sequence) {
+  if (!/^[A-Z0-9-]{2,20}$/.test(prefix) || !/^\d{4}$/.test(financialYear) || !Number.isSafeInteger(sequence) || sequence < 1)
+    throw new Error('Invoice numbering settings are incomplete.');
+  return `${prefix}/${financialYear}/${String(sequence).padStart(3, '0')}`;
+}
+
+function buildInvoiceSnapshot({ customer, subscription, settings, sac, customerId, serviceMonth, number, generatedAt, issueDate, test }) {
   if (!validServiceMonth(serviceMonth)) throw new Error('Choose a valid service month.');
   const firstMonth = firstBillableMonth(subscription?.startDate);
   if (!firstMonth) throw new Error('Review the subscription start date before testing an invoice.');
@@ -55,15 +61,19 @@ export function buildInvoiceTestSnapshot({ customer, subscription, settings, sac
       !settings?.invoiceNumberPrefix)
     throw new Error('Complete Business settings before testing an invoice.');
   if (!sac?.code) throw new Error('Configure the SAC master before testing an invoice.');
+  if (!test && settings.gstRegistrationStatus?.toLowerCase() !== 'unregistered')
+    throw new Error('Automatic invoicing requires a reviewed tax setup for the current GST status.');
+  if (!test && (subscription.status !== 'active' || subscription.billingFrequency !== 'Monthly' || subscription.billingCycle !== 'Calendar month' || subscription.billingTiming !== 'Arrears'))
+    throw new Error('Only active monthly calendar subscriptions billed in arrears can be invoiced.');
   const price = priceForServiceMonth(subscription, serviceMonth);
   if (!Number.isSafeInteger(price.monthlyFeeMinor) || price.monthlyFeeMinor < 0)
     throw new Error('The monthly price is invalid.');
   const period = servicePeriod(serviceMonth, Number(subscription.paymentDueDay || 5));
   return {
-    test: true, number, financialYear: financialYearCode(serviceMonth), customerId,
+    test, number, financialYear: financialYearCode(test ? serviceMonth : issueDate.slice(0, 7)), customerId,
     subscriptionId: subscription.subscriptionId, serviceMonth,
     servicePeriodStart: period.start, servicePeriodEnd: period.end,
-    illustrativeIssueDate: period.illustrativeIssueDate, dueDate: period.dueDate,
+    illustrativeIssueDate: period.illustrativeIssueDate, issueDate: test ? null : issueDate, dueDate: period.dueDate,
     generatedAt, quantity: 1, unit: 'Month', currency: price.currency,
     unitPriceMinor: price.monthlyFeeMinor, discountMinor: 0, subtotalMinor: price.monthlyFeeMinor,
     taxAmountMinor: 0, totalMinor: price.monthlyFeeMinor,
@@ -80,4 +90,14 @@ export function buildInvoiceTestSnapshot({ customer, subscription, settings, sac
       ifscCode: settings.ifscCode, bankBranchAddress: settings.bankBranchAddress || '',
       defaultPurposeCode: settings.defaultPurposeCode || '' }
   };
+}
+
+export function buildInvoiceTestSnapshot(args) {
+  return buildInvoiceSnapshot({ ...args, issueDate: args.generatedAt.slice(0, 10), test: true });
+}
+
+export function buildIssuedInvoiceSnapshot(args) {
+  if (!/^20\d{2}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(args.issueDate))
+    throw new Error('Invoice issue date is invalid.');
+  return buildInvoiceSnapshot({ ...args, test: false });
 }

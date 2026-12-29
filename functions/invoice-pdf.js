@@ -18,11 +18,12 @@ function addressLines(address) {
     .filter(Boolean).join('\n');
 }
 
-export function renderInvoiceTestPdf(invoice) {
+export function renderInvoicePdf(invoice) {
+  const test = invoice.test === true;
   return new Promise((resolve, reject) => {
     const doc = new PDFDocument({ size: 'A4', margin: 0, compress: true, info: {
-      Title: `${invoice.number} - invoice test`, Author: 'Vidyunnati',
-      Subject: 'Test document only; no invoice or payment obligation'
+      Title: `${invoice.number} - ${test ? 'invoice test' : 'commercial invoice'}`, Author: 'Vidyunnati',
+      Subject: test ? 'Test document only; no invoice or payment obligation' : `Online educational services for ${invoice.serviceMonth}`
     } });
     const chunks = [];
     doc.on('data', chunk => chunks.push(chunk));
@@ -35,11 +36,11 @@ export function renderInvoiceTestPdf(invoice) {
     doc.font('Manrope').fontSize(20).fillColor(COLOR.white).text('VIDYUNNATI', 42, 32);
     doc.fontSize(9).fillColor('#D7C8D2').text('SA HUF  /  ONLINE EDUCATIONAL SERVICES', 43, 65);
     doc.roundedRect(430, 29, 122, 28, 6).fill(COLOR.pink);
-    doc.fontSize(9).fillColor(COLOR.white).text('TEST DOCUMENT', 439, 38, { width: 105, align: 'center' });
-    doc.fontSize(23).fillColor(COLOR.white).text('Invoice preview', 42, 96);
+    doc.fontSize(9).fillColor(COLOR.white).text(test ? 'TEST DOCUMENT' : 'INVOICE', 439, 38, { width: 105, align: 'center' });
+    doc.fontSize(23).fillColor(COLOR.white).text(test ? 'Invoice preview' : 'Commercial invoice', 42, 96);
     doc.fontSize(10).fillColor('#D7C8D2').text(invoice.number, 42, 129);
 
-    doc.save().fillColor('#F7ECF2').opacity(0.45).rotate(-28, { origin: [300, 450] })
+    if (test) doc.save().fillColor('#F7ECF2').opacity(0.45).rotate(-28, { origin: [300, 450] })
       .fontSize(42).text('TEST  •  NOT ISSUED', 32, 430, { width: 535, align: 'center' }).restore();
 
     label(doc, 'Bill from', 43, 184, 230);
@@ -56,10 +57,11 @@ export function renderInvoiceTestPdf(invoice) {
     doc.moveTo(43, 330).lineTo(552, 330).strokeColor(COLOR.line).stroke();
     label(doc, 'Service period', 43, 345, 155);
     value(doc, `${invoice.servicePeriodStart} to ${invoice.servicePeriodEnd}`, 43, 362, 185, 9);
-    label(doc, 'Illustrative issue date', 257, 345, 145);
-    value(doc, invoice.illustrativeIssueDate, 257, 362, 120, 9);
+    label(doc, test ? 'Illustrative issue date' : 'Issue date', 257, 345, 145);
+    value(doc, test ? invoice.illustrativeIssueDate : invoice.issueDate, 257, 362, 120, 9);
     label(doc, 'Payment due', 439, 345, 113);
     value(doc, invoice.dueDate, 439, 362, 113, 9);
+    if (!test) value(doc, `Services received in ${invoice.customer.servicesCountry}`, 43, 385, 400, 8);
 
     doc.roundedRect(43, 404, 509, 39, 5).fill(COLOR.pale);
     label(doc, 'Description', 55, 416, 260);
@@ -69,7 +71,8 @@ export function renderInvoiceTestPdf(invoice) {
     value(doc, `${invoice.quantity} ${invoice.unit}`, 352, 453, 75, 9);
     value(doc, money(invoice.unitPriceMinor, invoice.currency), 428, 453, 110, 9);
     doc.moveTo(43, 493).lineTo(552, 493).strokeColor(COLOR.line).stroke();
-    value(doc, `SAC ${invoice.sacCode}${invoice.sacVerified ? '' : '  (verification pending)'}`, 55, 505, 310, 8);
+    if (test || invoice.sacVerified) value(doc, `SAC ${invoice.sacCode}${invoice.sacVerified ? '' : '  (verification pending)'}`, 55, 505, 310, 8);
+    else value(doc, 'GST not charged - supplier unregistered', 55, 505, 310, 8);
 
     const amounts = [
       ['Subtotal', invoice.subtotalMinor], ['Discount', invoice.discountMinor], ['Tax', invoice.taxAmountMinor]
@@ -85,12 +88,18 @@ export function renderInvoiceTestPdf(invoice) {
     label(doc, 'Remittance details', 43, 666, 240);
     value(doc, `${invoice.business.bankName}  ·  ${invoice.business.bankAccountNumber}`, 43, 684, 290, 9);
     value(doc, `IFSC ${invoice.business.ifscCode}`, 43, 701, 290, 9);
-    if (invoice.business.defaultPurposeCode) value(doc, `Expected purpose code ${invoice.business.defaultPurposeCode}`, 43, 718, 300, 8);
+    if (test && invoice.business.defaultPurposeCode) value(doc, `Expected purpose code ${invoice.business.defaultPurposeCode}`, 43, 718, 300, 8);
+    if (!test) value(doc, `Payment reference ${invoice.number}`, 43, 718, 300, 8);
+    if (!test && invoice.customer.servicesCountry !== 'India') value(doc, 'For international transfer instructions, reply to the billing email.', 43, 735, 505, 8);
 
     doc.moveTo(43, 755).lineTo(552, 755).strokeColor(COLOR.line).stroke();
     doc.font('Manrope').fontSize(8).fillColor(COLOR.muted)
-      .text('TEST ONLY. Not an issued invoice, tax document, or payment request.', 43, 766, { width: 509 });
-    doc.text(`Generated ${invoice.generatedAt}  ·  ${invoice.customerId}  ·  ${invoice.subscriptionId}`, 43, 787, { width: 509 });
+      .text(test ? 'TEST ONLY. Not an issued invoice, tax document, or payment request.' :
+        `Billing questions: ${invoice.business.businessEmail}  ·  Authorised signatory: ${invoice.business.authorisedSignatory}`, 43, 766, { width: 509 });
+    doc.text(test ? `Generated ${invoice.generatedAt}  ·  ${invoice.customerId}  ·  ${invoice.subscriptionId}` :
+      `Customer ${invoice.customerId}  ·  Subscription ${invoice.subscriptionId}  ·  Issued ${invoice.issueDate}`, 43, 787, { width: 509 });
     doc.end();
   });
 }
+
+export function renderInvoiceTestPdf(invoice) { return renderInvoicePdf(invoice); }

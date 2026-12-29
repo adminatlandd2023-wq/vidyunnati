@@ -1,8 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { buildInvoiceTestSnapshot, financialYearCode, firstBillableMonth, servicePeriod, testInvoiceNumber } from './invoice-test-policy.js';
-import { renderInvoiceTestPdf } from './invoice-pdf.js';
-import { buildTestInvoiceMessage } from './gmail-delivery.js';
+import { buildInvoiceTestSnapshot, buildIssuedInvoiceSnapshot, financialYearCode, firstBillableMonth, issuedInvoiceNumber, servicePeriod, testInvoiceNumber } from './invoice-test-policy.js';
+import { renderInvoicePdf, renderInvoiceTestPdf } from './invoice-pdf.js';
+import { buildInvoiceMessage, buildTestInvoiceMessage } from './gmail-delivery.js';
+import { billingDate, invoiceDocumentId, invoiceEligibility } from './invoice-production.js';
 
 const customer = { email: 'learner@example.com', legalName: 'Learner Name', billingName: 'Learner Name',
   billingAddress: { line1: '1 Main Street', city: 'Dallas', stateProvince: 'Texas', postalCode: '75001', country: 'United States' },
@@ -52,4 +53,32 @@ test('renders a PDF and attaches those exact bytes to a test MIME message', asyn
   assert.match(raw, /Content-Type: application\/pdf/);
   assert.ok(raw.includes(pdf.toString('base64').slice(0, 76)));
   assert.match(raw, /To: test@example.com/);
+});
+
+test('production invoices use a separate financial-year sequence and actual issue date', async () => {
+  const number = issuedInvoiceNumber('SAHUF', '2627', 1);
+  const invoice = buildIssuedInvoiceSnapshot({ ...args, subscription: { ...subscription, startDate: '2026-12-25', status: 'active',
+    billingFrequency: 'Monthly', billingCycle: 'Calendar month', billingTiming: 'Arrears' },
+    serviceMonth: '2026-12', number, issueDate: '2026-12-29' });
+  assert.equal(number, 'SAHUF/2627/001');
+  assert.equal(invoice.test, false);
+  assert.equal(invoice.issueDate, '2026-12-29');
+  assert.equal(invoice.dueDate, '2027-01-05');
+  const pdf = await renderInvoicePdf(invoice);
+  assert.equal(pdf.subarray(0, 5).toString(), '%PDF-');
+  assert.equal((pdf.toString('latin1').match(/\/Type \/Page\b/g) || []).length, 1);
+  const mime = Buffer.from(buildInvoiceMessage({ sender: 'admin@example.com', recipient: 'learner@example.com', invoice, pdf }), 'base64url').toString();
+  assert.match(mime, /Subject: Your Vidyunnati invoice SAHUF\/2627\/001 - December 2026/);
+  assert.ok(mime.includes(pdf.toString('base64').slice(0, 76)));
+  assert.doesNotMatch(mime, /Subject: TEST/);
+});
+
+test('production billing excludes after-25 starts and is stable under reruns', () => {
+  const active = { ...subscription, status: 'active' };
+  assert.equal(invoiceEligibility(active, '2026-12'), 'First billable month is 2027-01.');
+  assert.equal(invoiceEligibility({ ...active, startDate: '2026-12-25' }, '2026-12'), null);
+  assert.equal(invoiceEligibility({ ...active, startDate: null }, '2026-12'), 'Subscription start date needs review.');
+  assert.equal(invoiceEligibility({ ...subscription, status: 'revoked' }, '2026-12'), 'Subscription is not active.');
+  assert.equal(invoiceDocumentId('CUST-0003', '2026-12'), 'CUST-0003_2026-12');
+  assert.equal(billingDate(new Date('2026-12-24T20:00:00Z')), '2026-12-25');
 });
