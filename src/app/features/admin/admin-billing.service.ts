@@ -7,6 +7,7 @@ export interface Subscription { id: string; subscriptionId: string; customerId: 
 export interface BillingMaster { id: string; type: 'sac' | 'purpose'; code: string; description: string; verified?: boolean; }
 export interface BillingData { customers: BillingCustomer[]; subscriptions: Subscription[]; masters: BillingMaster[]; todos: Array<{ id: string; title: string; status: string }>; }
 export type BusinessSettings = Record<string, string>;
+export interface InvoiceTestPreview { previewId: string; number: string; customerId: string; recipient: string; customerName: string; servicePeriod: string; currency: string; amount: number; dueDate: string; test: boolean; pdfBase64: string; }
 
 @Injectable({ providedIn: 'root' })
 export class AdminBillingService {
@@ -31,9 +32,9 @@ export class AdminBillingService {
     const callable = httpsCallable<{ settings: BusinessSettings }, { ok: boolean }>(this.functions(), 'saveBusinessSettings');
     await callable({ settings });
   }
-  async invoicePreview(customerId: string): Promise<{ previewId: string; customerId: string; recipient: string; customerName: string; servicePeriod: string; currency: string; amount: number; dueDate: string; test: boolean }> {
-    const callable = httpsCallable<{ customerId: string }, { ok: boolean; preview: { previewId: string; customerId: string; recipient: string; customerName: string; servicePeriod: string; currency: string; amount: number; dueDate: string; test: boolean } }>(this.functions(), 'sendInvoicePreview');
-    return (await callable({ customerId })).data.preview;
+  async invoicePreview(customerId: string, serviceMonth: string): Promise<InvoiceTestPreview> {
+    const callable = httpsCallable<{ customerId: string; serviceMonth: string }, { ok: boolean; preview: InvoiceTestPreview }>(this.functions(), 'sendInvoicePreview', { timeout: 60000 });
+    return (await callable({ customerId, serviceMonth })).data.preview;
   }
   async sendInvoiceTestEmail(previewId: string, recipient: string): Promise<string> {
     const callable = httpsCallable<{ previewId: string; recipient: string }, { mailId: string }>(this.functions(), 'sendInvoiceTestEmail');

@@ -8,7 +8,8 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { EMAIL_PATTERN, EMAIL_REQUEST_LIMIT, IP_REQUEST_LIMIT, nextWindow } from './membership-policy.js';
 import { buildDirectory, membershipState, subscriptionAccessStatus } from './membership-directory.js';
-import { missingRequiredCustomerFields, customerDetailsForApproval, subscriptionDetailsForApproval, pricingTermsWithChange, priceForServiceMonth, invoicePreviewForCustomer, escapeInvoiceHtml } from './billing-policy.js';
+import { missingRequiredCustomerFields, customerDetailsForApproval, subscriptionDetailsForApproval, pricingTermsWithChange, priceForServiceMonth } from './billing-policy.js';
+import { createInvoiceTestCallables } from './invoice-callables.js';
 initializeApp();
 const db = getFirestore();
 const courses = JSON.parse(readFileSync(new URL('./courses.json', import.meta.url), 'utf8').replace(/^\uFEFF/, ''));
@@ -425,49 +426,7 @@ export const saveBusinessSettings = onCall(options, async request => {
   await batch.commit();
   return { ok: true };
 });
-export const sendInvoicePreview = onCall(options, async request => {
-  const caller = await requireCurrentAdmin(request);
-  const customerId = field(request.data?.customerId, 40);
-  const [customerSnapshot, subscriptionSnapshot] = await Promise.all([db.doc('customers/' + customerId).get(), db.doc('subscriptions/' + customerId).get()]);
-  if (!customerSnapshot.exists || !subscriptionSnapshot.exists) throw new HttpsError('not-found', 'Customer subscription not found.');
-  const customer = customerSnapshot.data();
-  const subscription = subscriptionSnapshot.data();
-  if (!customer?.email) throw new HttpsError('failed-precondition', 'Customer email is missing.');
-  const preview = invoicePreviewForCustomer(customer, subscription, customerId, billingToday());
-  const log = await db.collection('email_logs').add({ type: 'invoice_preview', customerId, recipient: customer.email, status: 'preview_only', preview, createdBy: caller.uid, createdAt: FieldValue.serverTimestamp() });
-  return { ok: true, preview: { ...preview, previewId: log.id } };
-});
-export const sendInvoiceTestEmail = onCall(options, async request => {
-  const caller = await requireCurrentAdmin(request);
-  const previewId = field(request.data?.previewId, 100);
-  const recipient = email(request.data?.recipient);
-  if (!EMAIL_PATTERN.test(recipient)) throw new HttpsError('invalid-argument', 'Enter a valid test recipient email.');
-  const settings = await db.doc('business_settings/default').get();
-  if (settings.data()?.invoiceTestEmailEnabled !== true)
-    throw new HttpsError('failed-precondition', 'Test email delivery is not configured. Enable the Firebase Trigger Email extension first.');
-  const logRef = db.doc('email_logs/' + previewId);
-  const mailRef = db.collection('mail').doc();
-  await db.runTransaction(async tx => {
-    const log = await tx.get(logRef);
-    if (!log.exists || log.data()?.type !== 'invoice_preview' || log.data()?.createdBy !== caller.uid)
-      throw new HttpsError('not-found', 'Invoice preview not found. Create a new preview.');
-    if (log.data()?.status !== 'preview_only') throw new HttpsError('failed-precondition', 'This preview was already queued. Create a new preview to send again.');
-    const preview = log.data().preview;
-    const subject = `TEST · Vidyunnati invoice preview · ${preview.servicePeriod}`;
-    const html = `<div style="font-family:Arial,sans-serif;background:#100d13;color:#f4edf3;padding:28px"><h1 style="color:#f078a3">Vidyunnati</h1><p>TEST PREVIEW — no invoice or payment obligation is created.</p><p>Hello ${escapeInvoiceHtml(preview.customerName)},</p><p>This is a preview of your monthly learning subscription invoice.</p><p>Service period: <strong>${escapeInvoiceHtml(preview.servicePeriod)}</strong><br>Amount: <strong>${escapeInvoiceHtml(preview.currency)} ${Number(preview.amount).toFixed(2)}</strong><br>Payment due: <strong>${escapeInvoiceHtml(preview.dueDate)}</strong></p><p>Thank you for learning with Vidyunnati.</p></div>`;
-    tx.create(mailRef, { to: recipient, message: { subject, html }, createdAt: FieldValue.serverTimestamp() });
-    tx.update(logRef, { status: 'queued', testRecipient: recipient, mailId: mailRef.id, queuedAt: FieldValue.serverTimestamp() });
-  });
-  return { ok: true, mailId: mailRef.id };
-});
-export const getInvoiceTestEmailStatus = onCall(options, async request => {
-  await requireCurrentAdmin(request);
-  const mailId = field(request.data?.mailId, 100);
-  const snapshot = await db.doc('mail/' + mailId).get();
-  if (!snapshot.exists) throw new HttpsError('not-found', 'Test email queue entry not found.');
-  const delivery = snapshot.data()?.delivery;
-  return { status: delivery?.state || 'QUEUED', error: delivery?.error || null };
-});
+export const { sendInvoicePreview, sendInvoiceTestEmail, getInvoiceTestEmailStatus } = createInvoiceTestCallables({ db, requireCurrentAdmin, options });
 export const startConversation = onCall(options, async request => {
   const caller = identity(request);
   const course = courseFor(field(request.data?.courseId));
