@@ -586,7 +586,7 @@ export const requestVirtualConnect = onCall(options, async request => {
   await requestRef.set({ notifiedAt: now, updatedAt: FieldValue.serverTimestamp() }, { merge: true });
   return { ok: true, alreadyRequested: false, notifiedDevices: result.successCount };
 });
-export const notifyNewMessage = onDocumentCreated({ ...options, document: 'conversations/{conversationId}/messages/{messageId}' }, async event => {
+export const notifyNewMessage = onDocumentCreated({ ...membershipAdminOptions, document: 'conversations/{conversationId}/messages/{messageId}' }, async event => {
   const message = event.data?.data();
   if (!message) return;
   const conversation = (await db.doc('conversations/' + event.params.conversationId).get()).data();
