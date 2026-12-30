@@ -13,3 +13,14 @@ Monitoring and adjustment help a routine fit the child's real circumstances rath
 Write one observation, one child suggestion, and one next step.
 
 **Evidence:** [Public-health or pediatric guidance](https://www.cdc.gov/parenting-toddlers/structure-rules/index.html). Adapt to your child's age and needs. Reviewed 25 December 2026.
+## Apply it
+
+Use **Review a Habit Without Blame** to write a five-minute practice plan: starting position, duration or repetitions, rest, one form cue, and one progression rule. Record how it felt so the next change is deliberate.
+
+## Check yourself
+
+What should you feel, what should you not feel, and what easier variation would you use? Name one reason to stop rather than push through.
+
+## Safety note
+
+This is general education, not diagnosis or individual medical advice. Stop for sharp pain, dizziness, unusual breathlessness, loss of control, or worsening symptoms, and seek an appropriately qualified professional when needed.

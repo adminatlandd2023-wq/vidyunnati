@@ -12,3 +12,14 @@ Estimate monthly ownership cost including fuel and maintenance, not just EMI.
 
 > [!NOTE]
 > Educational material only. Use the current lender agreement and, when needed, qualified advice for your situation.
+## Apply it
+
+Use **Vehicle Down Payment and Total Cost** to write a one-page decision note. State the time horizon, amount at risk, assumptions, fees or taxes to verify, and the downside that would change your decision. Include one worked number rather than relying on a headline return.
+
+## Check yourself
+
+Which statement is a fact, which is an assumption, and which is a forecast? What would you verify in the current official source before acting?
+
+## Current-rules check
+
+This is educational content, not personalised financial advice. Verify current Indian tax, regulatory, fee, eligibility, and product rules at the time of use; record the source and review date because they can change.

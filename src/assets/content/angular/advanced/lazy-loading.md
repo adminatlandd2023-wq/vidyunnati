@@ -18,3 +18,17 @@ Make a seldom-used page lazy. Open browser network tools and compare the first l
 **Remember:** Splitting code is useful when it improves the user's actual loading path.
 
 Source: [Angular route loading strategies](https://angular.dev/guide/routing/route-loading-strategies).
+## Apply it
+
+Build or inspect a smallest complete example of **Lazy Loading Features**. Put the code in the location a real project would use, include the required imports, run it with one realistic input, and write down the output you expect.
+
+## Check yourself
+
+What responsibility does **Lazy Loading Features** own, what boundary should it not cross, and which visible test would prove that it works? Name one failure state and how you would diagnose it.
+
+## Common pitfall
+
+Check the Angular, .NET, Java, framework, or tool version before copying an API. Keep state ownership, validation, error handling, and authorization explicit instead of hiding them in a clever fragment.
+
+
+> **Example scope:** The code above is an illustrative fragment. Add the imports, standalone component/test declaration, providers, route context, and template shown in your project before running it; verify the exact Angular 22 API in the linked official guide.

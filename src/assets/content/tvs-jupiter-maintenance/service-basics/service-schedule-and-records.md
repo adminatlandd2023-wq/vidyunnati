@@ -21,3 +21,14 @@ A useful service discussion covers the complaint or symptom, odometer reading, r
 
 > [!IMPORTANT]
 > If a warning lamp, abnormal sound, or braking issue appears, do not wait for the next scheduled service. Have the concern assessed promptly.
+## Apply it
+
+For **Service Schedule and Records**, record the exact model year, variant, and VIN/manual reference before choosing a part, interval, torque value, or fluid. List the tools, safe support, inspection result, and the condition that means “stop and use an authorised workshop.”
+
+## Check yourself
+
+Which step is an owner check, which requires a trained technician, and which source confirms the specification for this exact vehicle?
+
+## Safety note
+
+Never work under a vehicle supported only by a jack. Follow the manufacturer manual, use rated stands and protective equipment, and stop when the diagnosis or repair exceeds your tools or training.

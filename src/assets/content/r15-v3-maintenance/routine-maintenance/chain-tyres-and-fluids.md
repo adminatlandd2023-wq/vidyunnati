@@ -20,3 +20,14 @@ Use the exact oil grade, specification, quantity, and replacement interval presc
 ## Keep a maintenance log
 
 Record the date, odometer reading, work performed, consumables used, and receipts. A clear log makes the next service easier to plan and helps identify unusual changes over time.
+## Apply it
+
+For **Chain, Tyres and Fluids**, record the exact model year, variant, and VIN/manual reference before choosing a part, interval, torque value, or fluid. List the tools, safe support, inspection result, and the condition that means “stop and use an authorised workshop.”
+
+## Check yourself
+
+Which step is an owner check, which requires a trained technician, and which source confirms the specification for this exact vehicle?
+
+## Safety note
+
+Never work under a vehicle supported only by a jack. Follow the manufacturer manual, use rated stands and protective equipment, and stop when the diagnosis or repair exceeds your tools or training.

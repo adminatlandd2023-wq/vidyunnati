@@ -21,3 +21,14 @@ Log search changes while typing quickly. Compare the number of events with and w
 **Remember:** Ask who owns the subscription and when it should stop.
 
 Sources: [Angular RxJS interop](https://angular.dev/ecosystem/rxjs-interop) and [RxJS operators](https://rxjs.dev/guide/operators).
+## Apply it
+
+Build or inspect a smallest complete example of **Observable Streams**. Put the code in the location a real project would use, include the required imports, run it with one realistic input, and write down the output you expect.
+
+## Check yourself
+
+What responsibility does **Observable Streams** own, what boundary should it not cross, and which visible test would prove that it works? Name one failure state and how you would diagnose it.
+
+## Common pitfall
+
+Check the Angular, .NET, Java, framework, or tool version before copying an API. Keep state ownership, validation, error handling, and authorization explicit instead of hiding them in a clever fragment.

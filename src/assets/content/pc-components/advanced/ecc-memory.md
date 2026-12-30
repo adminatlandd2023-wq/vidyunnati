@@ -13,3 +13,14 @@ ECC does not replace backups, application validation, or protection against stor
 List two failures that ECC memory cannot solve.
 
 **Source:** [Further reading](https://www.kingston.com/en/blog/servers-and-data-centers/what-is-ecc-memory-ssd-enterprise). Reviewed 25 December 2026.
+## Apply it
+
+Build or inspect a smallest complete example of **ECC Memory and Error Detection**. Put the code in the location a real project would use, include the required imports, run it with one realistic input, and write down the output you expect.
+
+## Check yourself
+
+What responsibility does **ECC Memory and Error Detection** own, what boundary should it not cross, and which visible test would prove that it works? Name one failure state and how you would diagnose it.
+
+## Common pitfall
+
+Check the Angular, .NET, Java, framework, or tool version before copying an API. Keep state ownership, validation, error handling, and authorization explicit instead of hiding them in a clever fragment.

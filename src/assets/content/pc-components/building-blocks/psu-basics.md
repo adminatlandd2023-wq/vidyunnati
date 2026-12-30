@@ -13,3 +13,14 @@ Use a reputable unit and the cables supplied for that exact PSU model. Modular c
 List the connectors needed for a sample CPU, board, and GPU, then estimate the power budget with headroom.
 
 **Source:** [Further reading](https://www.intel.com/content/www/us/en/content-details/336521/atx-version-3-0-multi-rail-desktop-platform-power-supply-design-guide.html). Reviewed 25 December 2026.
+## Apply it
+
+Build or inspect a smallest complete example of **Power Supply: AC In, DC Out**. Put the code in the location a real project would use, include the required imports, run it with one realistic input, and write down the output you expect.
+
+## Check yourself
+
+What responsibility does **Power Supply: AC In, DC Out** own, what boundary should it not cross, and which visible test would prove that it works? Name one failure state and how you would diagnose it.
+
+## Common pitfall
+
+Check the Angular, .NET, Java, framework, or tool version before copying an API. Keep state ownership, validation, error handling, and authorization explicit instead of hiding them in a clever fragment.

@@ -33,3 +33,14 @@ Move a repeated course-label formatter into a service. Inject it into two compon
 **Remember:** Services describe capabilities and ownership, not a place to put every function.
 
 Source: [Angular dependency injection guide](https://angular.dev/guide/di).
+## Apply it
+
+Build or inspect a smallest complete example of **Services and Dependency Injection**. Put the code in the location a real project would use, include the required imports, run it with one realistic input, and write down the output you expect.
+
+## Check yourself
+
+What responsibility does **Services and Dependency Injection** own, what boundary should it not cross, and which visible test would prove that it works? Name one failure state and how you would diagnose it.
+
+## Common pitfall
+
+Check the Angular, .NET, Java, framework, or tool version before copying an API. Keep state ownership, validation, error handling, and authorization explicit instead of hiding them in a clever fragment.

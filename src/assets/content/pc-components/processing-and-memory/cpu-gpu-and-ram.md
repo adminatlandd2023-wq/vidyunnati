@@ -26,3 +26,14 @@ A powerful GPU does not compensate for insufficient RAM in every workload. Likew
 
 > [!TIP]
 > Compare components using benchmarks from workloads similar to your own. A single synthetic score rarely describes every real application.
+## Apply it
+
+Build or inspect a smallest complete example of **CPU, GPU and RAM**. Put the code in the location a real project would use, include the required imports, run it with one realistic input, and write down the output you expect.
+
+## Check yourself
+
+What responsibility does **CPU, GPU and RAM** own, what boundary should it not cross, and which visible test would prove that it works? Name one failure state and how you would diagnose it.
+
+## Common pitfall
+
+Check the Angular, .NET, Java, framework, or tool version before copying an API. Keep state ownership, validation, error handling, and authorization explicit instead of hiding them in a clever fragment.

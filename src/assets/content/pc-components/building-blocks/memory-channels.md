@@ -13,3 +13,14 @@ Read the exact motherboard manual for preferred slots and supported populations.
 Sketch the installed DIMM slots for a two-module build using the manual, then state how you would verify stability.
 
 **Source:** [Further reading](https://www.kingston.com/en/support/technical/products/desktop-notebook-memory). Reviewed 25 December 2026.
+## Apply it
+
+Build or inspect a smallest complete example of **Memory Channels and Bandwidth**. Put the code in the location a real project would use, include the required imports, run it with one realistic input, and write down the output you expect.
+
+## Check yourself
+
+What responsibility does **Memory Channels and Bandwidth** own, what boundary should it not cross, and which visible test would prove that it works? Name one failure state and how you would diagnose it.
+
+## Common pitfall
+
+Check the Angular, .NET, Java, framework, or tool version before copying an API. Keep state ownership, validation, error handling, and authorization explicit instead of hiding them in a clever fragment.

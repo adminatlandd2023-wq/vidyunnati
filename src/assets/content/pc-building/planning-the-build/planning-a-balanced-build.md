@@ -29,3 +29,14 @@ Avoid spending the entire budget on one component while leaving the power supply
 ## Create a parts list
 
 Record the exact model, price, seller, warranty, dimensions, and compatibility evidence for each part. Recheck the list immediately before purchase because product revisions and stock can change.
+## Apply it
+
+Build or inspect a smallest complete example of **Planning a Balanced Build**. Put the code in the location a real project would use, include the required imports, run it with one realistic input, and write down the output you expect.
+
+## Check yourself
+
+What responsibility does **Planning a Balanced Build** own, what boundary should it not cross, and which visible test would prove that it works? Name one failure state and how you would diagnose it.
+
+## Common pitfall
+
+Check the Angular, .NET, Java, framework, or tool version before copying an API. Keep state ownership, validation, error handling, and authorization explicit instead of hiding them in a clever fragment.

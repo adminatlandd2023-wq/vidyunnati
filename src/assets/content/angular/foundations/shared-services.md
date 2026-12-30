@@ -20,3 +20,14 @@ Find a piece of logic duplicated in two components. Move it to one service and c
 **Remember:** Reuse is easier when the service has a clear purpose.
 
 Source: [Angular services guide](https://angular.dev/guide/di/creating-injectable-service).
+## Apply it
+
+Build or inspect a smallest complete example of **Share Logic with a Service**. Put the code in the location a real project would use, include the required imports, run it with one realistic input, and write down the output you expect.
+
+## Check yourself
+
+What responsibility does **Share Logic with a Service** own, what boundary should it not cross, and which visible test would prove that it works? Name one failure state and how you would diagnose it.
+
+## Common pitfall
+
+Check the Angular, .NET, Java, framework, or tool version before copying an API. Keep state ownership, validation, error handling, and authorization explicit instead of hiding them in a clever fragment.

@@ -20,3 +20,14 @@ Pay attention to warning lamps and messages after the vehicle starts. A red warn
 
 > [!WARNING]
 > Never open a pressurised cooling system while hot, and do not touch high-pressure common-rail diesel fuel components. Leave specialist diesel-system work to a qualified technician.
+## Apply it
+
+For **Before the Drive**, record the exact model year, variant, and VIN/manual reference before choosing a part, interval, torque value, or fluid. List the tools, safe support, inspection result, and the condition that means “stop and use an authorised workshop.”
+
+## Check yourself
+
+Which step is an owner check, which requires a trained technician, and which source confirms the specification for this exact vehicle?
+
+## Safety note
+
+Never work under a vehicle supported only by a jack. Follow the manufacturer manual, use rated stands and protective equipment, and stop when the diagnosis or repair exceeds your tools or training.

@@ -4,7 +4,7 @@
 
 ## Core idea
 
-Regular aerobic activity supports cardiovascular and metabolic health. WHO guidance for adults includes 150?300 minutes of moderate activity or 75?150 minutes of vigorous activity per week, with additional strength activity. Running can contribute to that total, but walking and other movement also count.
+Regular aerobic activity supports cardiovascular and metabolic health. WHO guidance for adults includes 150–300 minutes of moderate activity or 75–150 minutes of vigorous activity per week, with additional strength activity. Running can contribute to that total, but walking and other movement also count.
 
 ## Apply it
 

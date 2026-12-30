@@ -42,3 +42,17 @@ Start by understanding the component model. Then learn how Angular handles data,
 ## A useful first step
 
 Create a small application with a header, a page component, and one reusable card. Keep the component responsibilities narrow and give the project a clear folder structure from the beginning.
+
+> [!NOTE]
+> The examples in this course target Angular 22 and standalone components. Angular APIs evolve; before shipping, verify the exact API and migration guidance against the current supported Angular release and its official documentation.
+## Apply it
+
+Build or inspect a smallest complete example of **What Angular Is**. Put the code in the location a real project would use, include the required imports, run it with one realistic input, and write down the output you expect.
+
+## Check yourself
+
+What responsibility does **What Angular Is** own, what boundary should it not cross, and which visible test would prove that it works? Name one failure state and how you would diagnose it.
+
+## Common pitfall
+
+Check the Angular, .NET, Java, framework, or tool version before copying an API. Keep state ownership, validation, error handling, and authorization explicit instead of hiding them in a clever fragment.

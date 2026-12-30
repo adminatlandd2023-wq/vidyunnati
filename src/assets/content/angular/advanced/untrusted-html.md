@@ -17,3 +17,14 @@ Trace one dynamic value from input to display. Identify where it enters the temp
 **Remember:** Data becomes risky when it is interpreted as code or markup.
 
 Source: [Angular security guide](https://angular.dev/best-practices/security). Reviewed 25 December 2026.
+## Apply it
+
+Build or inspect a smallest complete example of **Treat Dynamic HTML as Untrusted**. Put the code in the location a real project would use, include the required imports, run it with one realistic input, and write down the output you expect.
+
+## Check yourself
+
+What responsibility does **Treat Dynamic HTML as Untrusted** own, what boundary should it not cross, and which visible test would prove that it works? Name one failure state and how you would diagnose it.
+
+## Common pitfall
+
+Check the Angular, .NET, Java, framework, or tool version before copying an API. Keep state ownership, validation, error handling, and authorization explicit instead of hiding them in a clever fragment.

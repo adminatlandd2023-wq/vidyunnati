@@ -12,3 +12,14 @@ Mark a zone on a historical chart and note a possible false breakout.
 
 > [!NOTE]
 > Educational material only. Returns are uncertain; match decisions to your goals and capacity for loss.
+## Apply it
+
+Use **Trends and Price Zones** to write a one-page decision note. State the time horizon, amount at risk, assumptions, fees or taxes to verify, and the downside that would change your decision. Include one worked number rather than relying on a headline return.
+
+## Check yourself
+
+Which statement is a fact, which is an assumption, and which is a forecast? What would you verify in the current official source before acting?
+
+## Current-rules check
+
+This is educational content, not personalised financial advice. Verify current Indian tax, regulatory, fee, eligibility, and product rules at the time of use; record the source and review date because they can change.

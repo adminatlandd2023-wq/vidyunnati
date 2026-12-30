@@ -5,6 +5,7 @@ import { readFileSync } from 'node:fs';
 const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
 const access = read('src/app/features/membership/request-access.component.html');
 const accessCode = read('src/app/features/membership/request-access.component.ts');
+const accessCss = read('src/app/features/membership/request-access.component.scss');
 const users = read('src/app/features/admin/users.component.html');
 const usersCss = read('src/app/features/admin/users.component.scss');
 
@@ -24,6 +25,7 @@ test('access request groups fields and reports invalid inputs beside each requir
   assert.match(access, /value="trial"/);
   assert.match(access, /value="monthly"/);
   assert.match(accessCode, /monthlyPrice/);
+  assert.match(accessCss, /@media\s*\(min-width:\s*601px\)[\s\S]*\.access-card\s*\{\s*width:\s*min\(80vw,\s*1120px\)/);
 });
 
 test('membership review exposes request billing and activity details', () => {

@@ -21,3 +21,14 @@ Write one test for the normal case and one for the empty case of the earlier com
 **Watch for:** Testing only the happy path and forgetting boundaries.
 
 Source: [Microsoft Learn](https://learn.microsoft.com/dotnet/core/testing/unit-testing-csharp-with-xunit). Reviewed 25 December 2026.
+## Apply it
+
+Build or inspect a smallest complete example of **Test a Rule without Infrastructure**. Put the code in the location a real project would use, include the required imports, run it with one realistic input, and write down the output you expect.
+
+## Check yourself
+
+What responsibility does **Test a Rule without Infrastructure** own, what boundary should it not cross, and which visible test would prove that it works? Name one failure state and how you would diagnose it.
+
+## Common pitfall
+
+Check the Angular, .NET, Java, framework, or tool version before copying an API. Keep state ownership, validation, error handling, and authorization explicit instead of hiding them in a clever fragment.

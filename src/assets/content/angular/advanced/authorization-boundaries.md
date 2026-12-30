@@ -13,3 +13,14 @@ Draw the path from a browser request to one protected record. Mark the precise s
 **Remember:** Browser checks guide navigation; trusted checks control data access.
 
 Sources: [Angular route guards](https://angular.dev/guide/routing/route-guards) and [Angular security guide](https://angular.dev/best-practices/security). Reviewed 25 December 2026.
+## Apply it
+
+Build or inspect a smallest complete example of **Enforce Access on the Server**. Put the code in the location a real project would use, include the required imports, run it with one realistic input, and write down the output you expect.
+
+## Check yourself
+
+What responsibility does **Enforce Access on the Server** own, what boundary should it not cross, and which visible test would prove that it works? Name one failure state and how you would diagnose it.
+
+## Common pitfall
+
+Check the Angular, .NET, Java, framework, or tool version before copying an API. Keep state ownership, validation, error handling, and authorization explicit instead of hiding them in a clever fragment.

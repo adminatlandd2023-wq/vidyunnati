@@ -21,3 +21,14 @@ Create a completion toggle. Change both the class and a visible text label from 
 **Remember:** One state value should drive every representation of that state.
 
 Source: [Angular class and style binding](https://angular.dev/guide/templates/binding#css-class-and-style-property-bindings).
+## Apply it
+
+Build or inspect a smallest complete example of **Class and Style Bindings**. Put the code in the location a real project would use, include the required imports, run it with one realistic input, and write down the output you expect.
+
+## Check yourself
+
+What responsibility does **Class and Style Bindings** own, what boundary should it not cross, and which visible test would prove that it works? Name one failure state and how you would diagnose it.
+
+## Common pitfall
+
+Check the Angular, .NET, Java, framework, or tool version before copying an API. Keep state ownership, validation, error handling, and authorization explicit instead of hiding them in a clever fragment.

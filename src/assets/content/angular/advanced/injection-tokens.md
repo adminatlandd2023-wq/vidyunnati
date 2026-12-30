@@ -22,3 +22,14 @@ Replace a hardcoded API base URL in one service with a token. In a test, provide
 **Remember:** Configuration is a dependency that can be supplied at the app, route, or component boundary.
 
 Source: [Angular dependency providers](https://angular.dev/guide/di/dependency-injection-providers). Reviewed 25 December 2026.
+## Apply it
+
+Build or inspect a smallest complete example of **Inject Configuration Through a Token**. Put the code in the location a real project would use, include the required imports, run it with one realistic input, and write down the output you expect.
+
+## Check yourself
+
+What responsibility does **Inject Configuration Through a Token** own, what boundary should it not cross, and which visible test would prove that it works? Name one failure state and how you would diagnose it.
+
+## Common pitfall
+
+Check the Angular, .NET, Java, framework, or tool version before copying an API. Keep state ownership, validation, error handling, and authorization explicit instead of hiding them in a clever fragment.

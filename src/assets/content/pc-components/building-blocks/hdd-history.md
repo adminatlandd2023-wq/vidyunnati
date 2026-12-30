@@ -13,3 +13,14 @@ HDDs remain useful for economical bulk storage, but they are vulnerable to shock
 Choose the better fit for an operating-system drive and a large media archive, then explain the access pattern.
 
 **Source:** [Further reading](https://www.ibm.com/history/ramac). Reviewed 25 December 2026.
+## Apply it
+
+Build or inspect a smallest complete example of **Hard Drives: Moving Heads and Magnetic Bits**. Put the code in the location a real project would use, include the required imports, run it with one realistic input, and write down the output you expect.
+
+## Check yourself
+
+What responsibility does **Hard Drives: Moving Heads and Magnetic Bits** own, what boundary should it not cross, and which visible test would prove that it works? Name one failure state and how you would diagnose it.
+
+## Common pitfall
+
+Check the Angular, .NET, Java, framework, or tool version before copying an API. Keep state ownership, validation, error handling, and authorization explicit instead of hiding them in a clever fragment.
