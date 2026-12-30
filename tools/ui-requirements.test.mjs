@@ -98,3 +98,10 @@ test('invoice test screen exposes isolated membership email tests', () => {
   assert.match(invoice, /do not create an account, change access, or write payment history/);
   assert.match(service, /sendMembershipEmailTest/);
 });
+
+test('authenticated menus close when the document is clicked outside them', () => {
+  const layout = read('src/app/shared/components/authenticated-layout.component.ts');
+  assert.match(layout, /HostListener\('document:click'/);
+  assert.match(layout, /profileOpen = false/);
+  assert.match(layout, /mobileOpen = false/);
+});
