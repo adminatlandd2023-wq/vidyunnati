@@ -32,6 +32,49 @@ export function buildInvoiceMessage({ sender, recipient, invoice, pdf }) {
 
 export function buildTestInvoiceMessage(args) { return buildInvoiceMessage(args); }
 
+function buildPlainTestEmail({ kind, recipient, name, tier, startDate }) {
+  const greeting = name || recipient.split('@')[0];
+  if (kind === 'account_creation') {
+    return {
+      subject: 'TEST: Your Vidyunnati account is ready',
+      plain: `Hello ${greeting},\n\nYour Vidyunnati account has been created. You can sign in with the approved Google account ${recipient}.\n\nTEST ONLY - this message was sent from the Admin email test screen.\n\nVidyunnati`
+    };
+  }
+  return {
+    subject: 'TEST: Your Vidyunnati access is approved',
+    plain: `Hello ${greeting},\n\nYour Vidyunnati ${tier || 'membership'} access has been approved${startDate ? ` from ${startDate}` : ''}. Sign in with the approved Google account ${recipient}.\n\nTEST ONLY - this message was sent from the Admin email test screen.\n\nVidyunnati`
+  };
+}
+
+export function buildMembershipTestMessage({ kind, recipient, name, tier, startDate }) {
+  const copy = buildPlainTestEmail({ kind, recipient, name, tier, startDate });
+  const safeName = escapeInvoiceHtml(name || recipient.split('@')[0]);
+  const title = kind === 'account_creation' ? 'Your account is ready' : 'Your access is approved';
+  const body = kind === 'account_creation'
+    ? `Your Vidyunnati account has been created. Sign in with the approved Google account <strong>${escapeInvoiceHtml(recipient)}</strong>.`
+    : `Your Vidyunnati <strong>${escapeInvoiceHtml(tier || 'membership')}</strong> access has been approved${startDate ? ` from <strong>${escapeInvoiceHtml(startDate)}</strong>` : ''}. Sign in with the approved Google account <strong>${escapeInvoiceHtml(recipient)}</strong>.`;
+  const html = `<div style="background:#17111d;color:#f9edf4;padding:32px;font:15px Manrope,Arial,sans-serif;max-width:640px;margin:auto"><div style="color:#ed75a5;font-weight:bold;letter-spacing:2px">VIDYUNNATI</div><h1 style="font-size:25px;font-weight:700">${title}</h1><p>Hello ${safeName},</p><p>${body}</p><p style="border-top:1px solid #493547;padding-top:16px;color:#ed75a5;font-weight:700">TEST ONLY. Sent from the Admin email test screen.</p><p style="margin-top:28px">Warm regards,<br>Vidyunnati · SA HUF</p></div>`;
+  return { subject: copy.subject, plain: copy.plain, html };
+}
+
+export async function sendMembershipTestEmail(config, { kind, recipient, name, tier, startDate }) {
+  if (!config?.clientId || !config?.clientSecret || !config?.refreshToken || !config?.sender)
+    throw new Error('Gmail API authorization is incomplete.');
+  const message = buildMembershipTestMessage({ kind, recipient, name, tier, startDate });
+  const raw = Buffer.from([
+    `From: ${cleanHeader(config.sender)}`,
+    `To: ${cleanHeader(recipient)}`,
+    `Subject: ${cleanHeader(message.subject)}`,
+    'MIME-Version: 1.0',
+    'Content-Type: text/html; charset=UTF-8', '', message.html,
+  ].join('\r\n')).toString('base64url');
+  const auth = new OAuth2Client(config.clientId, config.clientSecret);
+  auth.setCredentials({ refresh_token: config.refreshToken });
+  const response = await auth.request({ url: 'https://gmail.googleapis.com/gmail/v1/users/me/messages/send', method: 'POST', data: { raw } });
+  if (!response.data?.id) throw new Error('Gmail did not acknowledge the message.');
+  return response.data.id;
+}
+
 export async function sendInvoiceWithGmail(config, { recipient, invoice, pdf }) {
   if (!config?.clientId || !config?.clientSecret || !config?.refreshToken || !config?.sender)
     throw new Error('Gmail API authorization is incomplete.');

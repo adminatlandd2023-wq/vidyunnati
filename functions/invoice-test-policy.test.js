@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { buildInvoiceTestSnapshot, buildIssuedInvoiceSnapshot, financialYearCode, firstBillableMonth, issuedInvoiceNumber, servicePeriod, testInvoiceNumber } from './invoice-test-policy.js';
 import { renderInvoicePdf, renderInvoiceTestPdf } from './invoice-pdf.js';
 import { buildInvoiceMessage, buildTestInvoiceMessage } from './gmail-delivery.js';
+import { buildMembershipTestMessage } from './gmail-delivery.js';
 import { billingDate, invoiceDocumentId, invoiceEligibility, runBillingMonth } from './invoice-production.js';
 
 const customer = { email: 'learner@example.com', legalName: 'Learner Name', billingName: 'Learner Name',
@@ -53,6 +54,17 @@ test('renders a PDF and attaches those exact bytes to a test MIME message', asyn
   assert.match(raw, /Content-Type: application\/pdf/);
   assert.ok(raw.includes(pdf.toString('base64').slice(0, 76)));
   assert.match(raw, /To: test@example.com/);
+});
+
+test('membership email previews are clearly labeled and personalized', () => {
+  const account = buildMembershipTestMessage({ kind: 'account_creation', recipient: 'learner@example.com', name: 'Learner Example' });
+  assert.match(account.subject, /^TEST:/);
+  assert.match(account.html, /Learner Example/);
+  assert.match(account.html, /TEST ONLY/);
+  const approval = buildMembershipTestMessage({ kind: 'access_approval', recipient: 'learner@example.com', name: 'Learner Example', tier: 'trial', startDate: '2027-01-01' });
+  assert.match(approval.subject, /access is approved/);
+  assert.match(approval.html, /trial/);
+  assert.match(approval.html, /2027-01-01/);
 });
 
 test('production invoices use a separate financial-year sequence and actual issue date', async () => {

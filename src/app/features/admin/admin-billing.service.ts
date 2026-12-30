@@ -48,6 +48,10 @@ export class AdminBillingService {
     const callable = httpsCallable<{ mailId: string }, { status: string; error: string | null }>(this.functions(), 'getInvoiceTestEmailStatus');
     return (await callable({ mailId })).data;
   }
+  async sendMembershipEmailTest(kind: 'account_creation' | 'access_approval', customerId: string, recipient: string): Promise<string> {
+    const callable = httpsCallable<{ kind: string; customerId: string; recipient: string }, { mailId: string }>(this.functions(), 'sendMembershipEmailTest');
+    return (await callable({ kind, customerId, recipient })).data.mailId;
+  }
   async invoiceRegister(): Promise<InvoiceRegisterData> {
     const callable = httpsCallable<void, InvoiceRegisterData>(this.functions(), 'listInvoiceRegister', { timeout: 30000 });
     return (await callable()).data;

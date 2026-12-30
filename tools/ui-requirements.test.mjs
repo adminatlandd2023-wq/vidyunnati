@@ -89,3 +89,12 @@ test('lesson refresh failures leave loading and expose retry', () => {
   assert.match(template, /Try again/);
   assert.match(read('src/app/core/services/course.service.ts'), /courseData from '\.\.\/\.\.\/\.\.\/assets\/data\/courses\.json'/);
 });
+
+test('invoice test screen exposes isolated membership email tests', () => {
+  const invoice = read('src/app/features/admin/invoice-test.component.html');
+  const service = read('src/app/features/admin/admin-billing.service.ts');
+  assert.match(invoice, /Test account-created email/);
+  assert.match(invoice, /Test access-approved email/);
+  assert.match(invoice, /do not create an account, change access, or write payment history/);
+  assert.match(service, /sendMembershipEmailTest/);
+});

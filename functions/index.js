@@ -12,6 +12,7 @@ import { missingRequiredCustomerFields, customerDetailsForApproval, subscription
 import { createInvoiceTestCallables } from './invoice-callables.js';
 import { createProductionInvoiceFunctions } from './invoice-production.js';
 import { createInvoiceRegisterCallables } from './invoice-register-callables.js';
+import { createMembershipEmailTestCallables } from './membership-email-test-callables.js';
 initializeApp();
 const db = getFirestore();
 const courses = JSON.parse(readFileSync(new URL('./courses.json', import.meta.url), 'utf8').replace(/^\uFEFF/, ''));
@@ -379,8 +380,8 @@ export const setUserTier = onCall(membershipAdminOptions, async request => {
 const todoFeatures = [
   { id: 'payment-integration', title: 'Payment integration and verification', status: 'deferred', requirementsVersion: 1, requirements: ['Show the member price and expected review time before requesting access.', 'Show billing and payment verification details and require deliberate confirmation before approval.'] },
   { id: 'customer-billing-editing', title: 'Customer billing detail editing', status: 'deferred' },
-  { id: 'test-account-creation-email', title: 'Test account-creation email', status: 'deferred' },
-  { id: 'test-access-approval-email', title: 'Test access-approval email', status: 'deferred' },
+  { id: 'test-account-creation-email', title: 'Test account-creation email', status: 'implemented' },
+  { id: 'test-access-approval-email', title: 'Test access-approval email', status: 'implemented' },
   { id: 'exercise-gif-editor', title: 'Accurate exercise GIF editor', status: 'deferred', description: 'Build an editor for exercise motion, joint poses, muscle highlighting, and GIF export using the human-muscle-rig model as a reference. Validate exercise form and attribution before publishing.', sourceUrl: 'https://github.com/robin38n/human-muscle-rig' }
 ];
 const billingMasters = [
@@ -395,6 +396,9 @@ async function ensureBillingTodos() {
   snapshots.forEach((snapshot, index) => {
     if (!snapshot.exists) {
       batch.create(refs[index], { ...todoFeatures[index], createdAt: FieldValue.serverTimestamp(), updatedAt: FieldValue.serverTimestamp() });
+      missing++;
+    } else if (['test-account-creation-email', 'test-access-approval-email'].includes(todoFeatures[index].id) && snapshot.data()?.status !== 'implemented') {
+      batch.update(refs[index], { status: 'implemented', updatedAt: FieldValue.serverTimestamp() });
       missing++;
     } else if (todoFeatures[index].id === 'payment-integration' && (snapshot.data()?.requirementsVersion || 0) < 1) {
       batch.update(refs[index], { requirements: FieldValue.arrayUnion(...todoFeatures[index].requirements), requirementsVersion: 1, updatedAt: FieldValue.serverTimestamp() });
@@ -488,6 +492,7 @@ export const saveBusinessSettings = onCall(options, async request => {
   return { ok: true };
 });
 export const { sendInvoicePreview, sendInvoiceTestEmail, getInvoiceTestEmailStatus } = createInvoiceTestCallables({ db, requireCurrentAdmin, options });
+export const { sendMembershipEmailTest } = createMembershipEmailTestCallables({ db, requireCurrentAdmin });
 export const { runInvoiceMonth, scheduledInvoiceRun, retryInvoiceEmail } = createProductionInvoiceFunctions({ db, requireCurrentAdmin });
 export const { listInvoiceRegister, recordPayment } = createInvoiceRegisterCallables({ db, requireCurrentAdmin, options });
 export const startConversation = onCall(options, async request => {

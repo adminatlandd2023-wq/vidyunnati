@@ -7,6 +7,16 @@
       <label>Service month<input type="month" name="serviceMonth" [(ngModel)]="serviceMonth" (ngModelChange)="clearPreview()" /></label>
     </div>
     <button class="primary-button" type="button" (click)="generate()" [disabled]="generating() || !customerId || !serviceMonth">{{ generating() ? 'Generating PDF...' : 'Generate test PDF' }}</button>
+    <section class="membership-email-tests" aria-labelledby="membership-email-tests-heading">
+      <h3 id="membership-email-tests-heading">Membership email tests</h3>
+      <p class="test-note">Use the selected learner only to personalize these previews. They do not create an account, change access, or write payment history.</p>
+      <label>Send test emails to<input type="email" name="membershipRecipient" [(ngModel)]="membershipRecipient" autocomplete="email" placeholder="your@email.com" /></label>
+      <div class="email-test-actions">
+        <button class="status-button" type="button" (click)="sendMembershipEmail('account_creation')" [disabled]="membershipEmailing() || !customerId || !membershipRecipient.trim()">{{ membershipEmailing() === 'account_creation' ? 'Sending...' : 'Test account-created email' }}</button>
+        <button class="status-button" type="button" (click)="sendMembershipEmail('access_approval')" [disabled]="membershipEmailing() || !customerId || !membershipRecipient.trim()">{{ membershipEmailing() === 'access_approval' ? 'Sending...' : 'Test access-approved email' }}</button>
+      </div>
+      <p class="success-copy" *ngIf="membershipEmailStatus()" role="status">{{ membershipEmailStatus() }}</p>
+    </section>
     <article class="preview-card" *ngIf="preview() as item">
       <p class="eyebrow">TEST DOCUMENT - NOT ISSUED</p><h3>{{ item.number }}</h3>
       <div class="preview-grid"><span>Customer<strong>{{ item.customerName }}</strong><small>{{ item.recipient }}</small></span><span>Service month<strong>{{ item.servicePeriod }}</strong></span><span>Illustrative total<strong>{{ item.currency }} {{ item.amount | number:'1.2-2' }}</strong></span><span>Illustrative due date<strong>{{ item.dueDate }}</strong></span></div>
