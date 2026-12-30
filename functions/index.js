@@ -181,18 +181,27 @@ export const requestMembershipAccess = onCall(options, async request => {
   } catch (error) {
     if (error?.code !== 'auth/user-not-found') throw new HttpsError('unavailable', 'Account availability could not be checked. Try again later.');
   }
-  if (existingAccount)
-    throw new HttpsError('already-exists', 'An account with this email already exists. Sign in with Google instead.');
+  // Keep the public request endpoint non-enumerating. An attacker must not be
+  // able to distinguish a registered Firebase account from a new email by its
+  // response. Existing accounts are handled by the normal Google sign-in flow.
+  if (existingAccount) {
+    console.info('membership request suppressed for existing account', { emailHash: key(requestedEmail) });
+    return { ok: true, status: 'pending' };
+  }
   const name = typeof request.data?.name === 'string' ? request.data.name.trim().slice(0, 160) : '';
   const ref = db.doc('membershipRequests/' + key(requestedEmail));
   const existing = await ref.get();
   const existingIndex = await customerIndexRef(requestedEmail).get();
   const existingSubscription = existingIndex.exists && existingIndex.data()?.customerId
     ? await db.doc('subscriptions/' + existingIndex.data().customerId).get() : null;
-  if (requestedTier === 'trial' && existingSubscription?.exists && subscriptionAccessStatus(existingSubscription.data(), null, null) === 'approved' && existingSubscription.data()?.tier === 'trial')
-    throw new HttpsError('failed-precondition', 'Your current trial is still active. Request access again after it expires.');
-  if (existingSubscription?.exists && existingSubscription.data()?.tier === 'monthly' && subscriptionAccessStatus(existingSubscription.data(), null, null) === 'approved')
-    return { ok: true, status: 'approved' };
+  if (requestedTier === 'trial' && existingSubscription?.exists && subscriptionAccessStatus(existingSubscription.data(), null, null) === 'approved' && existingSubscription.data()?.tier === 'trial') {
+    console.info('membership request suppressed for active trial', { emailHash: key(requestedEmail) });
+    return { ok: true, status: 'pending' };
+  }
+  if (existingSubscription?.exists && existingSubscription.data()?.tier === 'monthly' && subscriptionAccessStatus(existingSubscription.data(), null, null) === 'approved') {
+    console.info('membership request suppressed for active subscription', { emailHash: key(requestedEmail) });
+    return { ok: true, status: 'pending' };
+  }
   if (existing.exists && existing.data()?.status === 'pending')
     return { ok: true, status: existing.data().status };
   const now = Date.now();

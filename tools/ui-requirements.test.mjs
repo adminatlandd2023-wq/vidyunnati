@@ -105,3 +105,11 @@ test('authenticated menus close when the document is clicked outside them', () =
   assert.match(layout, /profileOpen = false/);
   assert.match(layout, /mobileOpen = false/);
 });
+
+test('membership requests do not expose account-existence responses', () => {
+  const backend = read('functions/index.js');
+  const requestForm = read('src/app/features/membership/request-access.component.ts');
+  assert.match(backend, /membership request suppressed for existing account/);
+  assert.doesNotMatch(backend, /An account with this email already exists/);
+  assert.doesNotMatch(requestForm, /already-exists/);
+});
