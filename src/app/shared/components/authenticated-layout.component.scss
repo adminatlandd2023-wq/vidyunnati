@@ -7,3 +7,4 @@
 @media(max-width:767px){.profile-wrap{margin-left:auto}}
 .floating-messages--active{display:none}
 .app-shell-content{padding-bottom:76px}
+.trial-progress{width:150px;margin-left:auto}.trial-progress__label{display:flex;justify-content:space-between;gap:8px;color:#a99ba8;font-size:10px;margin-bottom:5px}.trial-progress__label strong{color:#f1a7c2;font-weight:600;white-space:nowrap}.trial-progress__track{height:4px;border-radius:99px;background:#332536;overflow:hidden}.trial-progress__track span{display:block;height:100%;border-radius:inherit;background:#ed75a5;transition:width .3s ease}@media(max-width:900px){.trial-progress{display:none}}

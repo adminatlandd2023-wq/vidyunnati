@@ -24,6 +24,7 @@ export function invoiceDocumentId(customerId, serviceMonth) {
 }
 
 export function invoiceEligibility(subscription, serviceMonth, { cutoffOverride = false } = {}) {
+  if (subscription?.tier && subscription.tier !== 'monthly') return 'Only monthly subscriptions are billable.';
   if (subscription?.status !== 'active') return 'Subscription is not active.';
   const firstMonth = firstBillableMonth(subscription.startDate);
   if (!firstMonth) return 'Subscription start date needs review.';

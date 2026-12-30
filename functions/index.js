@@ -8,7 +8,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { EMAIL_PATTERN, EMAIL_REQUEST_LIMIT, IP_REQUEST_LIMIT, nextWindow } from './membership-policy.js';
 import { buildDirectory, membershipState, subscriptionAccessStatus } from './membership-directory.js';
-import { missingRequiredCustomerFields, customerDetailsForApproval, subscriptionDetailsForApproval, pricingTermsWithChange, priceForServiceMonth } from './billing-policy.js';
+import { missingRequiredCustomerFields, customerDetailsForApproval, subscriptionDetailsForApproval, pricingTermsWithChange, priceForServiceMonth, monthlyTermsForCountry } from './billing-policy.js';
 import { createInvoiceTestCallables } from './invoice-callables.js';
 import { createProductionInvoiceFunctions } from './invoice-production.js';
 import { createInvoiceRegisterCallables } from './invoice-register-callables.js';
@@ -56,7 +56,7 @@ const customerFields = data => ({
   servicesCountry: typeof data?.servicesCountry === 'string' ? data.servicesCountry.trim().slice(0, 100) : ''
 });
 function nextCode(prefix, number) { return prefix + String(number).padStart(4, '0'); }
-async function ensureCustomerAndSubscription(tx, requestedEmail, account, application, callerUid, legacyApprovalDate = null, legacyMigration = false) {
+async function ensureCustomerAndSubscription(tx, requestedEmail, account, application, callerUid, legacyApprovalDate = null, legacyMigration = false, requestedTier = null) {
   const index = customerIndexRef(requestedEmail);
   const existingIndex = await tx.get(index);
   const requested = { ...customerFields(application?.data()), uid: application?.data()?.uid || null };
@@ -84,8 +84,11 @@ async function ensureCustomerAndSubscription(tx, requestedEmail, account, applic
     ...customerDetailsForApproval(customerSnapshot.exists ? customerSnapshot.data() : null, requested, account, requestedEmail, todayText),
     updatedAt: FieldValue.serverTimestamp(), updatedBy: callerUid
   }, { merge: true });
+  const selectedTier = requestedTier || application?.data()?.tier || (subscription.exists ? subscription.data()?.tier : null) || 'monthly';
+  const countryPrice = monthlyTermsForCountry(requested.country);
+  const defaults = selectedTier === 'monthly' ? { ...billingDefaults, ...countryPrice } : billingDefaults;
   tx.set(subscriptionRef, {
-    ...subscriptionDetailsForApproval(subscription.exists ? subscription.data() : null, billingDefaults, customerId, requestedEmail, startDate, todayText, legacyMigration),
+    ...subscriptionDetailsForApproval(subscription.exists ? subscription.data() : null, defaults, customerId, requestedEmail, startDate, todayText, legacyMigration, selectedTier),
     updatedAt: FieldValue.serverTimestamp(), updatedBy: callerUid
   }, { merge: true });
   return { customerId };
@@ -120,7 +123,7 @@ export const listPlatformUsers = onCall(options, async request => {
   const users = directory.users;
   return {
     requests: directory.requests,
-    users: users.map(({ user, membershipStatus, hasAuthAccount }) => ({
+    users: users.map(({ user, membershipStatus, subscriptionTier, trialEndsAt, hasAuthAccount }) => ({
       hasAuthAccount,
       uid: user.uid,
       email: user.email || null,
@@ -131,6 +134,8 @@ export const listPlatformUsers = onCall(options, async request => {
       disabled: user.disabled,
       role: admin(user.customClaims || {}) ? 'Admin' : user.customClaims?.role === 'Advisor' ? 'Advisor' : 'Learner',
       membershipStatus,
+      subscriptionTier: subscriptionTier || (admin(user.customClaims || {}) ? 'admin' : 'monthly'),
+      trialEndsAt: trialEndsAt || null,
       customClaims: user.customClaims || {},
       tenantId: user.tenantId || null,
       tokensValidAfterTime: user.tokensValidAfterTime || null,
@@ -163,7 +168,9 @@ export const requestMembershipAccess = onCall(options, async request => {
   if (!EMAIL_PATTERN.test(requestedEmail))
     throw new HttpsError('invalid-argument', 'Enter a valid email address.');
   const details = customerFields(request.data);
-  if (missingRequiredCustomerFields(details).length)
+  const requestedTier = request.data?.tier === 'trial' || request.data?.tier === 'monthly' ? request.data.tier : null;
+  if (!requestedTier) throw new HttpsError('invalid-argument', 'Choose Trial or Monthly access.');
+  if (missingRequiredCustomerFields(details, requestedTier).length)
     throw new HttpsError('invalid-argument', 'Complete all required name and billing address fields.');
   details.countryOfResidence ||= details.country;
   details.servicesCountry ||= details.country;
@@ -178,7 +185,14 @@ export const requestMembershipAccess = onCall(options, async request => {
   const name = typeof request.data?.name === 'string' ? request.data.name.trim().slice(0, 160) : '';
   const ref = db.doc('membershipRequests/' + key(requestedEmail));
   const existing = await ref.get();
-  if (existing.exists && ['pending', 'approved'].includes(existing.data()?.status))
+  const existingIndex = await customerIndexRef(requestedEmail).get();
+  const existingSubscription = existingIndex.exists && existingIndex.data()?.customerId
+    ? await db.doc('subscriptions/' + existingIndex.data().customerId).get() : null;
+  if (requestedTier === 'trial' && existingSubscription?.exists && subscriptionAccessStatus(existingSubscription.data(), null, null) === 'approved' && existingSubscription.data()?.tier === 'trial')
+    throw new HttpsError('failed-precondition', 'Your current trial is still active. Request access again after it expires.');
+  if (existingSubscription?.exists && existingSubscription.data()?.tier === 'monthly' && subscriptionAccessStatus(existingSubscription.data(), null, null) === 'approved')
+    return { ok: true, status: 'approved' };
+  if (existing.exists && existing.data()?.status === 'pending')
     return { ok: true, status: existing.data().status };
   const now = Date.now();
   const ip = requestIp(request);
@@ -196,7 +210,7 @@ export const requestMembershipAccess = onCall(options, async request => {
     }
   });
   await ref.set({
-    email: requestedEmail, name: name || null, status: 'pending',
+    email: requestedEmail, name: name || null, tier: requestedTier, status: 'pending',
     ...details,
     requestedAt: existing.data()?.requestedAt || FieldValue.serverTimestamp(),
     updatedAt: FieldValue.serverTimestamp()
@@ -214,7 +228,10 @@ export const getMembershipStatus = onCall(options, async request => {
   const [snapshot, application, customerIndex] = await Promise.all([membershipRef(requestedEmail).get(), db.doc('membershipRequests/' + key(requestedEmail)).get(), customerIndexRef(requestedEmail).get()]);
   const customerId = customerIndex.data()?.customerId;
   const subscription = customerId ? await db.doc('subscriptions/' + customerId).get() : null;
-  if (subscription?.exists) return { status: subscriptionAccessStatus(subscription.data(), snapshot.data(), application.data()), email: requestedEmail };
+  if (subscription?.exists) {
+    const data = subscription.data();
+    return { status: subscriptionAccessStatus(data, snapshot.data(), application.data()), email: requestedEmail, tier: data.tier || 'monthly', trialEndsAt: data.trialEndsAt || null };
+  }
   const legacyStatus = membershipState(snapshot.data(), application.data());
   if (legacyStatus === 'approved') {
     // Backfill an approved account from before subscriptions existed, once.
@@ -316,6 +333,48 @@ export const setMembershipAccess = onCall(membershipAdminOptions, async request 
     request.data.email = account.email;
   }
   return changeMembership(request, status);
+});
+export const setUserTier = onCall(membershipAdminOptions, async request => {
+  const caller = await requireCurrentAdmin(request);
+  const requestedTier = request.data?.tier;
+  if (!['trial', 'monthly', 'admin'].includes(requestedTier)) throw new HttpsError('invalid-argument', 'Invalid access tier.');
+  const requestedEmail = email(request.data?.email);
+  let account;
+  try { account = await getAuth().getUserByEmail(requestedEmail); }
+  catch (error) { if (error?.code !== 'auth/user-not-found') throw error; }
+  const accountIsAdmin = account ? admin(account.customClaims || {}) : false;
+  if (requestedTier === 'admin' && !accountIsAdmin) throw new HttpsError('permission-denied', 'Only an Admin role can receive the Admin tier.');
+  const index = customerIndexRef(requestedEmail);
+  const indexSnapshot = await index.get();
+  if (!indexSnapshot.exists || !indexSnapshot.data()?.customerId) throw new HttpsError('not-found', 'Customer subscription not found.');
+  const subscriptionRef = db.doc('subscriptions/' + indexSnapshot.data().customerId);
+  const customerRef = db.doc('customers/' + indexSnapshot.data().customerId);
+  const now = new Date();
+  const ends = new Date(now.getTime() + 30 * 24 * 60 * 60 * 1000);
+  await db.runTransaction(async tx => {
+    const [subscriptionSnapshot, customerSnapshot] = await Promise.all([tx.get(subscriptionRef), tx.get(customerRef)]);
+    if (!subscriptionSnapshot.exists) throw new HttpsError('not-found', 'Subscription not found.');
+    const current = subscriptionSnapshot.data();
+    const customer = customerSnapshot.data() || {};
+    const price = monthlyTermsForCountry(customer.billingAddress?.country || customer.country);
+    const patch = { tier: requestedTier, status: 'active', updatedAt: FieldValue.serverTimestamp(), updatedBy: caller.uid };
+    if (requestedTier === 'trial') {
+      const history = Array.isArray(current.trialPeriods) ? current.trialPeriods : [];
+      patch.trialStartedAt = now; patch.trialEndsAt = ends;
+      patch.trialPeriods = [...history, { startedAt: now, endsAt: ends, changedBy: caller.uid }];
+      patch.monthlyFeeMinor = 0;
+    } else if (requestedTier === 'monthly') {
+      patch.currency = current.currency || price.currency;
+      patch.monthlyFeeMinor = current.monthlyFeeMinor || price.monthlyFeeMinor;
+      if (!Array.isArray(current.pricingTerms) || !current.pricingTerms.length)
+        patch.pricingTerms = [{ effectiveFrom: billingToday(now).year + '-' + billingToday(now).month + '-' + billingToday(now).day, monthlyFeeMinor: patch.monthlyFeeMinor, currency: patch.currency }];
+    } else {
+      patch.monthlyFeeMinor = 0;
+    }
+    tx.set(subscriptionRef, patch, { merge: true });
+    tx.create(db.collection('audit_logs').doc(), { type: 'tier_changed', email: requestedEmail, customerId: indexSnapshot.data().customerId, fromTier: current.tier || 'monthly', toTier: requestedTier, changedBy: caller.uid, createdAt: FieldValue.serverTimestamp() });
+  });
+  return { ok: true, tier: requestedTier };
 });
 const todoFeatures = [
   { id: 'payment-integration', title: 'Payment integration and verification', status: 'deferred', requirementsVersion: 1, requirements: ['Show the member price and expected review time before requesting access.', 'Show billing and payment verification details and require deliberate confirmation before approval.'] },

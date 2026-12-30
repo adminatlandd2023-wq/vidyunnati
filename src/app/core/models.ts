@@ -7,6 +7,8 @@ export interface AppUser {
   dateJoined: string;
   username: string;
   role: UserRole;
+  accessTier?: 'trial' | 'monthly' | 'admin';
+  trialEndsAt?: string | null;
 }
 
 export interface Lesson {

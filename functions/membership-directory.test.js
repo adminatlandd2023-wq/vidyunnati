@@ -67,3 +67,12 @@ test('review queue uses corrected customer details after access is revoked', () 
   assert.equal(result.requests[0].billingAddress.line1, 'Corrected street');
   assert.equal(result.requests[0].servicesCountry, 'United States');
 });
+test('trial access expires exactly 30 days after approval', () => {
+  const started = new Date('2027-01-01T10:00:00Z');
+  assert.equal(subscriptionAccessStatus({ tier: 'trial', status: 'active', trialStartedAt: started }, null, null, new Date('2027-01-31T09:59:59Z')), 'approved');
+  assert.equal(subscriptionAccessStatus({ tier: 'trial', status: 'active', trialStartedAt: started }, null, null, new Date('2027-01-31T10:00:00Z')), 'expired');
+});
+test('admin tier is evergreen and monthly tier remains billable access', () => {
+  assert.equal(subscriptionAccessStatus({ tier: 'admin', status: 'revoked' }), 'approved');
+  assert.equal(subscriptionAccessStatus({ tier: 'monthly', status: 'active' }), 'approved');
+});

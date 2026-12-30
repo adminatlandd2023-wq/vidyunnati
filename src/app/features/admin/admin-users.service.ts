@@ -1,7 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { getApp } from 'firebase/app';
 import { getFunctions, httpsCallable } from 'firebase/functions';
-import { MembershipRequest, MembershipService } from '../../core/services/membership.service';
+import { AccessTier, MembershipRequest, MembershipService } from '../../core/services/membership.service';
 
 export interface PlatformUser {
   hasAuthAccount: boolean;
@@ -12,7 +12,9 @@ export interface PlatformUser {
   photoURL: string | null;
   phoneNumber: string | null;
   disabled: boolean;
-  membershipStatus: 'approved' | 'pending' | 'rejected' | 'revoked' | 'paused' | 'unpaid' | 'needs_review' | 'not_requested';
+  membershipStatus: 'approved' | 'pending' | 'rejected' | 'revoked' | 'paused' | 'unpaid' | 'expired' | 'needs_review' | 'not_requested';
+  subscriptionTier?: AccessTier;
+  trialEndsAt?: unknown;
   role: 'Admin' | 'Advisor' | 'Learner';
   customClaims: Record<string, unknown>;
   tenantId: string | null;
@@ -65,4 +67,5 @@ export class AdminUsersService {
     const callable = httpsCallable<{ email: string; status: string }, { ok: boolean }>(getFunctions(getApp(), 'asia-south1'), 'setMembershipAccess');
     await callable({ email, status });
   }
+  async setUserTier(email: string, tier: AccessTier): Promise<void> { return this.membership.setUserTier(email, tier); }
 }

@@ -1,7 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { AdminUsersService, PlatformUser } from './admin-users.service';
-import { MembershipRequest } from '../../core/services/membership.service';
+import { AccessTier, MembershipRequest } from '../../core/services/membership.service';
 
 @Component({
   selector: 'app-users',
@@ -23,6 +23,7 @@ export class UsersComponent implements OnInit {
   readonly approvingEmail = signal('');
   readonly rejectingEmail = signal('');
   readonly accessBusyUid = signal('');
+  readonly tierBusyUid = signal('');
   readonly nextPageToken = signal<string | null>(null);
   readonly searchTerm = signal('');
   readonly roleFilter = signal('all');
@@ -89,8 +90,17 @@ export class UsersComponent implements OnInit {
     finally { this.accessBusyUid.set(''); }
   }
 
+  async setTier(user: PlatformUser, tier: AccessTier): Promise<void> {
+    if (!user.email || tier === user.subscriptionTier) return;
+    if (!window.confirm(`Change ${this.displayName(user)} to the ${tier} tier?`)) return;
+    this.tierBusyUid.set(user.uid); this.membershipError.set('');
+    try { await this.usersService.setUserTier(user.email, tier); this.refresh(); }
+    catch { this.membershipError.set('The access tier could not be changed. Please try again.'); }
+    finally { this.tierBusyUid.set(''); }
+  }
+
   requestStatusLabel(status: string): string {
-    return ({ pending: 'Pending payment', revoked: 'Revoked', rejected: 'Rejected', paused: 'Paused', unpaid: 'Unpaid', needs_review: 'Needs review' } as Record<string, string>)[status] || 'Needs review';
+    return ({ pending: 'Pending review', revoked: 'Revoked', rejected: 'Rejected', expired: 'Trial expired', paused: 'Paused', unpaid: 'Unpaid', needs_review: 'Needs review' } as Record<string, string>)[status] || 'Needs review';
   }
 
   loadMore(): void {

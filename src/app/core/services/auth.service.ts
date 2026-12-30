@@ -19,7 +19,7 @@ export class AuthService {
 
   private profileVersion = 0;
   private pendingProfile?: { user: User; ready: Promise<void> };
-  private membershipCheck?: { uid: string; ready: Promise<MembershipStatus> };
+  private membershipCheck?: { uid: string; ready: Promise<{ status: MembershipStatus; tier?: 'trial' | 'monthly' | 'admin'; trialEndsAt?: unknown }> };
 
   constructor() {
     effect(() => {
@@ -43,16 +43,16 @@ export class AuthService {
     const firebaseUser = await this.firebase.signInWithGoogle();
     const token = await firebaseUser.getIdTokenResult();
     const claims = token.claims as Record<string, unknown>;
-    const isPrivileged = claims['admin'] === true || claims['role'] === 'Admin' || claims['role'] === 'Advisor';
-    if (!isPrivileged) {
-      const accessStatus = await this.membershipStatus(firebaseUser);
-      if (accessStatus !== 'approved') {
+    const isAdmin = claims['admin'] === true || claims['role'] === 'Admin';
+    if (!isAdmin) {
+      const access = await this.membershipStatus(firebaseUser);
+      if (access.status !== 'approved') {
         await this.firebase.signOut();
         this.currentUser.set(null);
-        const error = new Error(accessStatus === 'pending'
+        const error = new Error(access.status === 'pending'
           ? 'Your access request is awaiting approval. We will let you know when your account is ready.'
           : 'This Google account is not authorised for Vidyunnati. Request membership access first.');
-        Object.assign(error, { code: accessStatus === 'pending' ? 'membership/pending' : 'membership/not-approved' });
+        Object.assign(error, { code: access.status === 'pending' ? 'membership/pending' : 'membership/not-approved' });
         throw error;
       }
     }
@@ -98,14 +98,18 @@ export class AuthService {
     const role: UserRole = claims['admin'] === true || claimedRole === 'Admin'
       ? 'Admin'
       : claimedRole === 'Advisor' ? 'Advisor' : 'Learner';
-    if (role === 'Learner') {
+    let accessTier: 'trial' | 'monthly' | 'admin' = role === 'Admin' ? 'admin' : 'trial';
+    let trialEndsAt: string | null = null;
+    if (role !== 'Admin') {
       try {
-        const accessStatus = await this.membershipStatus(user);
-        if (accessStatus !== 'approved') {
+        const access = await this.membershipStatus(user);
+        if (access.status !== 'approved') {
           await this.firebase.signOut();
           if (version === this.profileVersion) this.currentUser.set(null);
           return;
         }
+        accessTier = access.tier || 'trial';
+        trialEndsAt = this.timestampToIso(access.trialEndsAt);
       } catch {
         await this.firebase.signOut();
         if (version === this.profileVersion) this.currentUser.set(null);
@@ -125,13 +129,22 @@ export class AuthService {
       // Firebase UID is stable and unique. Existing progress services use this field
       // as their learner key, avoiding collisions between identical email prefixes.
       username: user.uid,
-      role
+      role, accessTier, trialEndsAt
     });
   }
 
-  private membershipStatus(user: User): Promise<MembershipStatus> {
+  private timestampToIso(value: unknown): string | null {
+    if (!value) return null;
+    const data = value as { seconds?: number; _seconds?: number };
+    if (typeof data.seconds === 'number') return new Date(data.seconds * 1000).toISOString();
+    if (typeof data._seconds === 'number') return new Date(data._seconds * 1000).toISOString();
+    const date = new Date(String(value));
+    return Number.isNaN(date.getTime()) ? null : date.toISOString();
+  }
+
+  private membershipStatus(user: User): Promise<{ status: MembershipStatus; tier?: 'trial' | 'monthly' | 'admin'; trialEndsAt?: unknown }> {
     if (this.membershipCheck?.uid === user.uid) return this.membershipCheck.ready;
-    const ready = this.membership.status().then(result => result.status).finally(() => {
+    const ready = this.membership.status().finally(() => {
       if (this.membershipCheck?.ready === ready) this.membershipCheck = undefined;
     });
     this.membershipCheck = { uid: user.uid, ready };

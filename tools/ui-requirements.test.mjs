@@ -21,6 +21,9 @@ test('access request groups fields and reports invalid inputs beside each requir
   }
   assert.match(accessCode, /markAllAsTouched\(\)/);
   assert.match(access, /\[disabled\]="busy\(\)"/);
+  assert.match(access, /value="trial"/);
+  assert.match(access, /value="monthly"/);
+  assert.match(accessCode, /monthlyPrice/);
 });
 
 test('membership review exposes request billing and activity details', () => {
@@ -48,7 +51,16 @@ test('admin screens have one main heading and mobile cards retain labels', () =>
   assert.equal((read('src/app/features/admin/admin.component.html').match(/<main\b/g) || []).length, 1);
   assert.equal((users.match(/<main\b/g) || []).length, 0);
   for (const label of ['User', 'Role', 'Access', 'Account', 'Email verified', 'Created', 'Last sign-in', 'Actions']) assert.ok(users.includes(`data-label="${label}"`));
+  assert.match(users, /subscriptionTier/);
   assert.match(usersCss, /content:attr\(data-label\)/);
+});
+
+test('trial users get a time-limited header indicator', () => {
+  const layout = read('src/app/shared/components/authenticated-layout.component.html');
+  const code = read('src/app/shared/components/authenticated-layout.component.ts');
+  assert.match(layout, /Trial access/);
+  assert.match(layout, /trialProgress\(user\)/);
+  assert.match(code, /30/);
 });
 
 test('operational admin text has larger type while decoration stays compact', () => {

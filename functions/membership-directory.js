@@ -1,11 +1,31 @@
 const normalize = value => (value || '').trim().toLowerCase();
+const TRIAL_MS = 30 * 24 * 60 * 60 * 1000;
+function asDate(value) {
+  if (!value) return null;
+  if (value instanceof Date) return value;
+  if (typeof value.toDate === 'function') return value.toDate();
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? null : date;
+}
+export function trialEndsAt(startedAt) {
+  const start = asDate(startedAt);
+  return start ? new Date(start.getTime() + TRIAL_MS) : null;
+}
+export function tierFor(subscription, membership, request) {
+  return subscription?.tier || membership?.tier || request?.tier || 'monthly';
+}
 export function membershipState(membership, request) {
   return membership?.status || request?.status || 'needs_review';
 }
 
-export function subscriptionAccessStatus(subscription, membership, request) {
+export function subscriptionAccessStatus(subscription, membership, request, now = new Date()) {
   if (subscription) {
+    if (subscription.tier === 'admin') return 'approved';
     const status = subscription.status;
+    if (subscription.tier === 'trial') {
+      const end = asDate(subscription.trialEndsAt) || trialEndsAt(subscription.trialStartedAt);
+      if (status === 'active' && end && now.getTime() >= end.getTime()) return 'expired';
+    }
     if (status === 'active') return 'approved';
     if (status === 'pending' || status === 'pending_payment') return 'pending';
     if (status === 'paused' || status === 'unpaid') return status;
@@ -34,15 +54,16 @@ export function buildDirectory(accounts, memberships, requests, customers = [], 
     const { account, membership, request } = entry;
     const customer = customerByEmail.get(id);
     const claims = account?.customClaims || {};
-    const staff = claims.admin === true || ['Admin', 'Advisor'].includes(claims.role);
-    const accessStatus = staff ? 'approved' : subscriptionAccessStatus(subscriptionByEmail.get(id), membership, request);
+    const staff = claims.admin === true || claims.role === 'Admin';
+    const subscription = subscriptionByEmail.get(id);
+    const accessStatus = staff ? 'approved' : subscriptionAccessStatus(subscription, membership, request);
     const status = accessStatus === 'revoked' && request?.status === 'rejected' ? 'rejected' : accessStatus;
     const name = account?.displayName || request?.name || membership?.name || id;
     if (status === 'approved') {
       users.push({ user: account || {
         uid: 'email:' + id, email: id, displayName: name, emailVerified: false,
         disabled: false, metadata: {}, providerData: [], customClaims: {}
-      }, membershipStatus: status, hasAuthAccount: !!account });
+      }, membershipStatus: status, subscriptionTier: staff ? 'admin' : tierFor(subscription, membership, request), trialEndsAt: subscription?.trialEndsAt || null, hasAuthAccount: !!account });
     } else {
       review.push({ id, email: account?.email || request?.email || membership?.email || '',
         name, status, uid: account?.uid || null, requestedAt: request?.requestedAt || null,
@@ -54,6 +75,7 @@ export function buildDirectory(accounts, memberships, requests, customers = [], 
         servicesCountry: customer?.servicesCountry || request?.servicesCountry || null,
         customerId: customer?.customerId || null,
         accountCreatedAt: account?.metadata?.creationTime || null,
+        tier: tierFor(subscription, membership, request), trialEndsAt: subscription?.trialEndsAt || null,
         lastSignInAt: account?.metadata?.lastSignInTime || null });
     }
   }

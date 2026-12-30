@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  customerDetailsForApproval, subscriptionDetailsForApproval,
+  customerDetailsForApproval, subscriptionDetailsForApproval, monthlyTermsForCountry,
   pricingTermsWithChange, priceForServiceMonth, invoicePreviewForCustomer, escapeInvoiceHtml, missingRequiredCustomerFields
 } from './billing-policy.js';
 
@@ -31,6 +31,18 @@ test('server-required billing fields cannot be skipped by bypassing the form', (
   assert.deepEqual(missingRequiredCustomerFields({ legalName: 'A', billingName: 'A' }),
     ['billingAddressLine1', 'city', 'stateProvince', 'postalCode', 'country']);
   assert.deepEqual(missingRequiredCustomerFields({ legalName: 'A', billingName: 'A', billingAddressLine1: '1 Main St', city: 'Dallas', stateProvince: 'TX', postalCode: '75001', country: 'US' }), []);
+});
+test('trial requests only require identity and country while monthly pricing follows country', () => {
+  assert.deepEqual(missingRequiredCustomerFields({ legalName: 'A', country: 'India' }, 'trial'), []);
+  assert.deepEqual(monthlyTermsForCountry('India'), { monthlyFeeMinor: 200000, currency: 'INR' });
+  assert.deepEqual(monthlyTermsForCountry('United States'), { monthlyFeeMinor: 80000, currency: 'USD' });
+});
+test('trial approval creates a 30-day free subscription period', () => {
+  const started = new Date('2027-01-01T10:00:00Z');
+  const subscription = subscriptionDetailsForApproval(null, defaults, 'CUST-0001', email, '2027-01-01', '2027-01-01', false, 'trial', started);
+  assert.equal(subscription.tier, 'trial');
+  assert.equal(subscription.monthlyFeeMinor, 0);
+  assert.equal(subscription.trialEndsAt.toISOString(), '2027-01-31T10:00:00.000Z');
 });
 
 test('a new approval creates customer billing details and an active subscription', () => {
