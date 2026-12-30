@@ -1,3 +1,6 @@
+.desktop-links a { color: #b4adb8; text-decoration: none; font: 500 13px 'DM Sans', sans-serif; cursor: pointer; transition: color .2s; }
+.desktop-links a:hover { color: #fff; }
+
 :root {
   color-scheme: dark;
   --page: #0b090d;

@@ -1,0 +1,21 @@
+# Vidyunnati
+
+Vidyunnati is a premium practical learning platform for adults who want to elevate their lives through knowledge.
+
+## What Vidyunnati offers
+
+- Concise, focused lessons designed to fit into a few minutes.
+- Courses across technology, finance, automotive, communication, health, and other practical disciplines.
+- Optional human advisor support for members who want context or guidance.
+- A free trial and paid membership access managed through the request-access flow.
+
+## Public pages
+
+- Home: https://vidyunnati.in/
+- Request access: https://vidyunnati.in/request-access
+- Privacy: https://vidyunnati.in/privacy
+- Terms: https://vidyunnati.in/terms
+
+Use the public pages above as the source of truth for current membership and contact information. Private course lessons and admin pages require authentication.
+
+Last updated: 2026-12-30

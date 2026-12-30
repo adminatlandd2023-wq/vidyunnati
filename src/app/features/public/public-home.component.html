@@ -3,7 +3,7 @@
     <a class="wordmark" href="#top" (click)="$event.preventDefault(); scrollTo('top')">VIDYUNNATI</a>
     <nav class="desktop-links" aria-label="Main navigation">
       <button (click)="scrollTo('why')" [attr.aria-current]="activeSection === 'why' ? 'page' : null">Why Vidyunnati</button>
-      <button (click)="scrollTo('courses')" [attr.aria-current]="activeSection === 'courses' ? 'page' : null">Courses</button>
+      <a href="#courses" (click)="$event.preventDefault(); scrollTo('courses')" [attr.aria-current]="activeSection === 'courses' ? 'page' : null">Courses</a>
       <button (click)="scrollTo('pricing')" [attr.aria-current]="activeSection === 'pricing' ? 'page' : null">Membership</button>
       <button (click)="scrollTo('contact')" [attr.aria-current]="activeSection === 'contact' ? 'page' : null">Contact</button>
     </nav>
@@ -14,7 +14,7 @@
   </div>
   <div id="mobile-nav" class="mobile-links" [class.mobile-links--open]="mobileMenuOpen">
     <button (click)="scrollTo('why')">Why Vidyunnati</button>
-    <button (click)="scrollTo('courses')">Courses</button>
+    <a href="#courses" (click)="$event.preventDefault(); scrollTo('courses')">Courses</a>
     <button (click)="scrollTo('pricing')">Membership</button>
     <button (click)="scrollTo('contact')">Contact</button>
     <a routerLink="/login">Login</a>
@@ -28,8 +28,8 @@
     <div class="hero-grid"></div>
     <div class="hero-content page-container">
       <div class="eyebrow"><span class="eyebrow-line"></span> A WORLD OF KNOWLEDGE, WITHIN REACH</div>
-      <h1>Move forward.<br><span>Know more.</span></h1>
-      <p class="hero-subtitle">A considered learning experience for people who believe growth never stands still.</p>
+      <h1>Vidyunnati.<br><span>Know more.</span></h1>
+      <p class="hero-subtitle">A considered learning experience for adults who believe growth never stands still.</p>
       <p class="hero-copy">Explore ideas, develop practical skills, and turn shared knowledge into meaningful progress.</p>
       <div class="hero-actions">
         <a class="button button-primary" routerLink="/catalogue">Browse the catalogue <span aria-hidden="true">→</span></a>
