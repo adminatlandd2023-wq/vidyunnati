@@ -1,4 +1,4 @@
-<header class="public-nav" [class.public-nav--scrolled]="isScrolled">
+<p class="form-error" *ngIf="courseError()" role="alert">{{ courseError() }}</p><header class="public-nav" [class.public-nav--scrolled]="isScrolled">
   <div class="nav-inner">
     <a class="wordmark" href="#top" (click)="$event.preventDefault(); scrollTo('top')">VIDYUNNATI</a>
     <nav class="desktop-links" aria-label="Main navigation">

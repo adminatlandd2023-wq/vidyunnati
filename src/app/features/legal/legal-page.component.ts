@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { Meta, Title } from '@angular/platform-browser';
 
@@ -260,6 +260,7 @@ const LEGAL_PAGES: Record<LegalDocumentKey, LegalPage> = {
 @Component({
   selector: 'app-legal-page',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [CommonModule, RouterLink],
   templateUrl: './legal-page.component.html',
   styleUrl: './legal-page.component.scss'

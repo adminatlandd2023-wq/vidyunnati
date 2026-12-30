@@ -17,9 +17,9 @@ test('payment integration backlog includes price, review time, and approval evid
 
 test('access request groups fields and reports invalid inputs beside each required control', () => {
   for (const group of ['About you', 'Billing details', 'Service location']) assert.ok(access.includes(`<legend>${group}</legend>`));
-  for (const id of ['name', 'email', 'billingName', 'billingAddressLine1', 'city', 'stateProvince', 'postalCode', 'country']) {
-    assert.match(access, new RegExp(`id="${id}"[^>]*class\.input-error`));
-  }
+  for (const id of ['name', 'email', 'billingName', 'billingAddressLine1', 'city', 'stateProvince', 'postalCode', 'country']) assert.match(access, new RegExp(`id: '${id}'`));
+  assert.match(access, /\[class\.input-error\]="fieldError\(id, label\)"/);
+  assert.match(accessCode, /ReactiveFormsModule/);
   assert.match(accessCode, /markAllAsTouched\(\)/);
   assert.match(access, /\[disabled\]="busy\(\)"/);
   assert.match(access, /value="trial"/);
@@ -47,6 +47,8 @@ test('billing editors show actionable errors beside fields', () => {
   for (const id of ['code-error', 'description-error']) assert.match(masters, new RegExp(`class="field-error" id="${id}"`));
   assert.match(pricing, /saveError\(\)/);
   assert.match(masters, /saveError\(\)/);
+  assert.match(pricing, /\[formGroup\]="pricingForm"/);
+  assert.match(masters, /\[formGroup\]="masterForm"/);
 });
 
 test('admin screens have one main heading and mobile cards retain labels', () => {

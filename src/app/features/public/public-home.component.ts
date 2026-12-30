@@ -1,5 +1,6 @@
 import { CommonModule } from '@angular/common';
-import { Component, HostListener, OnInit, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, HostListener, OnInit, inject, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { Course } from '../../core/models';
 import { COURSE_CATEGORIES } from '../../core/course-categories';
@@ -8,24 +9,27 @@ import { CourseService } from '../../core/services/course.service';
 @Component({
   selector: 'app-public-home',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [CommonModule, RouterLink],
   templateUrl: './public-home.component.html',
   styleUrl: './public-home.component.scss'
 })
 export class PublicHomeComponent implements OnInit {
   private readonly courseService = inject(CourseService);
+  private readonly destroyRef = inject(DestroyRef);
   readonly categories = COURSE_CATEGORIES;
   courses: Course[] = [];
   featuredCourses: Course[] = [];
+  readonly courseError = signal('');
   isScrolled = false;
   activeSection = 'top';
   mobileMenuOpen = false;
 
   ngOnInit(): void {
-    this.courseService.getCourses().subscribe((courses) => {
+    this.courseService.getCourses().pipe(takeUntilDestroyed(this.destroyRef)).subscribe({ next: (courses) => {
       this.courses = courses;
       this.featuredCourses = courses.slice(0, 3);
-    });
+    }, error: () => this.courseError.set('Course highlights could not be loaded. Please refresh and try again.') });
   }
 
   @HostListener('window:scroll')

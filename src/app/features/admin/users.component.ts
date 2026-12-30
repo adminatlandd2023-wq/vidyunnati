@@ -1,11 +1,12 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, computed, inject, signal } from '@angular/core';
 import { AdminUsersService, PlatformUser } from './admin-users.service';
 import { AccessTier, MembershipRequest } from '../../core/services/membership.service';
 
 @Component({
   selector: 'app-users',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [CommonModule],
   templateUrl: './users.component.html',
   styleUrl: './users.component.scss'

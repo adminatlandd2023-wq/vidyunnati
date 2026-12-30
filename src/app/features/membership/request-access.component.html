@@ -3,39 +3,40 @@
   <section class="access-card" *ngIf="!submitted(); else received">
     <p class="eyebrow">VIDYUNNATI MEMBERSHIP</p><h1>Request <span>access.</span></h1>
     <p class="lede">Choose a free 30-day trial or a monthly membership. Access starts when an administrator approves your request.</p>
-    <form (ngSubmit)="submit(accessForm)" #accessForm="ngForm" novalidate>
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
       <fieldset><legend>About you</legend><p class="group-hint">Use the Google account you will sign in with after approval.</p>
         <div class="form-grid">
-          <div class="field"><label for="name">Full legal name</label><input id="name" name="name" [(ngModel)]="name" #nameModel="ngModel" autocomplete="name" maxlength="160" required [class.input-error]="fieldError(nameModel, 'Full legal name')" [attr.aria-invalid]="!!fieldError(nameModel, 'Full legal name')" aria-describedby="name-error" /><small id="name-error" class="field-error" *ngIf="fieldError(nameModel, 'Full legal name')">{{ fieldError(nameModel, 'Full legal name') }}</small></div>
-          <div class="field"><label for="email">Google account email</label><input id="email" name="email" type="email" [(ngModel)]="email" #emailModel="ngModel" autocomplete="email" required email [class.input-error]="fieldError(emailModel, 'Google account email')" [attr.aria-invalid]="!!fieldError(emailModel, 'Google account email')" aria-describedby="email-error" /><small id="email-error" class="field-error" *ngIf="fieldError(emailModel, 'Google account email')">{{ fieldError(emailModel, 'Google account email') }}</small></div>
-          <div class="field"><label for="phoneNumber">Phone number <span>optional</span></label><input id="phoneNumber" name="phoneNumber" [(ngModel)]="phoneNumber" autocomplete="tel" maxlength="40" /></div>
-          <div class="field"><label for="country">Country</label><input id="country" name="country" [(ngModel)]="country" #countryModel="ngModel" autocomplete="country-name" required [class.input-error]="fieldError(countryModel, 'Country')" [attr.aria-invalid]="!!fieldError(countryModel, 'Country')" aria-describedby="country-error" /><small id="country-error" class="field-error" *ngIf="fieldError(countryModel, 'Country')">{{ fieldError(countryModel, 'Country') }}</small></div>
+          <ng-container *ngTemplateOutlet="requiredField; context: { id: 'name', label: 'Full legal name', autocomplete: 'name' }"></ng-container>
+          <ng-container *ngTemplateOutlet="requiredField; context: { id: 'email', label: 'Google account email', type: 'email', autocomplete: 'email' }"></ng-container>
+          <div class="field"><label for="phoneNumber">Phone number <span>optional</span></label><input id="phoneNumber" formControlName="phoneNumber" autocomplete="tel" maxlength="40" /></div>
+          <ng-container *ngTemplateOutlet="requiredField; context: { id: 'country', label: 'Country', autocomplete: 'country-name' }"></ng-container>
         </div>
       </fieldset>
       <fieldset><legend>Access tier</legend><p class="group-hint">Trial access lasts 30 days. Monthly access is billed in arrears.</p>
         <div class="tier-options">
-          <label class="tier-option"><input type="radio" name="tier" value="trial" [(ngModel)]="tier" /> <strong>Trial</strong><span>30 days, no charge</span></label>
-          <label class="tier-option"><input type="radio" name="tier" value="monthly" [(ngModel)]="tier" /> <strong>Monthly</strong><span>{{ monthlyPrice }}</span></label>
+          <label class="tier-option"><input type="radio" formControlName="tier" value="trial" (change)="onTierChange()" /> <strong>Trial</strong><span>30 days, no charge</span></label>
+          <label class="tier-option"><input type="radio" formControlName="tier" value="monthly" (change)="onTierChange()" /> <strong>Monthly</strong><span>{{ monthlyPrice }}</span></label>
         </div>
       </fieldset>
       <fieldset *ngIf="monthlySelected"><legend>Billing details</legend><p class="group-hint">These details will appear on future invoices.</p>
         <div class="form-grid">
-          <div class="field"><label for="billingName">Billing name</label><input id="billingName" name="billingName" [(ngModel)]="billingName" #billingNameModel="ngModel" autocomplete="organization" maxlength="160" required [class.input-error]="fieldError(billingNameModel, 'Billing name')" [attr.aria-invalid]="!!fieldError(billingNameModel, 'Billing name')" aria-describedby="billingName-error" /><small id="billingName-error" class="field-error" *ngIf="fieldError(billingNameModel, 'Billing name')">{{ fieldError(billingNameModel, 'Billing name') }}</small></div>
-          <div class="field"><label for="billingAddressLine1">Address line 1</label><input id="billingAddressLine1" name="billingAddressLine1" [(ngModel)]="billingAddressLine1" #line1Model="ngModel" autocomplete="address-line1" required [class.input-error]="fieldError(line1Model, 'Address line 1')" [attr.aria-invalid]="!!fieldError(line1Model, 'Address line 1')" aria-describedby="line1-error" /><small id="line1-error" class="field-error" *ngIf="fieldError(line1Model, 'Address line 1')">{{ fieldError(line1Model, 'Address line 1') }}</small></div>
-          <div class="field"><label for="billingAddressLine2">Address line 2 <span>optional</span></label><input id="billingAddressLine2" name="billingAddressLine2" [(ngModel)]="billingAddressLine2" autocomplete="address-line2" /></div>
-          <div class="field"><label for="city">City</label><input id="city" name="city" [(ngModel)]="city" #cityModel="ngModel" autocomplete="address-level2" required [class.input-error]="fieldError(cityModel, 'City')" [attr.aria-invalid]="!!fieldError(cityModel, 'City')" aria-describedby="city-error" /><small id="city-error" class="field-error" *ngIf="fieldError(cityModel, 'City')">{{ fieldError(cityModel, 'City') }}</small></div>
-          <div class="field"><label for="stateProvince">State / Province</label><input id="stateProvince" name="stateProvince" [(ngModel)]="stateProvince" #stateModel="ngModel" autocomplete="address-level1" required [class.input-error]="fieldError(stateModel, 'State / Province')" [attr.aria-invalid]="!!fieldError(stateModel, 'State / Province')" aria-describedby="state-error" /><small id="state-error" class="field-error" *ngIf="fieldError(stateModel, 'State / Province')">{{ fieldError(stateModel, 'State / Province') }}</small></div>
-          <div class="field"><label for="postalCode">ZIP / Postal code</label><input id="postalCode" name="postalCode" [(ngModel)]="postalCode" #postalModel="ngModel" autocomplete="postal-code" required [class.input-error]="fieldError(postalModel, 'ZIP / Postal code')" [attr.aria-invalid]="!!fieldError(postalModel, 'ZIP / Postal code')" aria-describedby="postal-error" /><small id="postal-error" class="field-error" *ngIf="fieldError(postalModel, 'ZIP / Postal code')">{{ fieldError(postalModel, 'ZIP / Postal code') }}</small></div>
-          <div class="field"><label for="countryCode">Country code <span>recommended</span></label><input id="countryCode" name="countryCode" [(ngModel)]="countryCode" autocomplete="country" maxlength="3" placeholder="US" /></div>
+          <ng-container *ngTemplateOutlet="requiredField; context: { id: 'billingName', label: 'Billing name', autocomplete: 'organization' }"></ng-container>
+          <ng-container *ngTemplateOutlet="requiredField; context: { id: 'billingAddressLine1', label: 'Address line 1', autocomplete: 'address-line1' }"></ng-container>
+          <div class="field"><label for="billingAddressLine2">Address line 2 <span>optional</span></label><input id="billingAddressLine2" formControlName="billingAddressLine2" autocomplete="address-line2" /></div>
+          <ng-container *ngTemplateOutlet="requiredField; context: { id: 'city', label: 'City', autocomplete: 'address-level2' }"></ng-container>
+          <ng-container *ngTemplateOutlet="requiredField; context: { id: 'stateProvince', label: 'State / Province', autocomplete: 'address-level1' }"></ng-container>
+          <ng-container *ngTemplateOutlet="requiredField; context: { id: 'postalCode', label: 'ZIP / Postal code', autocomplete: 'postal-code' }"></ng-container>
+          <div class="field"><label for="countryCode">Country code <span>recommended</span></label><input id="countryCode" formControlName="countryCode" autocomplete="country" maxlength="3" placeholder="US" /></div>
         </div>
       </fieldset>
       <fieldset><legend>Service location</legend><p class="group-hint">Leave either field blank when it matches your billing country.</p>
-        <div class="form-grid"><div class="field"><label for="countryOfResidence">Country of residence</label><input id="countryOfResidence" name="countryOfResidence" [(ngModel)]="countryOfResidence" autocomplete="country-name" placeholder="Same as billing country" /></div><div class="field"><label for="servicesCountry">Country where services are received</label><input id="servicesCountry" name="servicesCountry" [(ngModel)]="servicesCountry" autocomplete="country-name" placeholder="Same as billing country" /></div></div>
+        <div class="form-grid"><div class="field"><label for="countryOfResidence">Country of residence</label><input id="countryOfResidence" formControlName="countryOfResidence" autocomplete="country-name" placeholder="Same as billing country" /></div><div class="field"><label for="servicesCountry">Country where services are received</label><input id="servicesCountry" formControlName="servicesCountry" autocomplete="country-name" placeholder="Same as billing country" /></div></div>
       </fieldset>
       <p class="form-error" *ngIf="error()" role="alert">{{ error() }}</p>
       <button class="primary" type="submit" [disabled]="busy()">{{ busy() ? 'Sending request…' : 'Send request' }} <span>→</span></button>
     </form>
     <p class="already">Already approved? <a routerLink="/login">Sign in with Google</a></p>
   </section>
+  <ng-template #requiredField let-id="id" let-label="label" let-type="type" let-autocomplete="autocomplete"><div class="field"><label [for]="id">{{ label }}</label><input [id]="id" [type]="type || 'text'" [formControlName]="id" [autocomplete]="autocomplete" [class.input-error]="fieldError(id, label)" [attr.aria-invalid]="!!fieldError(id, label)" [attr.aria-describedby]="id + '-error'" /><small [id]="id + '-error'" class="field-error" *ngIf="fieldError(id, label)">{{ fieldError(id, label) }}</small></div></ng-template>
   <ng-template #received><section class="access-card success-card"><p class="eyebrow">REQUEST RECEIVED</p><h1>You’re on <span>the list.</span></h1><p class="lede">We’ll review your membership request. Once approved, sign in with <strong>{{ email }}</strong> to start learning. Membership is billed monthly in arrears.</p><a class="primary" routerLink="/login">Go to member login <span>→</span></a></section></ng-template>
 </main>

@@ -1,12 +1,12 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnDestroy, OnInit, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnDestroy, OnInit, inject, signal } from '@angular/core';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { FormsModule } from '@angular/forms';
 import { AdminBillingService, BillingCustomer, InvoiceTestPreview } from './admin-billing.service';
 import { AdminWorkspaceService } from './admin-workspace.service';
 import { AuthService } from '../../core/services/auth.service';
 
-@Component({ selector: 'app-admin-invoice-test', standalone: true, imports: [CommonModule, FormsModule], templateUrl: './invoice-test.component.html', styleUrl: './invoice-test.component.scss' })
+@Component({ selector: 'app-admin-invoice-test', standalone: true, changeDetection: ChangeDetectionStrategy.OnPush, imports: [CommonModule, FormsModule], templateUrl: './invoice-test.component.html', styleUrl: './invoice-test.component.scss' })
 export class InvoiceTestComponent implements OnInit, OnDestroy {
   private readonly billing = inject(AdminBillingService);
   private readonly auth = inject(AuthService);

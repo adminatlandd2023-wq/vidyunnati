@@ -11,4 +11,4 @@
     </div>
   </section>
 </main>
-<ng-template #loadingState><div class="completion-loading" *ngIf="loading">Preparing your course completion…</div></ng-template>
+<ng-template #loadingState><div class="completion-loading" role="status">{{ error() || 'Preparing your course completion…' }}</div></ng-template>

@@ -27,11 +27,12 @@ function markedOptionsFactory(): MarkedOptions {
   };
   renderer.link = ({ href, title, tokens }) => {
     const linkText = Parser.parseInline(tokens);
-    const safeHref = href ?? '#';
+    const candidate = href ?? '#';
+    const safeHref = /^(https?:|mailto:|\/|#|\.\/)/i.test(candidate) ? candidate : '#';
     const isExternal = safeHref.startsWith('http://') || safeHref.startsWith('https://');
     const titleAttribute = title ? ` title=\"${title.replace(/\"/g, '&quot;')}\"` : '';
     const externalAttributes = isExternal ? ' target=\"_blank\" rel=\"noopener noreferrer\"' : '';
-    return `<a href=\"${safeHref}\"${titleAttribute}${externalAttributes}>${linkText}</a>`;
+    return `<a href=\"${escapeAttribute(safeHref)}\"${titleAttribute}${externalAttributes}>${linkText}</a>`;
   };
   return { renderer, gfm: true, breaks: false, pedantic: false };
 }

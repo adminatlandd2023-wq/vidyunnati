@@ -1,4 +1,4 @@
-<main class="dashboard-page page-container">
+<main class="dashboard-page page-container"><p class="form-error" *ngIf="error()" role="alert">{{ error() }}</p>
   <section class="dashboard-welcome">
     <div><p class="eyebrow">YOUR LEARNING SPACE</p><h1>Welcome back, <span>{{ auth.currentUser()?.firstName }}.</span></h1><p class="welcome-copy">Make today a little more informed than yesterday.</p></div>
     <div class="welcome-aside"><span class="welcome-mark">V</span><span>LEARN <i>·</i> GROW <i>·</i> ELEVATE</span></div>

@@ -1,5 +1,6 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, OnInit, inject, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { switchMap } from 'rxjs';
 import { AuthService } from '../../core/services/auth.service';
@@ -10,6 +11,7 @@ import { Course, CourseModule, CourseProgress, Lesson } from '../../core/models'
 @Component({
   selector: 'app-course-overview',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [CommonModule, RouterLink],
   templateUrl: './course-overview.component.html',
   styleUrl: './course-overview.component.scss'
@@ -20,19 +22,21 @@ export class CourseOverviewComponent implements OnInit {
   private readonly courseService = inject(CourseService);
   private readonly auth = inject(AuthService);
   private readonly progress = inject(ProgressService);
+  private readonly destroyRef = inject(DestroyRef);
   course?: Course;
   progressValue: CourseProgress = { completedLessons: 0, totalLessons: 0, percentage: 0 };
   readonly expandedModules = new Set<string>();
+  readonly error = signal('');
 
   ngOnInit(): void {
-    this.route.paramMap.pipe(switchMap((params) => this.courseService.getCourse(params.get('courseId') ?? ''))).subscribe((course) => {
+    this.route.paramMap.pipe(switchMap((params) => this.courseService.getCourse(params.get('courseId') ?? '')), takeUntilDestroyed(this.destroyRef)).subscribe({ next: (course) => {
       this.course = course;
       if (!course) return;
       const username = this.auth.currentUser()?.username ?? '';
       this.progressValue = this.progress.getCourseProgress(username, course);
       this.progress.touchCourse(username, course.id);
       this.expandedModules.clear();
-    });
+    }, error: () => this.error.set('This course could not be loaded. Please try again.') });
   }
 
   formatIndex(index: number): string { return String(index + 1).padStart(2, '0'); }

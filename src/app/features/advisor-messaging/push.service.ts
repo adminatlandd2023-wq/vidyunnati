@@ -1,10 +1,11 @@
 import { Injectable, OnDestroy, signal } from '@angular/core';
 import { getApp } from 'firebase/app';
 import { getFunctions, httpsCallable } from 'firebase/functions';
+import type { MessagePayload, Messaging } from 'firebase/messaging';
 import { messagingConfig } from './messaging.config';
 
-type PushPayload = { data?: Record<string, string> };
-type OnMessage = (instance: any, callback: (payload: PushPayload) => void) => () => void;
+type PushPayload = Pick<MessagePayload, 'data'>;
+type OnMessage = typeof import('firebase/messaging').onMessage;
 
 @Injectable({ providedIn: 'root' })
 export class PushService implements OnDestroy {
@@ -56,7 +57,7 @@ export class PushService implements OnDestroy {
     await httpsCallable<Record<string, string>, { ok: boolean }>(getFunctions(getApp(), 'asia-south1'), 'registerPushDevice')({ token });
   }
 
-  private listenForMessages(messaging: unknown, onMessage: OnMessage, worker: ServiceWorkerRegistration): void {
+  private listenForMessages(messaging: Messaging, onMessage: OnMessage, worker: ServiceWorkerRegistration): void {
     this.stop?.();
     this.stop = onMessage(messaging, payload => {
       const data = payload.data || {};

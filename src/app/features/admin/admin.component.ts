@@ -1,10 +1,10 @@
 import { CommonModule } from '@angular/common';
-import { Component, HostListener, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, HostListener, inject } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { AdminWorkspaceService } from './admin-workspace.service';
 
 @Component({
-  selector: 'app-admin', standalone: true, imports: [CommonModule, RouterLink, RouterLinkActive, RouterOutlet],
+  selector: 'app-admin', standalone: true, changeDetection: ChangeDetectionStrategy.OnPush, imports: [CommonModule, RouterLink, RouterLinkActive, RouterOutlet],
   templateUrl: './admin.component.html', styleUrl: './admin.component.scss'
 })
 export class AdminComponent {

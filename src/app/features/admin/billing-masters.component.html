@@ -3,12 +3,14 @@
   <div class="feedback feedback--error" *ngIf="error()" role="alert">{{ error() }}</div>
   <div class="master-layout" *ngIf="!loading(); else loadingState">
     <div class="master-list"><button type="button" *ngFor="let item of filtered()" (click)="choose(item)"><strong>{{ item.code }}</strong><span>{{ item.description }}</span></button><p class="feedback" *ngIf="!filtered().length">No records yet.</p></div>
-    <form class="edit-card" (ngSubmit)="save()" novalidate>
-      <p class="eyebrow">MASTER DATA</p><label>Type<select name="type" [ngModel]="type" (ngModelChange)="switchType($event)"><option value="sac">SAC code</option><option value="purpose">Purpose code</option></select></label>
-      <label>Code<input name="code" [(ngModel)]="code" (ngModelChange)="changed()" maxlength="40" [class.input-error]="codeError()" [attr.aria-invalid]="!!codeError()" aria-describedby="code-error" /></label><small class="field-error" id="code-error" *ngIf="codeError()">{{ codeError() }}</small>
-      <label>Description<textarea name="description" [(ngModel)]="description" (ngModelChange)="changed()" maxlength="300" [class.input-error]="descriptionError()" [attr.aria-invalid]="!!descriptionError()" aria-describedby="description-error"></textarea></label><small class="field-error" id="description-error" *ngIf="descriptionError()">{{ descriptionError() }}</small>
-      <label class="check"><input type="checkbox" name="verified" [(ngModel)]="verified" (ngModelChange)="changed()" /> Verified by the business</label>
-      <div class="edit-actions"><button class="primary-button" type="submit" [disabled]="saving()">{{ saving() ? 'Saving…' : 'Save master record' }}</button><span class="success-copy" *ngIf="notice()">{{ notice() }}</span></div><p class="field-error" *ngIf="saveError()" role="alert">{{ saveError() }}</p>
-    </form>
+    <div class="edit-card"><p class="eyebrow">MASTER DATA</p><label>Type<select [value]="type" (change)="switchType($any($event.target).value)"><option value="sac">SAC code</option><option value="purpose">Purpose code</option></select></label>
+      <form [formGroup]="masterForm" (ngSubmit)="save()" novalidate>
+        <label>Code<input formControlName="code" (input)="changed()" maxlength="40" [class.input-error]="codeError()" [attr.aria-invalid]="!!codeError()" aria-describedby="code-error" /></label><small class="field-error" id="code-error" *ngIf="codeError()">{{ codeError() }}</small>
+        <label>Description<textarea formControlName="description" (input)="changed()" maxlength="300" [class.input-error]="descriptionError()" [attr.aria-invalid]="!!descriptionError()" aria-describedby="description-error"></textarea></label><small class="field-error" id="description-error" *ngIf="descriptionError()">{{ descriptionError() }}</small>
+        <label class="check"><input type="checkbox" formControlName="verified" (change)="changed()" /> Verified by the business</label>
+        <div class="edit-actions"><button class="primary-button" type="submit" [disabled]="saving()">{{ saving() ? 'Saving…' : 'Save master record' }}</button><span class="success-copy" *ngIf="notice()">{{ notice() }}</span></div>
+      </form><p class="field-error" *ngIf="saveError()" role="alert">{{ saveError() }}</p>
+    </div>
   </div>
-</section><ng-template #loadingState><div class="feedback">Loading billing masters…</div></ng-template>
+</section>
+<ng-template #loadingState><div class="feedback">Loading billing masters…</div></ng-template>

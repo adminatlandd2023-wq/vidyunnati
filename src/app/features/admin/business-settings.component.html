@@ -2,9 +2,9 @@
   <header><h2>Business settings</h2><p>Stored in restricted Firestore records. Changes are recorded without copying sensitive values into the audit log.</p></header>
   <div class="feedback feedback--error" *ngIf="error()" role="alert">{{ error() }}</div>
   <p class="feedback" *ngIf="loading()" role="status">Loading business settings…</p>
-  <form *ngIf="!loading()" (ngSubmit)="save()" #settingsForm="ngForm">
+  <form *ngIf="!loading()" [formGroup]="settingsForm" (ngSubmit)="save()" novalidate>
     <section *ngFor="let group of groups" class="settings-group"><h3>{{ group.title }}</h3><div class="settings-grid">
-      <label *ngFor="let field of group.fields">{{ field.label }}<input [name]="field.key" [type]="fieldType(field.key)" [ngModel]="settings[field.key] || ''" (ngModelChange)="change(field.key, $event)" [required]="!!field.required" autocomplete="off" maxlength="2000" /></label>
+      <label *ngFor="let field of group.fields">{{ field.label }}<input [formControlName]="field.key" [type]="fieldType(field.key)" (input)="change()" autocomplete="off" maxlength="2000" /></label>
     </div></section>
     <label class="reveal"><input type="checkbox" [checked]="showBankAccount()" (change)="showBankAccount.set($any($event.target).checked)" /> Show bank account number</label>
     <div class="actions"><button type="submit" [disabled]="settingsForm.invalid || saving()">{{ saving() ? 'Saving…' : 'Save business settings' }}</button><span *ngIf="notice()" role="status">{{ notice() }}</span></div>

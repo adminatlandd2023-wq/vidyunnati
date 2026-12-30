@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { COURSE_CATEGORIES } from '../../core/course-categories';
 import { Course, CourseProgress } from '../../core/models';
@@ -10,6 +10,7 @@ import { ProgressService } from '../../core/services/progress.service';
 @Component({
   selector: 'app-catalogue',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [CommonModule, RouterLink],
   templateUrl: './catalogue.component.html',
   styleUrl: './catalogue.component.scss'
