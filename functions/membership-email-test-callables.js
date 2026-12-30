@@ -16,20 +16,21 @@ export function createMembershipEmailTestCallables({ db, requireCurrentAdmin }) 
     const caller = await requireCurrentAdmin(request);
     const kind = required(request.data?.kind, 40);
     if (!['account_creation', 'access_approval'].includes(kind)) throw new HttpsError('invalid-argument', 'Choose a supported membership email.');
-    const customerId = required(request.data?.customerId, 40);
+    const customerId = typeof request.data?.customerId === 'string' && request.data.customerId.trim()
+      ? required(request.data.customerId, 40) : null;
     const recipient = required(request.data?.recipient, 320).toLowerCase();
     if (!emailPattern.test(recipient)) throw new HttpsError('invalid-argument', 'Enter a valid test recipient email.');
     const config = gmailOAuthConfig.value();
     if (!config?.clientId || !config?.clientSecret || !config?.refreshToken || !config?.sender)
       throw new HttpsError('failed-precondition', 'Gmail test delivery is not authorized yet.');
-    const [customerSnapshot, subscriptionSnapshot] = await Promise.all([
-      db.doc('customers/' + customerId).get(), db.doc('subscriptions/' + customerId).get()
-    ]);
-    if (!customerSnapshot.exists) throw new HttpsError('not-found', 'Customer not found.');
-    const customer = customerSnapshot.data();
-    const subscription = subscriptionSnapshot.exists ? subscriptionSnapshot.data() : {};
+    const [customerSnapshot, subscriptionSnapshot] = customerId
+      ? await Promise.all([db.doc('customers/' + customerId).get(), db.doc('subscriptions/' + customerId).get()])
+      : [null, null];
+    if (customerId && !customerSnapshot.exists) throw new HttpsError('not-found', 'Customer not found.');
+    const customer = customerSnapshot?.data() || {};
+    const subscription = subscriptionSnapshot?.exists ? subscriptionSnapshot.data() : {};
     const logRef = db.collection('email_logs').doc();
-    await logRef.set({ type: `${kind}_test`, recipient, customerId, status: 'sending', createdBy: caller.uid, createdAt: FieldValue.serverTimestamp() });
+    await logRef.set({ type: `${kind}_test`, recipient, customerId: customerId || null, status: 'sending', createdBy: caller.uid, createdAt: FieldValue.serverTimestamp() });
     try {
       const gmailMessageId = await sendMembershipTestEmail(config, {
         kind, recipient, name: customer.billingName || customer.legalName || recipient.split('@')[0],
