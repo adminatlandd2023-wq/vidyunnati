@@ -2,17 +2,18 @@
 .desktop-links a:hover { color: #fff; }
 
 :root {
-  color-scheme: dark;
-  --page: #0b090d;
-  --surface: #141118;
-  --surface-raised: #1a151f;
-  --text: #f5eff5;
-  --muted: #988e9b;
-  --muted-2: #746b79;
-  --accent: #ef5c91;
-  --accent-strong: #d63873;
-  --accent-soft: #f3a3c0;
-  --border: rgba(255,255,255,.075);
+  color-scheme: light;
+  /* Soft gallery white keeps the canvas bright without the glare of pure white. */
+  --page: #fbfaf7;
+  --surface: #f4f1eb;
+  --surface-raised: #ffffff;
+  --text: #211f1c;
+  --muted: #625c54;
+  --muted-2: #797269;
+  --accent: #2949a8;
+  --accent-strong: #1d368d;
+  --accent-soft: #aebde2;
+  --border: rgba(42,36,28,.14);
   font-family: 'DM Sans', sans-serif;
   background: var(--page);
   color: var(--text);
@@ -21,13 +22,56 @@
 html{scroll-behavior:smooth;background:var(--page)}
 body{margin:0;min-width:320px;background:var(--page);color:var(--text);font-family:'DM Sans',sans-serif;font-size:14px;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 button,input,textarea,select{font:inherit}
-.course-card-footer{color:#aaa0ad!important;font-size:12px!important}
-.welcome-aside{color:#a99eab!important;font-size:9px!important}
-.progress-meta{color:#aaa0ad!important;font-size:11px!important}
+.course-card-footer{color:var(--muted)!important;font-size:12px!important}
+.welcome-aside{color:var(--muted)!important;font-size:11px!important}
+.progress-meta{color:var(--muted)!important;font-size:12px!important}
 button,a{-webkit-tap-highlight-color:transparent}
-button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #f083aa;outline-offset:3px}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 img{max-width:100%}
-::selection{background:rgba(239,92,145,.34);color:#fff}
-body::-webkit-scrollbar{width:10px}body::-webkit-scrollbar-track{background:#0c0a0e}body::-webkit-scrollbar-thumb{background:#352533;border-radius:10px;border:2px solid #0c0a0e}
+::selection{background:rgba(41,73,168,.2);color:#211f1c}
+body::-webkit-scrollbar{width:10px}body::-webkit-scrollbar-track{background:#e5e0d7}body::-webkit-scrollbar-thumb{background:#a5aebf;border-radius:10px;border:2px solid #e5e0d7}
 
 section[id]{scroll-margin-top:100px}
+
+/* Shared light theme for learner, advisor, and administrator surfaces. */
+app-root{display:block;min-height:100vh;background:var(--page);color:var(--text)}
+app-authenticated-layout,app-public-home,app-login,app-welcome,app-request-access,app-catalogue,app-course-overview,app-lesson,app-course-complete,app-dashboard,app-admin,app-users,app-admin-billing,app-admin-billing-masters,app-business-settings,app-admin-invoice-register,app-admin-invoice-test,app-legal-page,app-root>ng-component{background:var(--page);color:var(--text)}
+app-authenticated-layout .app-nav{background:rgba(251,250,247,.96);border-color:var(--border)}
+app-authenticated-layout .app-shell-content{background:var(--page)}
+app-authenticated-layout .wordmark,app-authenticated-layout .app-nav-links a,app-authenticated-layout .profile-trigger,app-authenticated-layout .mobile-menu-toggle{color:var(--text)}
+app-authenticated-layout .app-nav-links a.active,app-authenticated-layout .app-nav-links a:hover{color:var(--accent)}
+app-authenticated-layout .profile-menu,app-authenticated-layout .mobile-nav-drawer{background:var(--surface-raised);border-color:var(--border);box-shadow:0 18px 40px rgba(45,39,30,.14)}
+app-authenticated-layout .profile-menu strong,app-authenticated-layout .profile-menu>span,app-authenticated-layout .mobile-nav-drawer a{color:var(--text)}
+app-authenticated-layout .profile-menu button,app-authenticated-layout .mobile-nav-drawer button{color:var(--accent)}
+app-root input,app-root textarea,app-root select{background:#ffffff!important;color:var(--text)!important;border-color:#cfc8bd!important}
+app-root input::placeholder,app-root textarea::placeholder{color:#625c54!important;opacity:1}
+app-root :where(.error,.form-error,.field-error,[class*="error"],[class*="invalid"]){color:#a52e32}
+app-root :where(button[class*="danger"],button[class*="reject"],button[class*="delete"],button[class*="revoke"]){background:#a52e32;color:#fff;border-color:#a52e32}
+app-root :where(button[class*="danger"],button[class*="reject"],button[class*="delete"],button[class*="revoke"]):hover{background:#87262a}
+
+/* Buttons and button-styled links use button treatments, never text underlines. */
+app-root button,
+app-root a.button,
+app-root a[class*="button"],
+app-root a[role="button"],
+app-root a.overview-cta,
+app-root a.course-shelf__open{ text-decoration:none!important; }
+
+@media (min-width:640px) and (max-width:1100px){
+  app-authenticated-layout .app-shell-content:has(app-course-overview){padding-bottom:0}
+}
+
+@media(min-width:640px){
+  app-authenticated-layout .app-shell-content:has(app-course-overview),
+  app-authenticated-layout .app-shell-content:has(app-catalogue){height:calc(100dvh - 76px);min-height:0;padding-bottom:0;overflow:hidden}
+  app-authenticated-layout .app-shell-content:has(app-catalogue) .catalogue-page{min-height:0}
+}
+@media(min-width:640px) and (max-width:767px){
+  app-authenticated-layout .app-shell-content:has(app-course-overview),
+  app-authenticated-layout .app-shell-content:has(app-catalogue){height:calc(100dvh - 124px)}
+}
+@media(min-width:640px) and (max-height:630px){app-authenticated-layout .app-shell-content:has(app-course-overview){height:auto;overflow:visible}}
+@media(max-width:639px){
+  app-authenticated-layout .app-shell-content:has(app-catalogue){height:calc(100dvh - 124px);min-height:0;padding-bottom:0;overflow:hidden}
+  app-authenticated-layout .app-shell-content:has(app-catalogue) .catalogue-page{height:100%;min-height:100vh}
+}

@@ -20,7 +20,6 @@ export class AuthenticatedLayoutComponent implements OnInit, OnDestroy {
   readonly push = inject(PushService);
   private readonly element = inject(ElementRef<HTMLElement>);
   private readonly router = inject(Router);
-  profileOpen = false;
   mobileOpen = false;
   readonly trialNow = signal(Date.now());
   private trialTimer?: ReturnType<typeof setInterval>;
@@ -32,7 +31,6 @@ export class AuthenticatedLayoutComponent implements OnInit, OnDestroy {
     const target = event.target as Node | null;
     if (!target) return;
     const root = this.element.nativeElement;
-    if (!root.querySelector('.profile-wrap')?.contains(target)) this.profileOpen = false;
     const drawer = root.querySelector('.mobile-nav-drawer');
     const toggle = root.querySelector('.mobile-menu-toggle');
     if (!drawer?.contains(target) && !toggle?.contains(target)) this.mobileOpen = false;

@@ -36,7 +36,7 @@
         <app-exercise-editor [animation]="animation" [title]="lesson?.title ?? 'Exercise animation'"></app-exercise-editor>
         <small class="exercise-animation__credit">Exercise animation by <a href="https://github.com/murillowelsi/openreps" target="_blank" rel="noopener noreferrer">OpenReps</a>, licensed under CC BY 4.0. Animation is an educational illustration, not medical or training advice.</small>
       </section>
-      <div class="markdown-content" #markdownHost *ngIf="lessonLibrariesReady">
+      <div class="markdown-content" #markdownHost>
         <markdown [src]="markdownUrl" lineNumbers clipboard mermaid (ready)="afterMarkdownReady()"></markdown>
       </div>
       <section class="completion-block" *ngIf="isAlreadyComplete && !completeMessage"><span class="completion-check">✓</span><div><strong>Lesson completed</strong><p>This lesson is part of your learning progress.</p></div><button *ngIf="next" (click)="goTo(next)">Next Lesson <span>→</span></button><button *ngIf="!next && isCourseComplete()" (click)="viewCourseCompletion()">View course completion <span>→</span></button></section>

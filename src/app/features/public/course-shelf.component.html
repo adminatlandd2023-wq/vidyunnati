@@ -1,0 +1,22 @@
+<section class="course-shelf" *ngIf="selectedCourse as course" [class.course-shelf--opening]="opening" aria-label="Course bookshelf">
+  <div class="course-shelf__intro">
+    <p class="course-shelf__label">BROWSE THE COLLECTION <span>{{ selectedIndex + 1 | number:'2.0' }} / {{ courses.length | number:'2.0' }}</span></p>
+    <p id="shelf-instruction" class="course-shelf__instruction">Hover or use the arrow keys to browse. Select a book, then choose Open this course.</p>
+  </div>
+  <div class="course-shelf__stage">
+    <app-course-shelf-3d role="group" tabindex="0"
+      aria-label="Course bookshelf. Use left and right arrow keys to browse. Press Enter to open the selected course."
+      aria-describedby="shelf-instruction" [courses]="courses" [selectedIndex]="selectedIndex"
+      [hoveredIndex]="hoveredIndex" [opening]="opening"
+      (courseSelected)="selectAnimated($event)" (courseHovered)="hoveredIndex = $event"
+      (courseClicked)="open()"></app-course-shelf-3d>
+  </div>
+  <div class="course-shelf__shadow" aria-hidden="true"></div>
+  <p class="visually-hidden" aria-live="polite">{{ course.title }} selected. {{ lessonCount }} lessons.</p>
+  <div class="course-shelf__caption">
+    <button type="button" class="shelf-arrow shelf-arrow--previous" aria-label="Previous course" (click)="select(selectedIndex - 1)">&larr;</button>
+    <div class="course-shelf__details"><h2>{{ course.title }}</h2><p>{{ lessonCount }} focused lessons &middot; five minutes each</p></div>
+    <button type="button" class="shelf-arrow shelf-arrow--next" aria-label="Next course" (click)="select(selectedIndex + 1)">&rarr;</button>
+    <button type="button" class="course-shelf__open" (click)="open()">Open this course <span aria-hidden="true">&#8599;</span></button>
+  </div>
+</section>

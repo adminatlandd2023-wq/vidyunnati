@@ -1,8 +1,7 @@
-<header class="app-nav">
+<header class="app-nav" [class.app-nav--with-connect]="!auth.isAdmin()">
   <div class="app-nav-inner">
-    <a class="wordmark" routerLink="/dashboard">VIDYUNNATI</a>
+    <a class="wordmark" routerLink="/dashboard"><img class="wordmark-mark" src="assets/vidyunnati-mark.svg" alt="" width="40" height="40" />VIDYUNNATI</a>
     <nav class="app-nav-links" aria-label="Member navigation">
-      <a routerLink="/dashboard" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}">Dashboard</a>
       <a routerLink="/catalogue" routerLinkActive="active">Courses</a>
       <a *ngIf="auth.isAdmin()" routerLink="/admin/users" routerLinkActive="active">Admin</a>
     </nav>
@@ -11,27 +10,22 @@
       <div class="trial-progress__track"><span [style.width.%]="trialProgress(user)"></span></div>
     </div>
     <app-course-search class="member-search" />
-    <button class="connect-trigger" *ngIf="auth.currentUser() as user" [hidden]="user.role === 'Admin'" (click)="virtualConnect.request()" [disabled]="virtualConnect.busy()">{{ virtualConnect.busy() ? 'Sending...' : 'Request a call' }}</button>
+    <button *ngIf="!auth.isAdmin()" class="connect-trigger" type="button" (click)="virtualConnect.request()" [disabled]="virtualConnect.busy()">{{ virtualConnect.busy() ? 'Sending…' : 'Request a call' }}</button>
     <div class="profile-wrap" *ngIf="auth.currentUser() as user">
-      <button class="profile-trigger" (click)="profileOpen = !profileOpen" [attr.aria-expanded]="profileOpen">
+      <div class="account-info">
         <img *ngIf="user.photoURL; else avatarInitials" class="avatar avatar--photo" [src]="user.photoURL" [alt]="user.firstName + ' profile photo'" referrerpolicy="no-referrer" />
         <ng-template #avatarInitials><span class="avatar">{{ user.firstName.charAt(0) }}{{ user.lastName.charAt(0) }}</span></ng-template>
-        <span class="profile-name">{{ user.firstName }}</span>
-        <svg class="chevron" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3 3.5-3" /></svg>
-      </button>
-      <div class="profile-menu" *ngIf="profileOpen">
-        <strong>{{ user.firstName }} {{ user.lastName }}</strong><span>{{ user.role }}</span>
-        <button (click)="logout()">Log out <span>↗</span></button>
+        <span class="account-info__name">{{ user.firstName }} {{ user.lastName }}</span>
       </div>
+      <button class="logout-button" type="button" aria-label="Log out" title="Log out" (click)="logout()">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v9"/><path d="M6.2 6.2a8 8 0 1 0 11.6 0"/></svg>
+      </button>
     </div>
     <button class="mobile-menu-toggle" (click)="mobileOpen = !mobileOpen" [attr.aria-label]="mobileOpen ? 'Close navigation' : 'Open navigation'">{{ mobileOpen ? '×' : '☰' }}</button>
   </div>
   <nav class="mobile-nav-drawer" [class.mobile-nav-drawer--open]="mobileOpen" aria-label="Mobile member navigation">
-    <a routerLink="/dashboard" (click)="mobileOpen = false">Dashboard</a>
     <a routerLink="/catalogue" (click)="mobileOpen = false">Courses</a>
     <a *ngIf="auth.isAdmin()" routerLink="/admin/users" (click)="mobileOpen = false">Admin</a>
-    <button *ngIf="!auth.isAdmin()" (click)="virtualConnect.request(); mobileOpen = false" [disabled]="virtualConnect.busy()">{{ virtualConnect.busy() ? 'Sending...' : 'Request a call' }}</button>
-    <button (click)="logout()">Log out</button>
   </nav>
 </header>
 <div class="app-shell-content"><router-outlet /></div>

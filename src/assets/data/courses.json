@@ -7,6 +7,7 @@
     "description": "Learn Angular in short, focused lessons across Beginner, Intermediate, and Advanced sections. Build from components and signals to forms, APIs, testing, and production design.",
     "eyebrow": "Frontend engineering",
     "image": "assets/courses/angular/cover.webp",
+    "icon": "assets/course-icons/angular.jpg",
     "visualType": "abstract",
     "accent": "coral",
     "modules": [
@@ -441,6 +442,7 @@
     "description": "Learn C# in focused five-minute lessons across Beginner, Intermediate, and Advanced sections, from syntax and types to asynchronous code, APIs, testing, and architecture.",
     "eyebrow": ".NET development",
     "image": "assets/courses/csharp/cover.webp",
+    "icon": "assets/course-icons/csharp.jpg",
     "visualType": "abstract",
     "accent": "violet",
     "modules": [
@@ -740,6 +742,7 @@
     "description": "Practice speaking, feedback, impromptu answers, meeting leadership, and advanced presentations in focused five-minute lessons.",
     "eyebrow": "Communication & leadership",
     "image": "assets/courses/toastmasters/cover.webp",
+    "icon": "assets/course-icons/toastmasters.jpg",
     "visualType": "abstract",
     "accent": "rose",
     "modules": [
@@ -1113,6 +1116,7 @@
     "description": "Build a PC through short Beginner, Intermediate, and Advanced lessons, from planning and compatibility to assembly, validation, and recovery.",
     "eyebrow": "Hardware workshop",
     "image": "assets/courses/pc-building/cover.webp",
+    "icon": "assets/course-icons/pc-building.jpg",
     "visualType": "photo",
     "accent": "pink",
     "modules": [
@@ -1287,6 +1291,7 @@
     "description": "Understand PC components and their history in Building Blocks, then explore advanced designs including ASIC miners, accelerators, and quantum computers.",
     "eyebrow": "Computer hardware",
     "image": "assets/courses/pc-components/cover.webp",
+    "icon": "assets/course-icons/pc-components.jpg",
     "visualType": "photo",
     "accent": "pink",
     "modules": [
@@ -1482,8 +1487,9 @@
     "shortTitle": "R15 V3 Maintenance",
     "categoryId": "automotive",
     "description": "Short lessons for the 2020 BS6 Yamaha R15 V3: safe owner checks, authorized workshop care, and service planning with the exact model booklet.",
-    "eyebrow": "Motorcycle care · 2020 BS6",
+    "eyebrow": "Motorcycle care Â· 2020 BS6",
     "image": "assets/courses/r15-v3-maintenance/cover.webp",
+    "icon": "assets/course-icons/r15-v3-maintenance.jpg",
     "visualType": "photo",
     "accent": "blue",
     "modules": [
@@ -1601,8 +1607,9 @@
     "shortTitle": "Jupiter 110 Maintenance",
     "categoryId": "automotive",
     "description": "Short lessons for the 2026 TVS Jupiter 110 Drum Alloy: easy owner checks, authorized TVS workshop care, and official service milestones.",
-    "eyebrow": "Scooter care · 2026",
+    "eyebrow": "Scooter care Â· 2026",
     "image": "assets/courses/tvs-jupiter-maintenance/cover.webp",
+    "icon": "assets/course-icons/tvs-jupiter-maintenance.jpg",
     "visualType": "photo",
     "accent": "silver",
     "modules": [
@@ -1720,8 +1727,9 @@
     "shortTitle": "Creta Maintenance",
     "categoryId": "automotive",
     "description": "Short lessons for the 2020 Hyundai Creta SX(O) diesel automatic: owner checks, authorized workshop service, and model-specific intervals.",
-    "eyebrow": "Car care · 2020 diesel automatic",
+    "eyebrow": "Car care Â· 2020 diesel automatic",
     "image": "assets/courses/creta-maintenance/cover.webp",
+    "icon": "assets/course-icons/creta-maintenance.jpg",
     "visualType": "photo",
     "accent": "silver",
     "modules": [
@@ -1846,6 +1854,7 @@
     "description": "Build safe gym skills in short lessons on muscle groups, warm-ups, exercise form, targeted workouts, load progression, and advanced training methods.",
     "eyebrow": "Strength & conditioning",
     "image": "assets/courses/gym-workouts/cover.webp",
+    "icon": "assets/course-icons/gym-workouts.jpg",
     "visualType": "photo",
     "accent": "rose",
     "modules": [
@@ -2147,6 +2156,7 @@
     "description": "Learn Java from core syntax and object design through collections, concurrency, testing, and production practices in short lessons.",
     "eyebrow": "Programming language",
     "image": "assets/courses/java/cover.svg",
+    "icon": "assets/course-icons/java.jpg",
     "visualType": "abstract",
     "accent": "blue",
     "modules": [
@@ -2381,6 +2391,7 @@
     "description": "Understand Spring Framework, Spring Boot, data, security, testing, and neighboring Java frameworks through practical five-minute lessons.",
     "eyebrow": "Java application frameworks",
     "image": "assets/courses/spring-java-frameworks/cover.svg",
+    "icon": "assets/course-icons/spring-java-frameworks.jpg",
     "visualType": "abstract",
     "accent": "coral",
     "modules": [
@@ -2670,6 +2681,7 @@
     "description": "Understand Java builds from Maven, Gradle, and Ant basics to dependency control, CI, caching, publishing, and safe upgrades.",
     "eyebrow": "Build engineering",
     "image": "assets/courses/java-build-tools/cover.svg",
+    "icon": "assets/course-icons/java-build-tools.jpg",
     "visualType": "abstract",
     "accent": "silver",
     "modules": [
@@ -2894,6 +2906,7 @@
     "description": "Learn how Indian shares and exchanges work, then assess investing, trading, costs, tax, and risk in focused five-minute lessons.",
     "eyebrow": "India investing and trading",
     "image": "assets/courses/stock-market-india/cover.svg",
+    "icon": "assets/course-icons/stock-market-india.jpg",
     "visualType": "abstract",
     "accent": "blue",
     "modules": [
@@ -3058,6 +3071,7 @@
     "description": "Choose and manage Indian mutual funds with clear lessons on goals, SIPs, fund types, costs, risk, and withdrawals.",
     "eyebrow": "Goal-based investing",
     "image": "assets/courses/mutual-funds-india/cover.svg",
+    "icon": "assets/course-icons/mutual-funds-india.jpg",
     "visualType": "abstract",
     "accent": "coral",
     "modules": [
@@ -3197,6 +3211,7 @@
     "description": "Understand government and corporate bonds, debt funds, REITs and InvITs, with attention to yield, liquidity, cash flow, and risk.",
     "eyebrow": "Income and fixed interest",
     "image": "assets/courses/bonds-reits-debt-india/cover.svg",
+    "icon": "assets/course-icons/bonds-reits-debt-india.jpg",
     "visualType": "abstract",
     "accent": "silver",
     "modules": [
@@ -3321,6 +3336,7 @@
     "description": "Use loans purposefully with bite-sized lessons on affordability, APR, EMIs, loan types, refinancing, and avoiding debt traps.",
     "eyebrow": "Responsible borrowing",
     "image": "assets/courses/loans-for-life-india/cover.svg",
+    "icon": "assets/course-icons/loans-for-life-india.jpg",
     "visualType": "abstract",
     "accent": "blue",
     "modules": [
@@ -3445,6 +3461,7 @@
     "description": "Explore the bicycle's history, safe riding, health and environmental benefits, tradeoffs, and practical cycling habits in short lessons.",
     "eyebrow": "Movement and transport",
     "image": "assets/courses/cycling/cover.svg",
+    "icon": "assets/course-icons/cycling.jpg",
     "visualType": "abstract",
     "accent": "blue",
     "modules": [
@@ -3581,6 +3598,7 @@
     "description": "Learn yoga origins, evidence, safe practice, foundational asanas, and ways to build a sustainable routine in short lessons.",
     "eyebrow": "Movement and wellbeing",
     "image": "assets/courses/yoga/cover.svg",
+    "icon": "assets/course-icons/yoga.jpg",
     "visualType": "abstract",
     "accent": "coral",
     "modules": [
@@ -3735,6 +3753,7 @@
     "description": "Evidence-informed five-minute lessons on connection, boundaries, tantrums, habits, patience, honesty, and everyday learning.",
     "eyebrow": "Family and child development",
     "image": "assets/courses/raising-a-child/cover.svg",
+    "icon": "assets/course-icons/raising-a-child.jpg",
     "visualType": "abstract",
     "accent": "coral",
     "modules": [
@@ -3941,6 +3960,7 @@
     "description": "Understand the history, benefits, types, and limits of running while building a safe, sustainable practice.",
     "eyebrow": "Movement and endurance",
     "image": "assets/courses/running/cover.svg",
+    "icon": "assets/course-icons/running.jpg",
     "visualType": "abstract",
     "accent": "coral",
     "modules": [
@@ -4105,6 +4125,7 @@
     "description": "Learn bodyweight training, its history and benefits, then progress safe squat, push, pull, core, and skill work.",
     "eyebrow": "Bodyweight strength",
     "image": "assets/courses/calisthenics/cover.svg",
+    "icon": "assets/course-icons/calisthenics.jpg",
     "visualType": "abstract",
     "accent": "blue",
     "modules": [
@@ -4279,6 +4300,7 @@
     "description": "Learn to analyze geography, power, trade, security and global news through evidence, scenarios and four historical cases.",
     "eyebrow": "People, places and power",
     "image": "assets/courses/geopolitics/cover.svg",
+    "icon": "assets/course-icons/geopolitics.jpg",
     "visualType": "abstract",
     "accent": "blue",
     "modules": [
@@ -4440,6 +4462,7 @@
     "description": "Understand nonverbal behavior through context, culture, research and practical conversation scenarios without treating gestures as mind reading.",
     "eyebrow": "Observe, ask and listen",
     "image": "assets/courses/body-language/cover.svg",
+    "icon": "assets/course-icons/body-language.jpg",
     "visualType": "abstract",
     "accent": "purple",
     "modules": [

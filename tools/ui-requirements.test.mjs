@@ -74,11 +74,15 @@ test('operational admin text has larger type while decoration stays compact', ()
   }
 });
 
-test('catalogue keeps its page, grid, card, and loading styles together', () => {
+test('signed-in catalogue uses the same bookshelf as the public home and retains recovery states', () => {
   const css = read('src/app/features/courses/catalogue.component.scss');
-  for (const rule of [':host{display:block}', '.catalogue-page{', '.catalogue-heading{', '.course-grid{display:grid', '.course-card{', '.course-image{', '.course-card-body{', '.catalogue-feedback{']) {
+  const template = read('src/app/features/courses/catalogue.component.html');
+  for (const rule of ['.catalogue-page{', 'app-course-shelf{', '.catalogue-feedback{']) {
     assert.ok(css.includes(rule), `Missing catalogue style: ${rule}`);
   }
+  assert.match(template, /<app-course-shelf/);
+  assert.match(template, /loadCourses\(true\)/);
+  assert.match(read('src/app/features/public/public-home.component.html'), /<app-course-shelf/);
   assert.match(css, /@media\(max-width:767px\)/);
 });
 
@@ -101,10 +105,10 @@ test('invoice test screen exposes isolated membership email tests', () => {
   assert.match(service, /sendMembershipEmailTest/);
 });
 
-test('authenticated menus close when the document is clicked outside them', () => {
+test('authenticated mobile drawer closes when the document is clicked outside it', () => {
   const layout = read('src/app/shared/components/authenticated-layout.component.ts');
   assert.match(layout, /HostListener\('document:click'/);
-  assert.match(layout, /profileOpen = false/);
+  assert.match(layout, /!drawer\?\.contains\(target\) && !toggle\?\.contains\(target\)/);
   assert.match(layout, /mobileOpen = false/);
 });
 

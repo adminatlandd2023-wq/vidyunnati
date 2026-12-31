@@ -33,6 +33,7 @@ export interface Course {
   description: string;
   eyebrow: string;
   image: string;
+  icon?: string;
   visualType: 'abstract' | 'photo';
   accent: string;
   modules: CourseModule[];

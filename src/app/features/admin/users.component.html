@@ -10,12 +10,7 @@
     </div>
   </div>
 
-  <section class="users-notice" aria-label="Data availability">
-    <strong>About course enrollment</strong>
-    <p>The platform does not currently store course enrollments or learning progress on the server. Lesson progress is kept in each learner’s browser, so it cannot be shown here.</p>
-  </section>
-
-  <section class="access-chart" aria-labelledby="platform-access-title">
+<section class="access-chart" aria-labelledby="platform-access-title">
     <div class="access-chart__heading"><div><h2 id="platform-access-title">Platform access</h2><p>Unique signed-in users opening or refreshing the site, at most once per day · {{ chartLabel(accessEvents()) }}</p></div><span class="access-chart__total">{{ accessEvents().length }} access days</span></div>
     <p class="activity-error" *ngIf="activityError()" role="status">{{ activityError() }}</p>
     <svg *ngIf="dailyCounts(accessEvents()).length" class="access-chart__svg" viewBox="0 0 640 190" role="img" aria-label="Daily platform access events over time">
@@ -133,4 +128,8 @@
     </div>
     <div class="directory-footer" *ngIf="users().length || nextPageToken()"><span>Showing {{ visibleUsers().length }} of {{ directoryUsers().length }} registered accounts</span><button type="button" class="secondary-button" *ngIf="nextPageToken()" (click)="loadMore()" [disabled]="loadingMore()">{{ loadingMore() ? 'Loading…' : 'Load more users' }}</button></div>
   </section>
+  <details class="users-notice">
+    <summary>About course enrollment</summary>
+    <p>The platform does not currently store course enrollments or learning progress on the server. Lesson progress is kept in each learner’s browser, so it cannot be shown here.</p>
+  </details>
 </section>

@@ -6,7 +6,6 @@
     [attr.aria-label]="courseId ? 'Search lessons in ' + courseTitle : 'Search all course lessons'"
     (input)="onInput(searchInput.value)" (focus)="onFocus()"
     (keydown.enter)="openFirst()" (keydown.escape)="open = false" />
-  <span class="scope" *ngIf="courseId && courseTitle">{{ courseTitle }}</span>
 </div>
 <div class="search-results" *ngIf="open" role="region" aria-label="Lesson search results">
   <div class="results-heading">{{ courseId ? 'IN THIS COURSE' : 'ALL COURSES' }}</div>

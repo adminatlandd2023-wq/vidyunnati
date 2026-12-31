@@ -48,6 +48,12 @@ export class CourseOverviewComponent implements OnInit {
     return this.progressValue.totalLessons > 0 && this.progressValue.completedLessons === this.progressValue.totalLessons;
   }
 
+  get courseLevels(): string {
+    const levels = this.course?.modules.map(module => module.title.split(':')[0].trim()) ?? [];
+    const recognized = [...new Set(levels.filter(level => /^(beginner|intermediate|advanced)$/i.test(level)))];
+    return recognized.length ? recognized.join(' · ') : `${this.course?.modules.length ?? 0} modules`;
+  }
+
   continueLearning(): void {
     if (!this.course) return;
     const username = this.auth.currentUser()?.username ?? '';

@@ -1,8 +1,8 @@
 import { CommonModule } from '@angular/common';
-import { ChangeDetectionStrategy, Component, ElementRef, OnDestroy, OnInit, ViewChild, inject } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, ElementRef, OnDestroy, OnInit, ViewChild, inject } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { MarkdownComponent } from 'ngx-markdown';
-import { Subscription, switchMap } from 'rxjs';
+import { map, Subscription, switchMap } from 'rxjs';
 import { Course, CourseModule, Lesson, LessonLocation } from '../../core/models';
 import { AuthService } from '../../core/services/auth.service';
 import { CourseService } from '../../core/services/course.service';
@@ -40,23 +40,21 @@ const EXERCISE_ANIMATIONS: Record<string, ExerciseAnimation> = {
 @Component({ selector: 'app-lesson', standalone: true, changeDetection: ChangeDetectionStrategy.OnPush, imports: [CommonModule, RouterLink, MarkdownComponent, ExerciseEditorComponent], templateUrl: './lesson.component.html', styleUrl: './lesson.component.scss' })
 export class LessonComponent implements OnInit, OnDestroy {
   @ViewChild('markdownHost') markdownHost?: ElementRef<HTMLElement>;
-  private readonly route = inject(ActivatedRoute); private readonly router = inject(Router); private readonly courseService = inject(CourseService);
+  private readonly route = inject(ActivatedRoute); private readonly router = inject(Router); private readonly courseService = inject(CourseService); private readonly changeDetector = inject(ChangeDetectorRef);
   private readonly auth = inject(AuthService); private readonly progress = inject(ProgressService); private readonly contentRenderer = inject(LessonContentRendererService); private readonly lessonVendor = inject(LessonVendorService);
   private routeSubscription?: Subscription; private scrollHandler = (): void => this.updateActiveHeading();
   course?: Course; currentModule?: CourseModule; lesson?: Lesson; markdownUrl = ''; tocItems: LessonTocItem[] = []; activeHeadingId = ''; exerciseAnimation?: ExerciseAnimation;
   expandedModules = new Set<string>(); leftOpen = false; rightOpen = false; completeMessage = false; isAlreadyComplete = false;
-  previous?: LessonPointer; next?: LessonPointer; loading = true; lessonError = ''; lessonLibrariesReady = false;
+  previous?: LessonPointer; next?: LessonPointer; loading = true; lessonError = '';
 
-  ngOnInit(): void { void this.prepareLessonLibraries(); this.subscribeToLesson(); window.addEventListener('scroll', this.scrollHandler, { passive: true }); }
-
-  private async prepareLessonLibraries(): Promise<void> {
-    try { await this.lessonVendor.load(); } finally { this.lessonLibrariesReady = true; }
-  }
+  ngOnInit(): void { void this.lessonVendor.load().catch(() => undefined); this.subscribeToLesson(); window.addEventListener('scroll', this.scrollHandler, { passive: true }); }
 
   private subscribeToLesson(): void {
-    this.routeSubscription = this.route.paramMap.pipe(switchMap(params => this.courseService.getCourse(params.get('courseId') ?? ''))).subscribe({
-      next: course => {
-        const params = this.route.snapshot.paramMap; const moduleId = params.get('moduleId') ?? ''; const lessonId = params.get('lessonId') ?? '';
+    this.routeSubscription = this.route.paramMap.pipe(
+      switchMap(params => this.courseService.getCourse(params.get('courseId') ?? '').pipe(map(course => ({ course, params }))))
+    ).subscribe({
+      next: ({ course, params }) => {
+        const moduleId = params.get('moduleId') ?? ''; const lessonId = params.get('lessonId') ?? '';
         const module = course?.modules.find(item => item.id === moduleId); const lesson = module?.lessons.find(item => item.id === lessonId);
         if (course && !lesson) {
           const containing = course.modules.find(item => item.lessons.some(entry => entry.id === lessonId));
@@ -66,8 +64,8 @@ export class LessonComponent implements OnInit, OnDestroy {
         this.course = course; this.lessonError = ''; this.currentModule = module; this.lesson = lesson; this.exerciseAnimation = EXERCISE_ANIMATIONS[lesson.id]; this.markdownUrl = lesson.contentPath;
         this.loading = false; this.completeMessage = false; this.tocItems = []; this.activeHeadingId = ''; this.leftOpen = false; this.rightOpen = false; this.expandedModules = new Set([module.id]);
         const username = this.auth.currentUser()?.username ?? ''; const location: LessonLocation = { courseId: course.id, moduleId: module.id, lessonId: lesson.id };
-        this.progress.visitLesson(username, location); this.isAlreadyComplete = this.progress.isLessonComplete(username, course.id, lesson.id); this.setAdjacentLessons(course, location); window.scrollTo({ top: 0, behavior: 'auto' });
-      }, error: () => { this.loading = false; this.lessonError = 'The lesson could not be loaded. Check your connection and try again.'; }
+        this.progress.visitLesson(username, location); this.isAlreadyComplete = this.progress.isLessonComplete(username, course.id, lesson.id); this.setAdjacentLessons(course, location); window.scrollTo({ top: 0, behavior: 'auto' }); this.changeDetector.markForCheck();
+      }, error: () => { this.loading = false; this.lessonError = 'The lesson could not be loaded. Check your connection and try again.'; this.changeDetector.markForCheck(); }
     });
   }
 
@@ -76,7 +74,7 @@ export class LessonComponent implements OnInit, OnDestroy {
   toggleModule(id: string): void { this.expandedModules.has(id) ? this.expandedModules.delete(id) : this.expandedModules.add(id); }
   isLessonComplete(lesson: Lesson): boolean { return this.progress.isLessonComplete(this.auth.currentUser()?.username ?? '', this.course?.id ?? '', lesson.id); }
 
-  afterMarkdownReady(): void { window.setTimeout(() => { const host = this.markdownHost?.nativeElement; if (!host) return; this.tocItems = this.contentRenderer.enhance(host); this.activeHeadingId = this.tocItems[0]?.id ?? ''; this.updateActiveHeading(); }, 40); }
+  afterMarkdownReady(): void { window.setTimeout(() => { const host = this.markdownHost?.nativeElement; if (!host) return; this.tocItems = this.contentRenderer.enhance(host); this.activeHeadingId = this.tocItems[0]?.id ?? ''; this.updateActiveHeading(); this.changeDetector.markForCheck(); }, 40); }
 
   private updateActiveHeading(): void {
     const host = this.markdownHost?.nativeElement; if (!host || !this.tocItems.length) return;
