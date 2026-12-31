@@ -23,7 +23,7 @@
           <div><p class="eyebrow">EXERCISE ANIMATION</p><h2 id="exercise-animation-title">{{ lesson?.title }}</h2><p>Looping 3D demonstration with the working muscles highlighted. Use the written cues below for setup and control.</p></div>
           <span class="exercise-animation__quality">960px WebP · CC BY 4.0</span>
         </div>
-        <div class="exercise-animation__body">
+        <div class="exercise-animation__body" *ngIf="false">
           <div class="exercise-animation__media"><img [src]="'assets/visuals/gym/openreps/' + animation.asset + '.webp'" [alt]="'Looping 3D ' + lesson?.title + ' animation with target muscles highlighted'" width="960" height="960" loading="lazy" decoding="async"></div>
           <aside class="exercise-animation__legend" aria-label="Target muscle legend">
             <h3>Target muscles</h3>
@@ -33,6 +33,7 @@
             <p class="exercise-animation__note">Deep red indicates the main target; lighter red indicates supporting contribution; grey/white areas are not highlighted.</p>
           </aside>
         </div>
+        <app-exercise-editor [animation]="animation" [title]="lesson?.title ?? 'Exercise animation'"></app-exercise-editor>
         <small class="exercise-animation__credit">Exercise animation by <a href="https://github.com/murillowelsi/openreps" target="_blank" rel="noopener noreferrer">OpenReps</a>, licensed under CC BY 4.0. Animation is an educational illustration, not medical or training advice.</small>
       </section>
       <div class="markdown-content" #markdownHost *ngIf="lessonLibrariesReady">

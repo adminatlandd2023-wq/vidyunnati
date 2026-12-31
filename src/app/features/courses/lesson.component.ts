@@ -9,20 +9,21 @@ import { CourseService } from '../../core/services/course.service';
 import { ProgressService } from '../../core/services/progress.service';
 import { LessonContentRendererService, LessonTocItem } from './lesson-content-renderer.service';
 import { LessonVendorService } from '../../core/services/lesson-vendor.service';
+import { ExerciseEditorComponent, ExerciseEditorAnimation } from './exercise-editor.component';
 
 interface LessonPointer { module: CourseModule; lesson: Lesson; }
-interface ExerciseAnimation { asset: string; primary: string; secondary: string; support: string; }
+interface ExerciseAnimation extends ExerciseEditorAnimation { editor?: boolean; }
 
 const EXERCISE_ANIMATIONS: Record<string, ExerciseAnimation> = {
-  'squat-balance': { asset: 'bodyweight-squat', primary: 'Quadriceps', secondary: 'Glutes', support: 'Hamstrings' },
-  'hinge-control': { asset: 'romanian-deadlift', primary: 'Hamstrings', secondary: 'Glutes', support: 'Lower back' },
-  'horizontal-push': { asset: 'dumbbell-bench-press', primary: 'Chest', secondary: 'Triceps', support: 'Front shoulders' },
-  'horizontal-pull': { asset: 'bent-over-dumbbell-row', primary: 'Middle back', secondary: 'Lats', support: 'Biceps' },
-  'vertical-push': { asset: 'dumbbell-shoulder-press', primary: 'Shoulders', secondary: 'Triceps', support: 'Upper chest' },
-  'vertical-pull': { asset: 'lat-pulldown', primary: 'Lats', secondary: 'Biceps', support: 'Middle back' },
+  'squat-balance': { asset: 'bodyweight-squat', primary: 'Quadriceps', secondary: 'Glutes', support: 'Hamstrings', editor: true },
+  'hinge-control': { asset: 'romanian-deadlift', primary: 'Hamstrings', secondary: 'Glutes', support: 'Lower back', editor: true },
+  'horizontal-push': { asset: 'dumbbell-bench-press', primary: 'Chest', secondary: 'Triceps', support: 'Front shoulders', editor: true },
+  'horizontal-pull': { asset: 'bent-over-dumbbell-row', primary: 'Middle back', secondary: 'Lats', support: 'Biceps', editor: true },
+  'vertical-push': { asset: 'dumbbell-shoulder-press', primary: 'Shoulders', secondary: 'Triceps', support: 'Upper chest', editor: true },
+  'vertical-pull': { asset: 'lat-pulldown', primary: 'Lats', secondary: 'Biceps', support: 'Middle back', editor: true },
   'single-leg-balance': { asset: 'bodyweight-walking-lunge', primary: 'Quadriceps', secondary: 'Glutes', support: 'Hamstrings' },
   'trunk-bracing': { asset: 'plank', primary: 'Abdominals', secondary: 'Lower back', support: 'Glutes' },
-  'chest-press': { asset: 'dumbbell-bench-press', primary: 'Chest', secondary: 'Triceps', support: 'Front shoulders' },
+  'chest-press': { asset: 'dumbbell-bench-press', primary: 'Chest', secondary: 'Triceps', support: 'Front shoulders', editor: true },
   'chest-fly': { asset: 'dumbbell-flyes', primary: 'Chest', secondary: 'Front shoulders', support: 'Biceps' },
   'biceps-curl': { asset: 'dumbbell-curl', primary: 'Biceps', secondary: 'Forearms', support: 'Shoulders' },
   'back-row': { asset: 'chest-supported-dumbbell-row', primary: 'Middle back', secondary: 'Lats', support: 'Biceps' },
@@ -36,7 +37,7 @@ const EXERCISE_ANIMATIONS: Record<string, ExerciseAnimation> = {
   'calves': { asset: 'standing-calf-raise', primary: 'Calves', secondary: 'Quadriceps', support: 'Glutes' }
 };
 
-@Component({ selector: 'app-lesson', standalone: true, changeDetection: ChangeDetectionStrategy.OnPush, imports: [CommonModule, RouterLink, MarkdownComponent], templateUrl: './lesson.component.html', styleUrl: './lesson.component.scss' })
+@Component({ selector: 'app-lesson', standalone: true, changeDetection: ChangeDetectionStrategy.OnPush, imports: [CommonModule, RouterLink, MarkdownComponent, ExerciseEditorComponent], templateUrl: './lesson.component.html', styleUrl: './lesson.component.scss' })
 export class LessonComponent implements OnInit, OnDestroy {
   @ViewChild('markdownHost') markdownHost?: ElementRef<HTMLElement>;
   private readonly route = inject(ActivatedRoute); private readonly router = inject(Router); private readonly courseService = inject(CourseService);

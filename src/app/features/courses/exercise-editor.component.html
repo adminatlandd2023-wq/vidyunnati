@@ -1,0 +1,20 @@
+<div class="exercise-editor" [class.exercise-editor--error]="error" aria-label="Interactive exercise editor">
+  <div class="exercise-editor__canvas-wrap">
+    <canvas #frameCanvas class="exercise-editor__canvas" aria-label="Controlled exercise animation"></canvas>
+    <img *ngIf="!loading && error" class="exercise-editor__fallback" [src]="'assets/visuals/gym/openreps/' + animation.asset + '.webp'" [alt]="title + ' animation'" width="960" height="960" />
+    <div class="exercise-editor__loading" *ngIf="loading">Preparing frame controls…</div>
+    <div class="exercise-editor__error" *ngIf="!loading && error" role="status">{{ error }}</div>
+    <div class="exercise-editor__canvas-hint">Drag-free frame view · zoom with controls</div>
+  </div>
+  <div class="exercise-editor__controls" *ngIf="!loading && !error">
+    <div class="exercise-editor__control-row">
+      <button type="button" class="editor-button editor-button--primary" (click)="togglePlayback()">{{ playing ? 'Pause' : 'Play' }}</button>
+      <label class="editor-field"><span>Speed</span><select [value]="speed" (change)="setSpeed($any($event.target).value)"><option value="0.5">0.5×</option><option value="1">1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label>
+      <button type="button" class="editor-button" (click)="resetView()">Reset</button>
+      <button type="button" class="editor-button" (click)="downloadFrame()">Save frame</button>
+    </div>
+    <label class="editor-scrubber"><span>Frame {{ frameIndex + 1 }} of {{ frameCount }}</span><input type="range" min="0" [max]="frameCount - 1" [value]="frameIndex" (input)="seek($any($event.target).value)" aria-label="Animation frame" /></label>
+    <div class="editor-zoom"><span>Inspect</span><button type="button" class="editor-button" (click)="zoomBy(-.15)" aria-label="Zoom out">−</button><span>{{ zoom | number:'1.1-1' }}×</span><button type="button" class="editor-button" (click)="zoomBy(.15)" aria-label="Zoom in">+</button></div>
+  </div>
+  <div class="exercise-editor__notice"><strong>Exercise animation</strong><span>Use the controls to inspect the movement and highlighted target muscles. Rotation from any angle is not available in this 2D animation.</span></div>
+</div>
