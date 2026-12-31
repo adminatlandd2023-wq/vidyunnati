@@ -11,10 +11,10 @@ Vidyunnati is a premium practical learning platform for adults who want to eleva
 
 ## Public pages
 
-- Home: https://vidyunnati.in/
-- Request access: https://vidyunnati.in/request-access
-- Privacy: https://vidyunnati.in/privacy
-- Terms: https://vidyunnati.in/terms
+- [Home](https://vidyunnati.in/)
+- [Request access](https://vidyunnati.in/request-access)
+- [Privacy](https://vidyunnati.in/privacy)
+- [Terms](https://vidyunnati.in/terms)
 
 Use the public pages above as the source of truth for current membership and contact information. Private course lessons and admin pages require authentication.
 

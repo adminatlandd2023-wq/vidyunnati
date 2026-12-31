@@ -92,7 +92,7 @@
       </div>
       <div class="featured-grid" *ngIf="featuredCourses.length">
         <a class="featured-card" *ngFor="let course of featuredCourses; let i = index" [class.featured-card--wide]="i === 0" routerLink="/catalogue">
-          <div class="featured-image"><img [src]="course.image" [alt]="course.title + ' course visual'"/><span class="image-index">0{{ i + 1 }}</span></div>
+          <div class="featured-image"><img [src]="course.image" [alt]="course.title + ' course visual'" width="640" height="360" [attr.fetchpriority]="i === 0 ? 'high' : null"/><span class="image-index">0{{ i + 1 }}</span></div>
           <div class="featured-meta"><span>{{ course.eyebrow }}</span><span>{{ lessonsCount(course) }} LESSONS · 5 MIN EACH</span></div>
           <h3>{{ course.title }}</h3>
           <p>{{ course.description }}</p>
@@ -119,7 +119,7 @@
       </div>
       <div class="course-grid">
         <a class="course-card" *ngFor="let course of coursesFor(category.id)" routerLink="/catalogue">
-          <div class="course-card-image" [class.course-card-image--abstract]="course.visualType === 'abstract'"><img [src]="course.image" [alt]="course.title + ' visual'" loading="lazy"/></div>
+          <div class="course-card-image" [class.course-card-image--abstract]="course.visualType === 'abstract'"><img [src]="course.image" [alt]="course.title + ' visual'" width="400" height="145" loading="lazy" decoding="async"/></div>
           <div class="course-card-body">
             <span class="course-eyebrow">{{ course.eyebrow }}</span>
             <h4>{{ course.title }}</h4>

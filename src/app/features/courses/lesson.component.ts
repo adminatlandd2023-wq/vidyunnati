@@ -8,6 +8,7 @@ import { AuthService } from '../../core/services/auth.service';
 import { CourseService } from '../../core/services/course.service';
 import { ProgressService } from '../../core/services/progress.service';
 import { LessonContentRendererService, LessonTocItem } from './lesson-content-renderer.service';
+import { LessonVendorService } from '../../core/services/lesson-vendor.service';
 
 interface LessonPointer { module: CourseModule; lesson: Lesson; }
 interface ExerciseAnimation { asset: string; primary: string; secondary: string; support: string; }
@@ -39,13 +40,17 @@ const EXERCISE_ANIMATIONS: Record<string, ExerciseAnimation> = {
 export class LessonComponent implements OnInit, OnDestroy {
   @ViewChild('markdownHost') markdownHost?: ElementRef<HTMLElement>;
   private readonly route = inject(ActivatedRoute); private readonly router = inject(Router); private readonly courseService = inject(CourseService);
-  private readonly auth = inject(AuthService); private readonly progress = inject(ProgressService); private readonly contentRenderer = inject(LessonContentRendererService);
+  private readonly auth = inject(AuthService); private readonly progress = inject(ProgressService); private readonly contentRenderer = inject(LessonContentRendererService); private readonly lessonVendor = inject(LessonVendorService);
   private routeSubscription?: Subscription; private scrollHandler = (): void => this.updateActiveHeading();
   course?: Course; currentModule?: CourseModule; lesson?: Lesson; markdownUrl = ''; tocItems: LessonTocItem[] = []; activeHeadingId = ''; exerciseAnimation?: ExerciseAnimation;
   expandedModules = new Set<string>(); leftOpen = false; rightOpen = false; completeMessage = false; isAlreadyComplete = false;
-  previous?: LessonPointer; next?: LessonPointer; loading = true; lessonError = '';
+  previous?: LessonPointer; next?: LessonPointer; loading = true; lessonError = ''; lessonLibrariesReady = false;
 
-  ngOnInit(): void { this.subscribeToLesson(); window.addEventListener('scroll', this.scrollHandler, { passive: true }); }
+  ngOnInit(): void { void this.prepareLessonLibraries(); this.subscribeToLesson(); window.addEventListener('scroll', this.scrollHandler, { passive: true }); }
+
+  private async prepareLessonLibraries(): Promise<void> {
+    try { await this.lessonVendor.load(); } finally { this.lessonLibrariesReady = true; }
+  }
 
   private subscribeToLesson(): void {
     this.routeSubscription = this.route.paramMap.pipe(switchMap(params => this.courseService.getCourse(params.get('courseId') ?? ''))).subscribe({

@@ -7,8 +7,8 @@
   <section class="dashboard-section recent-section">
     <div class="section-head"><div><p class="eyebrow">PICK UP WHERE YOU LEFT OFF</p><h2>Recently accessed</h2></div><a routerLink="/catalogue">View all courses <span>↗</span></a></div>
     <div class="recent-grid" *ngIf="recentCourses.length; else emptyRecent">
-      <a class="recent-card" *ngFor="let course of recentCourses" [routerLink]="['/courses',course.id]">
-        <img [src]="course.image" [alt]="course.title" loading="lazy"/>
+      <a class="recent-card" *ngFor="let course of recentCourses; let i = index" [routerLink]="['/courses',course.id]">
+        <img [src]="course.image" [alt]="course.title" width="640" height="360" [attr.loading]="i === 0 ? 'eager' : 'lazy'" [attr.fetchpriority]="i === 0 ? 'high' : null" decoding="async"/>
         <div class="recent-overlay"><span>{{ course.eyebrow }}</span><strong>{{ course.title }}</strong><span class="recent-action">Continue <b>→</b></span></div>
       </a>
     </div>
@@ -21,7 +21,7 @@
       <div class="category-label"><span>{{ categoryIndex(category) }}</span><div><h3>{{ category.title }}</h3><p>{{ category.description }}</p></div></div>
       <div class="dashboard-course-grid">
         <a class="dashboard-course-card" *ngFor="let course of coursesFor(category.id)" [routerLink]="['/courses',course.id]">
-          <div class="dashboard-course-image"><img [src]="course.image" [alt]="course.title" loading="lazy"/></div>
+          <div class="dashboard-course-image"><img [src]="course.image" [alt]="course.title" width="104" height="128" loading="lazy" decoding="async"/></div>
           <div class="dashboard-course-body">
             <span class="course-eyebrow">{{ course.eyebrow }}</span><h4>{{ course.title }}</h4><p>{{ course.description }}</p>
             <div class="progress-meta"><span>{{ progressFor(course).completedLessons }} / {{ progressFor(course).totalLessons }} lessons</span><strong>{{ progressFor(course).percentage }}%</strong></div>

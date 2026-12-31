@@ -21,6 +21,9 @@
 html{scroll-behavior:smooth;background:var(--page)}
 body{margin:0;min-width:320px;background:var(--page);color:var(--text);font-family:'DM Sans',sans-serif;font-size:14px;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 button,input,textarea,select{font:inherit}
+.course-card-footer{color:#aaa0ad!important;font-size:12px!important}
+.welcome-aside{color:#a99eab!important;font-size:9px!important}
+.progress-meta{color:#aaa0ad!important;font-size:11px!important}
 button,a{-webkit-tap-highlight-color:transparent}
 button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #f083aa;outline-offset:3px}
 img{max-width:100%}
