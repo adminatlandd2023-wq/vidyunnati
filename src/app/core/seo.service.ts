@@ -20,7 +20,7 @@ export class SeoService {
     const path = url.split('?')[0].split('#')[0];
     const isPublic = path === '/' || ['/request-access', '/terms', '/acceptable-use', '/disclaimer', '/privacy'].includes(path);
     const titles: Record<string, string> = {
-      '/': 'Vidyunnati | Premium practical learning with advisor support',
+      '/': 'Vidyunnati | Practical learning with advisor support',
       '/request-access': 'Request access | Vidyunnati',
       '/terms': 'Terms of Use | Vidyunnati',
       '/acceptable-use': 'Acceptable Use | Vidyunnati',

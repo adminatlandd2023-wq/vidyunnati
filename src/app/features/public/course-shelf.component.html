@@ -1,15 +1,21 @@
 <section class="course-shelf" *ngIf="selectedCourse as course" [class.course-shelf--opening]="opening" aria-label="Course bookshelf">
   <div class="course-shelf__intro">
     <p class="course-shelf__label">BROWSE THE COLLECTION <span>{{ selectedIndex + 1 | number:'2.0' }} / {{ courses.length | number:'2.0' }}</span></p>
-    <p id="shelf-instruction" class="course-shelf__instruction">Hover or use the arrow keys to browse. Select a book, then choose Open this course.</p>
+    <p id="shelf-instruction" class="course-shelf__instruction"><span class="shelf-instruction--desktop">Hover or use the arrow keys to browse. Select a book, then choose Open this course.</span><span class="shelf-instruction--mobile">Browse the collection.</span></p>
   </div>
-  <div class="course-shelf__stage">
+  <div class="course-shelf__stage" *ngIf="!isMobileView">
     <app-course-shelf-3d role="group" tabindex="0"
       aria-label="Course bookshelf. Use left and right arrow keys to browse. Press Enter to open the selected course."
       aria-describedby="shelf-instruction" [courses]="courses" [selectedIndex]="selectedIndex"
       [hoveredIndex]="hoveredIndex" [opening]="opening"
       (courseSelected)="selectAnimated($event)" (courseHovered)="hoveredIndex = $event"
       (courseClicked)="open()"></app-course-shelf-3d>
+  </div>
+  <div class="mobile-course-wall" aria-label="Course covers">
+    <button *ngFor="let item of courses; let i = index" type="button" class="mobile-course-wall__book" [attr.aria-label]="'Open ' + item.title + ' course'" (click)="openCourse(item)">
+      <img [src]="item.icon || item.image" [alt]="item.title + ' course cover'" [attr.loading]="i < 4 ? 'eager' : 'lazy'" [attr.fetchpriority]="i < 2 ? 'high' : 'auto'">
+      <span class="mobile-course-wall__edge" aria-hidden="true"></span>
+    </button>
   </div>
   <div class="course-shelf__shadow" aria-hidden="true"></div>
   <p class="visually-hidden" aria-live="polite">{{ course.title }} selected. {{ lessonCount }} lessons.</p>

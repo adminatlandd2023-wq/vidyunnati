@@ -18,6 +18,7 @@ export class CourseShelfComponent implements OnDestroy {
   @Output() readonly selectedIndexChange = new EventEmitter<number>();
   @Output() readonly courseOpen = new EventEmitter<Course>();
   private readonly host = inject(ElementRef<HTMLElement>);
+  isMobileView = window.matchMedia('(max-width: 767px)').matches;
   hoveredIndex = -1;
   private browseTimer?: ReturnType<typeof setTimeout>;
 
@@ -36,12 +37,16 @@ export class CourseShelfComponent implements OnDestroy {
     this.select(index);
   }
 
+  openCourse(course: Course): void { this.courseOpen.emit(course); }
+
   open(): void {
     if (this.browseTimer) clearTimeout(this.browseTimer);
     if (this.selectedCourse) this.courseOpen.emit(this.selectedCourse);
   }
 
-  ngOnDestroy(): void { if (this.browseTimer) clearTimeout(this.browseTimer); }
+  ngOnDestroy(): void {
+    if (this.browseTimer) clearTimeout(this.browseTimer);
+  }
 
   @HostListener('window:keydown', ['$event'])
   onArrowKey(event: KeyboardEvent): void {
@@ -53,4 +58,7 @@ export class CourseShelfComponent implements OnDestroy {
     event.preventDefault();
     this.select(this.selectedIndex + (event.key === 'ArrowRight' ? 1 : -1));
   }
+
+  @HostListener('window:resize')
+  onViewportResize(): void { this.isMobileView = window.matchMedia('(max-width: 767px)').matches; }
 }
