@@ -3,11 +3,14 @@ import type { User } from 'firebase/auth';
 import { AppUser, UserRole } from '../models';
 import { FirebaseAuthClient } from '../firebase/firebase-auth.client';
 import { MembershipService, MembershipStatus } from './membership.service';
+import { AccessActivityService } from './access-activity.service';
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
   private readonly firebase = inject(FirebaseAuthClient);
   private readonly membership = inject(MembershipService);
+  private readonly accessActivity = inject(AccessActivityService);
+  private readonly accessLoggedThisLoad = new Set<string>();
 
   readonly currentUser = signal<AppUser | null>(null);
   readonly isAuthenticated = computed(() => this.currentUser() !== null);
@@ -125,12 +128,17 @@ export class AuthService {
       firstName,
       lastName: lastNameParts.join(' '),
       email: user.email ?? '',
+      photoURL: user.photoURL ?? null,
       dateJoined,
       // Firebase UID is stable and unique. Existing progress services use this field
       // as their learner key, avoiding collisions between identical email prefixes.
       username: user.uid,
       role, accessTier, trialEndsAt
     });
+    if (!this.accessLoggedThisLoad.has(user.uid)) {
+      this.accessLoggedThisLoad.add(user.uid);
+      void this.accessActivity.recordCurrentAccess().catch(() => this.accessLoggedThisLoad.delete(user.uid));
+    }
   }
 
   private timestampToIso(value: unknown): string | null {

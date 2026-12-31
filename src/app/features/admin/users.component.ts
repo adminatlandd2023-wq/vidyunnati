@@ -2,6 +2,7 @@ import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, OnInit, computed, inject, signal } from '@angular/core';
 import { AdminUsersService, PlatformUser } from './admin-users.service';
 import { AccessTier, MembershipRequest } from '../../core/services/membership.service';
+import { AccessEvent } from '../../core/services/access-activity.service';
 
 @Component({
   selector: 'app-users',
@@ -30,6 +31,8 @@ export class UsersComponent implements OnInit {
   readonly roleFilter = signal('all');
   readonly statusFilter = signal('all');
   readonly selectedUid = signal<string | null>(null);
+  readonly accessEvents = signal<AccessEvent[]>([]);
+  readonly activityError = signal('');
 
   readonly directoryUsers = computed(() => this.users().filter(user => user.role !== 'Learner' || user.membershipStatus === 'approved'));
 
@@ -57,6 +60,7 @@ export class UsersComponent implements OnInit {
     this.membershipRequests.set([]);
     this.loading.set(true);
     void this.loadPage(undefined, generation);
+    void this.loadActivity();
   }
 
   async approveMembership(request: MembershipRequest): Promise<void> {
@@ -112,6 +116,31 @@ export class UsersComponent implements OnInit {
   toggleDetails(uid: string): void {
     this.selectedUid.update(current => current === uid ? null : uid);
   }
+
+  private async loadActivity(): Promise<void> {
+    try { this.accessEvents.set(await this.usersService.listAccessEvents()); this.activityError.set(''); }
+    catch { this.activityError.set('Access history could not be loaded.'); }
+  }
+
+  eventsFor(uid: string): AccessEvent[] { return this.accessEvents().filter(event => event.uid === uid).sort((a, b) => a.day.localeCompare(b.day)); }
+  chartPoints(events: AccessEvent[], width = 640, height = 170): string {
+    const values = this.dailyCounts(events);
+    if (!values.length) return '';
+    const max = Math.max(...values.map(item => item.count), 1);
+    const left = 24, right = width - 12, top = 12, bottom = height - 24;
+    return values.map((item, index) => {
+      const x = values.length === 1 ? (left + right) / 2 : left + (right - left) * index / (values.length - 1);
+      const y = bottom - (bottom - top) * item.count / max;
+      return `${x},${y}`;
+    }).join(' ');
+  }
+  dailyCounts(events: AccessEvent[]): Array<{ day: string; count: number }> {
+    const counts = new Map<string, number>();
+    for (const event of events) counts.set(event.day, (counts.get(event.day) || 0) + 1);
+    return [...counts].sort(([a], [b]) => a.localeCompare(b)).map(([day, count]) => ({ day, count }));
+  }
+  maxDailyCount(): number { return Math.max(1, ...this.dailyCounts(this.accessEvents()).map(item => item.count)); }
+  chartLabel(events: AccessEvent[]): string { const data = this.dailyCounts(events); return data.length ? `${data[0].day} to ${data[data.length - 1].day}` : 'No access events recorded yet'; }
 
   displayName(user: PlatformUser): string {
     return user.displayName || user.email?.split('@')[0] || 'Unnamed account';

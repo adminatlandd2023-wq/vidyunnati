@@ -164,6 +164,25 @@ export const listPlatformUsers = onCall(options, async request => {
     nextPageToken: null
   };
 });
+export const recordPlatformAccess = onCall(options, async request => {
+  const caller = identity(request);
+  const user = await getAuth().getUser(caller.uid).catch(() => null);
+  if (!user || user.disabled) throw new HttpsError('permission-denied', 'An enabled account is required.');
+  const day = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+  const ref = db.doc('platformAccessEvents/' + caller.uid + '_' + day);
+  const recorded = await db.runTransaction(async tx => {
+    const existing = await tx.get(ref);
+    if (existing.exists) return false;
+    tx.create(ref, { uid: caller.uid, email: user.email || null, displayName: user.displayName || user.email || 'Learner', day, accessedAt: FieldValue.serverTimestamp() });
+    return true;
+  });
+  return { recorded };
+});
+export const listPlatformAccessEvents = onCall(options, async request => {
+  await requireCurrentAdmin(request);
+  const snapshot = await db.collection('platformAccessEvents').orderBy('accessedAt', 'desc').limit(10000).get();
+  return { events: snapshot.docs.map(doc => { const value = doc.data(); return { uid: value.uid, email: value.email || '', displayName: value.displayName || value.email || 'Learner', day: value.day, accessedAt: value.accessedAt?.toDate?.().toISOString() || null }; }) };
+});
 export const requestMembershipAccess = onCall(options, async request => {
   const requestedEmail = email(request.data?.email);
   if (!EMAIL_PATTERN.test(requestedEmail))

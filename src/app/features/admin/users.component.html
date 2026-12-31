@@ -15,6 +15,17 @@
     <p>The platform does not currently store course enrollments or learning progress on the server. Lesson progress is kept in each learner’s browser, so it cannot be shown here.</p>
   </section>
 
+  <section class="access-chart" aria-labelledby="platform-access-title">
+    <div class="access-chart__heading"><div><h2 id="platform-access-title">Platform access</h2><p>Unique signed-in users opening or refreshing the site, at most once per day · {{ chartLabel(accessEvents()) }}</p></div><span class="access-chart__total">{{ accessEvents().length }} access days</span></div>
+    <p class="activity-error" *ngIf="activityError()" role="status">{{ activityError() }}</p>
+    <svg *ngIf="dailyCounts(accessEvents()).length" class="access-chart__svg" viewBox="0 0 640 190" role="img" aria-label="Daily platform access events over time">
+      <line x1="24" y1="166" x2="628" y2="166" class="chart-axis" />
+      <polyline [attr.points]="chartPoints(accessEvents())" class="chart-line" />
+    </svg>
+    <div class="access-chart__bars" *ngIf="dailyCounts(accessEvents()).length"><div *ngFor="let point of dailyCounts(accessEvents())" class="access-chart__bar"><span [title]="point.count + ' user access events'" [style.height.%]="point.count / maxDailyCount() * 100"></span><small>{{ point.day | date:'MMM d' }}</small></div></div>
+    <p class="activity-empty" *ngIf="!accessEvents().length && !activityError()">No access events recorded yet. Events start after this feature is deployed.</p>
+  </section>
+
   <section class="users-directory membership-requests" aria-label="Membership access requests" [attr.aria-busy]="loading()">
     <div class="directory-tools"><div><h2>Membership requests</h2><p>Approval starts access and monthly billing in arrears. Confirm the request details before approving.</p></div></div>
     <div class="feedback feedback--error" *ngIf="membershipError()" role="alert">{{ membershipError() }}</div>
@@ -54,7 +65,7 @@
         <tbody>
           <ng-container *ngFor="let user of visibleUsers()">
             <tr>
-              <td data-label="User"><div class="user-cell"><span class="user-avatar">{{ initials(user) }}</span><div><strong>{{ displayName(user) }}</strong><small>{{ user.email || 'No email' }}</small></div></div></td>
+              <td data-label="User"><div class="user-cell"><img *ngIf="user.photoURL; else userInitials" class="user-avatar user-avatar--photo" [src]="user.photoURL" [alt]="displayName(user) + ' profile photo'" loading="lazy" referrerpolicy="no-referrer" /><ng-template #userInitials><span class="user-avatar">{{ initials(user) }}</span></ng-template><div><strong>{{ displayName(user) }}</strong><small>{{ user.email || 'No email' }}</small></div></div></td>
               <td data-label="Role"><span class="role-pill" [class.role-pill--admin]="user.role === 'Admin'">{{ user.role }}</span></td>
               <td data-label="Tier"><select class="tier-select" [value]="user.subscriptionTier || (user.role === 'Admin' ? 'admin' : 'trial')" (change)="setTier(user, $any($event.target).value)" [disabled]="tierBusyUid() === user.uid"><option value="trial">Trial</option><option value="monthly">Monthly</option><option value="admin" *ngIf="user.role === 'Admin'">Admin</option></select></td>
               <td data-label="Access"><span class="status" [class.status--disabled]="user.membershipStatus !== 'approved'">{{ user.role !== 'Learner' ? 'Role-based access' : 'Approved' }}</span></td>
@@ -81,6 +92,10 @@
                     <div><dt>Last sign-in</dt><dd>{{ formatDate(user.metadata.lastSignInTime) }}</dd></div>
                   </dl></section>
                 </div>
+                <section class="user-access-chart"><h4>Platform access history</h4><p>{{ eventsFor(user.uid).length }} recorded access days · {{ chartLabel(eventsFor(user.uid)) }}</p>
+                  <svg *ngIf="eventsFor(user.uid).length" viewBox="0 0 640 190" role="img" [attr.aria-label]="'Daily platform access history for ' + displayName(user)"><line x1="24" y1="166" x2="628" y2="166" class="chart-axis"/><polyline [attr.points]="chartPoints(eventsFor(user.uid))" class="chart-line"/></svg>
+                  <p class="activity-empty" *ngIf="!eventsFor(user.uid).length">No recorded access days yet.</p>
+                </section>
                 <details class="technical-details"><summary>Technical info</summary>
                 <section class="details-section"><h4>Account identifiers and tokens</h4><dl>
                   <div><dt>User ID</dt><dd class="breakable">{{ user.hasAuthAccount ? user.uid : 'Created on first sign-in' }}</dd></div>

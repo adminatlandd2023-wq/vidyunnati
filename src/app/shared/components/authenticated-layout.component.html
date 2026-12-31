@@ -14,7 +14,8 @@
     <button class="connect-trigger" *ngIf="auth.currentUser() as user" [hidden]="user.role === 'Admin'" (click)="virtualConnect.request()" [disabled]="virtualConnect.busy()">{{ virtualConnect.busy() ? 'Sending...' : 'Request a call' }}</button>
     <div class="profile-wrap" *ngIf="auth.currentUser() as user">
       <button class="profile-trigger" (click)="profileOpen = !profileOpen" [attr.aria-expanded]="profileOpen">
-        <span class="avatar">{{ user.firstName.charAt(0) }}{{ user.lastName.charAt(0) }}</span>
+        <img *ngIf="user.photoURL; else avatarInitials" class="avatar avatar--photo" [src]="user.photoURL" [alt]="user.firstName + ' profile photo'" referrerpolicy="no-referrer" />
+        <ng-template #avatarInitials><span class="avatar">{{ user.firstName.charAt(0) }}{{ user.lastName.charAt(0) }}</span></ng-template>
         <span class="profile-name">{{ user.firstName }}</span>
         <svg class="chevron" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3 3.5-3" /></svg>
       </button>

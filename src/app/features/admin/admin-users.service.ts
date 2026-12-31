@@ -2,6 +2,7 @@ import { Injectable, inject } from '@angular/core';
 import { getApp } from 'firebase/app';
 import { getFunctions, httpsCallable } from 'firebase/functions';
 import { AccessTier, MembershipRequest, MembershipService } from '../../core/services/membership.service';
+import { AccessEvent, AccessActivityService } from '../../core/services/access-activity.service';
 
 export interface PlatformUser {
   hasAuthAccount: boolean;
@@ -50,6 +51,8 @@ export interface PlatformUsersPage {
 @Injectable({ providedIn: 'root' })
 export class AdminUsersService {
   private readonly membership = inject(MembershipService);
+  private readonly activity = inject(AccessActivityService);
+  listAccessEvents(): Promise<AccessEvent[]> { return this.activity.list(); }
   async list(pageToken?: string): Promise<PlatformUsersPage> {
     const callable = httpsCallable<{ pageToken?: string }, PlatformUsersPage>(
       getFunctions(getApp(), 'asia-south1'), 'listPlatformUsers', { timeout: 30000 }

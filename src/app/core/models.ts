@@ -4,6 +4,7 @@ export interface AppUser {
   firstName: string;
   lastName: string;
   email: string;
+  photoURL?: string | null;
   dateJoined: string;
   username: string;
   role: UserRole;
