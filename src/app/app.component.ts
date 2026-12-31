@@ -1,6 +1,7 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { SeoService } from './core/seo.service';
+import { ThemeService } from './shared/components/theme.service';
 
 @Component({
   selector: 'app-root',
@@ -10,5 +11,6 @@ import { SeoService } from './core/seo.service';
   template: '<router-outlet />'
 })
 export class AppComponent {
+  readonly theme = inject(ThemeService);
   constructor(private readonly seo: SeoService) {}
 }

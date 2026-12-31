@@ -5,12 +5,13 @@ import { AuthService } from '../../core/services/auth.service';
 import { VirtualConnectService } from '../../core/services/virtual-connect.service';
 import { PushService } from '../../features/advisor-messaging/push.service';
 import { CourseSearchComponent } from './course-search.component';
+import { ThemeToggleComponent } from './theme-toggle.component';
 
 @Component({
   selector: 'app-authenticated-layout',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [CommonModule, RouterLink, RouterLinkActive, RouterOutlet, CourseSearchComponent],
+  imports: [CommonModule, RouterLink, RouterLinkActive, RouterOutlet, CourseSearchComponent, ThemeToggleComponent],
   templateUrl: './authenticated-layout.component.html',
   styleUrl: './authenticated-layout.component.scss'
 })

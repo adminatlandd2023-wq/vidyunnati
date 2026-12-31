@@ -9,6 +9,7 @@
       <a class="nav-login" routerLink="/login">Login</a>
     </nav>
     <div class="nav-actions">
+      <app-theme-toggle />
       <button type="button" class="menu-toggle" aria-controls="mobile-nav" [attr.aria-label]="mobileMenuOpen ? 'Close navigation' : 'Open navigation'" [attr.aria-expanded]="mobileMenuOpen" (click)="mobileMenuOpen = !mobileMenuOpen">{{ mobileMenuOpen ? '×' : '☰' }}</button>
     </div>
   </div>

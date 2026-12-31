@@ -4,13 +4,14 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { Course } from '../../core/models';
 import { CourseService } from '../../core/services/course.service';
+import { ThemeToggleComponent } from '../../shared/components/theme-toggle.component';
 import { CourseShelfComponent } from './course-shelf.component';
 
 @Component({
   selector: 'app-public-home',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [CommonModule, RouterLink, CourseShelfComponent],
+  imports: [CommonModule, RouterLink, CourseShelfComponent, ThemeToggleComponent],
   templateUrl: './public-home.component.html',
   styleUrl: './public-home.component.scss'
 })

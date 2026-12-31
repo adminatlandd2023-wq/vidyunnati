@@ -1,4 +1,4 @@
-:host{
+﻿:host{
   position:absolute;
   inset:0;
   display:block;
@@ -38,11 +38,11 @@
   margin:0;
   padding:10px 14px;
   transform:translateX(-50%);
-  border:1px solid rgba(36,64,157,.2);
-  background:#f4f0e8;
-  color:#25221e;
+  border:1px solid var(--border-color);
+  background:var(--surface);
+  color:var(--text);
   text-align:center;
   font:500 12px/1.5 'DM Sans',sans-serif;
 }
 
-:host:focus-visible{outline:2px solid #2949a8;outline-offset:4px}
+:host:focus-visible{outline:2px solid var(--accent-action);outline-offset:4px}

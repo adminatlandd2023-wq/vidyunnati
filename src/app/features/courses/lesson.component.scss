@@ -1,4 +1,4 @@
-:host {
+﻿:host {
     display: block
 }
 
@@ -13,20 +13,20 @@
     display: flex;
     align-items: center;
     gap: 9px;
-    padding: 0 6px 14px;color: #716978;
+    padding: 0 6px 14px;color: var(--muted);
     font-size: 9px;
     white-space: nowrap;
     overflow: hidden
 }
 
-.lesson-breadcrumbs a {color: #625c54;
+.lesson-breadcrumbs a {color: var(--muted);
     text-decoration: none
 }
 
-.lesson-breadcrumbs a:hover {color: #2949a8
+.lesson-breadcrumbs a:hover {color: var(--accent)
 }
 
-.lesson-breadcrumbs strong {color: #25221e;
+.lesson-breadcrumbs strong {color: var(--text);
     font-weight: 600;
     overflow: hidden;
     text-overflow: ellipsis
@@ -36,32 +36,32 @@
     display: grid;
     grid-template-columns: 250px minmax(0, 1fr) 220px;
     gap: 38px;
-    align-items: start;border-top: 1px solid rgba(42,36,28,.065);
+    align-items: start;border-top: 1px solid color-mix(in srgb, var(--text) 6.5%, transparent);
     padding-top: 20px
 }
 
-.exercise-animation { margin: 0 0 34px;border: 1px solid rgba(42,36,28,.1);border-radius: 13px; overflow: hidden;background: #f1eee7; }
-.exercise-animation__heading { display:flex; justify-content:space-between; gap:24px; align-items:flex-start; padding:24px 26px 20px;border-bottom: 1px solid rgba(42,36,28,.08); }
+.exercise-animation { margin: 0 0 34px;border: 1px solid color-mix(in srgb, var(--text) 10%, transparent);border-radius: 13px; overflow: hidden;background: var(--surface); }
+.exercise-animation__heading { display:flex; justify-content:space-between; gap:24px; align-items:flex-start; padding:24px 26px 20px;border-bottom: 1px solid color-mix(in srgb, var(--text) 8%, transparent); }
 .exercise-animation__heading .eyebrow { margin-bottom:10px; }
-.exercise-animation__heading h2 { margin:0 0 8px;color: #2949a8; font:700 23px/1.2 Manrope,sans-serif; letter-spacing:-.04em; }
-.exercise-animation__heading p:not(.eyebrow) { margin:0;color: #625c54; font-size:12px; line-height:1.65; max-width:580px; }
-.exercise-animation__quality {color: #2949a8; font-size:10px; white-space:nowrap; }
+.exercise-animation__heading h2 { margin:0 0 8px;color: var(--accent); font:700 23px/1.2 Manrope,sans-serif; letter-spacing:-.04em; }
+.exercise-animation__heading p:not(.eyebrow) { margin:0;color: var(--muted); font-size:12px; line-height:1.65; max-width:580px; }
+.exercise-animation__quality {color: var(--accent); font-size:10px; white-space:nowrap; }
 .exercise-animation__body { display:grid; grid-template-columns:minmax(0,1fr) 220px; min-height:390px; }
-.exercise-animation__media { display:grid; place-items:center; min-height:390px;background: radial-gradient(circle at 50% 47%,rgba(41,73,168,.3),transparent 54%),#f1eee7; }
+.exercise-animation__media { display:grid; place-items:center; min-height:390px;background: radial-gradient(circle at 50% 47%,rgba(41,73,168,.3),transparent 54%),var(--surface); }
 .exercise-animation__media img { display:block; width:min(100%,560px); height:auto; aspect-ratio:1; object-fit:contain; }
-.exercise-animation__legend { padding:26px 22px;border-left: 1px solid rgba(42,36,28,.08); }
-.exercise-animation__legend h3 { margin:0 0 20px;color: #2949a8; font:700 13px Manrope,sans-serif; }
+.exercise-animation__legend { padding:26px 22px;border-left: 1px solid color-mix(in srgb, var(--text) 8%, transparent); }
+.exercise-animation__legend h3 { margin:0 0 20px;color: var(--accent); font:700 13px Manrope,sans-serif; }
 .muscle-level { display:flex; align-items:center; gap:10px; margin:0 0 16px; }
-.muscle-level strong { display:block;color: #25221e; font-size:12px; }
-.muscle-level small { display:block;color: #625c54; font-size:10px; margin-top:3px; }
+.muscle-level strong { display:block;color: var(--text); font-size:12px; }
+.muscle-level small { display:block;color: var(--muted); font-size:10px; margin-top:3px; }
 .muscle-swatch { width:12px; height:12px; flex:none;border-radius: 50%; }
 .muscle-swatch--primary {background: #c0302a;box-shadow: 0 0 13px rgba(192,48,42,.65); }
 .muscle-swatch--secondary {background: #e07168;box-shadow: 0 0 11px rgba(224,113,104,.45); }
 .muscle-swatch--support {background: #f0b7b1; }
-.exercise-animation__note { margin:22px 0 0; padding-top:18px;border-top: 1px solid rgba(42,36,28,.08);color: #625c54; font-size:10px; line-height:1.65; }
-.exercise-animation__credit { display:block; padding:12px 26px 16px;color: #625c54; font-size:10px;border-top: 1px solid rgba(42,36,28,.06); }
-.exercise-animation__credit a {color: #2949a8; }
-@media(max-width:767px){.exercise-animation__heading{display:block;padding:20px}.exercise-animation__quality{display:block;margin-top:12px}.exercise-animation__body{grid-template-columns:1fr}.exercise-animation__media{min-height:280px}.exercise-animation__legend{border-left: 0;border-top: 1px solid rgba(42,36,28,.08);padding:20px}.exercise-animation__credit{padding:12px 20px 16px}}
+.exercise-animation__note { margin:22px 0 0; padding-top:18px;border-top: 1px solid color-mix(in srgb, var(--text) 8%, transparent);color: var(--muted); font-size:10px; line-height:1.65; }
+.exercise-animation__credit { display:block; padding:12px 26px 16px;color: var(--muted); font-size:10px;border-top: 1px solid color-mix(in srgb, var(--text) 6%, transparent); }
+.exercise-animation__credit a {color: var(--accent); }
+@media(max-width:767px){.exercise-animation__heading{display:block;padding:20px}.exercise-animation__quality{display:block;margin-top:12px}.exercise-animation__body{grid-template-columns:1fr}.exercise-animation__media{min-height:280px}.exercise-animation__legend{border-left: 0;border-top: 1px solid color-mix(in srgb, var(--text) 8%, transparent);padding:20px}.exercise-animation__credit{padding:12px 20px 16px}}
 
 .lesson-sidebar {
     position: sticky;
@@ -75,15 +75,15 @@
 .sidebar-heading {
     display: flex;
     align-items: center;
-    justify-content: space-between;color: #625c54;
+    justify-content: space-between;color: var(--muted);
     font-size: 8px;
     font-weight: 700;
     letter-spacing: .18em;
-    padding: 4px 0 15px;border-bottom: 1px solid rgba(42,36,28,.08)
+    padding: 4px 0 15px;border-bottom: 1px solid color-mix(in srgb, var(--text) 8%, transparent)
 }
 
 .drawer-close {
-    display: none;background: none;border: 0;color: #625c54;
+    display: none;background: none;border: 0;color: var(--muted);
     font-size: 22px
 }
 
@@ -91,19 +91,19 @@
     display: flex;
     justify-content: space-between;
     gap: 12px;
-    padding: 17px 0 15px;color: #25221e;
+    padding: 17px 0 15px;color: var(--text);
     text-decoration: none;
-    font: 700 12px Manrope, sans-serif;border-bottom: 1px solid rgba(42,36,28,.055)
+    font: 700 12px Manrope, sans-serif;border-bottom: 1px solid color-mix(in srgb, var(--text) 5.5%, transparent)
 }
 
-.sidebar-course-link span {color: #2949a8
+.sidebar-course-link span {color: var(--accent)
 }
 
 .tree-module {
     margin: 0
 }
 
-.tree-module-toggle {border: 0;background: none;color: #625c54;
+.tree-module-toggle {border: 0;background: none;color: var(--muted);
     width: 100%;
     display: flex;
     align-items: center;
@@ -118,14 +118,14 @@
     width: 14px;
     height: 14px;
     display: grid;
-    place-items: center;border: 1px solid rgba(42,36,28,.14);border-radius: 3px;color: #2949a8;
+    place-items: center;border: 1px solid rgba(42,36,28,.14);border-radius: 3px;color: var(--accent);
     font-size: 10px
 }
 
 .tree-lessons {
     display: flex;
     flex-direction: column;
-    margin-left: 22px;border-left: 1px solid rgba(42,36,28,.07)
+    margin-left: 22px;border-left: 1px solid color-mix(in srgb, var(--text) 7%, transparent)
 }
 
 .tree-lessons a {
@@ -133,13 +133,13 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    text-decoration: none;color: #625c54;
+    text-decoration: none;color: var(--muted);
     font-size: 9px;
     line-height: 1.55;
     padding: 10px 8px 10px 12px;border-radius: 0 5px 5px 0
 }
 
-.tree-lessons a.active {color: #2949a8;background: rgba(41,73,168,.1)
+.tree-lessons a.active {color: var(--accent);background: rgba(41,73,168,.1)
 }
 
 .tree-lessons a.active:before {
@@ -148,14 +148,14 @@
     left: -1px;
     top: 0;
     bottom: 0;
-    width: 2px;background: #2949a8
+    width: 2px;background: var(--accent-action)
 }
 
-.tree-status {color: #766b7b;
+.tree-status {color: var(--muted);
     font-size: 11px
 }
 
-.tree-status--done {color: #2949a8
+.tree-status--done {color: var(--accent)
 }
 
 .lesson-main {
@@ -166,11 +166,11 @@
 }
 
 .lesson-heading {
-    padding: 8px 0 28px;border-bottom: 1px solid rgba(42,36,28,.07);
+    padding: 8px 0 28px;border-bottom: 1px solid color-mix(in srgb, var(--text) 7%, transparent);
     margin-bottom: 30px
 }
 
-.lesson-heading .eyebrow {color: #2949a8;
+.lesson-heading .eyebrow {color: var(--accent);
     font-size: 8px;
     letter-spacing: .19em;
     font-weight: 700;
@@ -180,16 +180,16 @@
 .lesson-heading h1 {
     font: 700 clamp(32px, 4vw, 48px)/1.08 Manrope, sans-serif;
     letter-spacing: -.06em;
-    margin: 0;color: #2949a8
+    margin: 0;color: var(--accent)
 }
 
-.lesson-course-name {color: #625c54;
+.lesson-course-name {color: var(--muted);
     font-size: 10px;
     margin: 12px 0 0
 }
 
 .markdown-content {
-    font-size: 14px;color: #625c54;
+    font-size: 14px;color: var(--muted);
     line-height: 1.85;
     min-height: 250px
 }
@@ -197,7 +197,7 @@
 :host ::ng-deep .markdown-content h1,
 :host ::ng-deep .markdown-content h2,
 :host ::ng-deep .markdown-content h3 {
-    font-family: Manrope, sans-serif;color: #625c54;
+    font-family: Manrope, sans-serif;color: var(--muted);
     letter-spacing: -.035em;
     line-height: 1.25
 }
@@ -210,7 +210,7 @@
 :host ::ng-deep .markdown-content h2 {
     font-size: 24px;
     margin: 38px 0 14px;
-    padding-bottom: 10px;border-bottom: 1px solid rgba(42,36,28,.07)
+    padding-bottom: 10px;border-bottom: 1px solid color-mix(in srgb, var(--text) 7%, transparent)
 }
 
 :host ::ng-deep .markdown-content h3 {
@@ -232,28 +232,28 @@
     padding: 3px 0
 }
 
-:host ::ng-deep .markdown-content strong {color: #2949a8
+:host ::ng-deep .markdown-content strong {color: var(--accent)
 }
 
-:host ::ng-deep .markdown-content a {color: #2949a8;
+:host ::ng-deep .markdown-content a {color: var(--accent);
     text-decoration: underline;
     text-decoration-color: rgba(240, 138, 176, .35);
     text-underline-offset: 3px
 }
 
 :host ::ng-deep .markdown-content a[target=_blank]::after {
-    content: ' ↗';
-    font-size: .8em;color: #2949a8
+    content: ' â†—';
+    font-size: .8em;color: var(--accent)
 }
 
 :host ::ng-deep .markdown-content blockquote {
     margin: 22px 0;
-    padding: 5px 18px;border-left: 2px solid #8b6a83;background: rgba(255, 255, 255, .025);color: #625c54
+    padding: 5px 18px;border-left: 2px solid #8b6a83;background: rgba(255, 255, 255, .025);color: var(--muted)
 }
 
 :host ::ng-deep .markdown-content .markdown-table-wrap {
     max-width: 100%;
-    overflow-x: auto;border: 1px solid rgba(42,36,28,.07);border-radius: 7px;
+    overflow-x: auto;border: 1px solid color-mix(in srgb, var(--text) 7%, transparent);border-radius: 7px;
     margin: 22px 0;
     scrollbar-width: thin;
     scrollbar-color: #543448 #15121a
@@ -269,7 +269,7 @@
 }
 
 :host ::ng-deep .markdown-content table:has(.lesson-exercise-frame) td {
-    padding: 7px;background: #f1eee7
+    padding: 7px;background: var(--surface)
 }
 
 :host ::ng-deep .markdown-content .lesson-exercise-frame {
@@ -285,21 +285,21 @@
     font-size: 12px
 }
 
-:host ::ng-deep .markdown-content th {background: #f1eee7;color: #25221e;
+:host ::ng-deep .markdown-content th {background: var(--surface);color: var(--text);
     text-align: left;
     font-weight: 700
 }
 
 :host ::ng-deep .markdown-content td,
 :host ::ng-deep .markdown-content th {
-    padding: 12px 14px;border: 1px solid rgba(42,36,28,.09)
+    padding: 12px 14px;border: 1px solid color-mix(in srgb, var(--text) 9%, transparent)
 }
 
 :host ::ng-deep .markdown-content tr:nth-child(even) td {background: rgba(255, 255, 255, .018)
 }
 
 :host ::ng-deep .markdown-content pre {
-    overflow: auto !important;border: 1px solid rgba(42,36,28,.08);border-radius: 8px;background: #f1eee7 !important;
+    overflow: auto !important;border: 1px solid color-mix(in srgb, var(--text) 8%, transparent);border-radius: 8px;background: var(--surface) !important;
     padding: 18px 16px !important;
     font-size: 11px;
     line-height: 1.75;
@@ -315,14 +315,14 @@
 
 :host ::ng-deep .markdown-content code:not(pre code) {
     font-family: Consolas, 'Courier New', monospace;
-    font-size: .9em;color: #2949a8;background: rgba(41,73,168,.09);
+    font-size: .9em;color: var(--accent);background: rgba(41,73,168,.09);
     padding: 2px 5px;border-radius: 3px
 }
 
-:host ::ng-deep .markdown-content .line-numbers .line-numbers-rows {border-right: 1px solid rgba(42,36,28,.08)
+:host ::ng-deep .markdown-content .line-numbers .line-numbers-rows {border-right: 1px solid color-mix(in srgb, var(--text) 8%, transparent)
 }
 
-:host ::ng-deep .markdown-content .line-numbers-rows>span:before {color: #665d6b !important
+:host ::ng-deep .markdown-content .line-numbers-rows>span:before {color: var(--muted) !important
 }
 
 :host ::ng-deep .markdown-content .markdown-clipboard-toolbar {
@@ -334,44 +334,44 @@
     opacity: 1
 }
 
-:host ::ng-deep .markdown-content .markdown-clipboard-button {border: 1px solid rgba(42,36,28,.13) !important;border-radius: 4px !important;background: #f1eee7 !important;color: #25221e !important;
+:host ::ng-deep .markdown-content .markdown-clipboard-button {border: 1px solid rgba(42,36,28,.13) !important;border-radius: 4px !important;background: var(--surface) !important;color: var(--text) !important;
     font-size: 9px !important;
     padding: 5px 8px !important
 }
 
-:host ::ng-deep .markdown-content .markdown-clipboard-button.copied {color: #2949a8 !important;border-color: #8b9bcc !important
+:host ::ng-deep .markdown-content .markdown-clipboard-button.copied {color: var(--accent) !important;border-color: var(--accent-soft) !important
 }
 
 :host ::ng-deep .markdown-content .lesson-callout {
     padding: 14px 17px 14px 20px;border-radius: 7px;
-    margin: 22px 0;background: rgba(41,73,168,.07);border: 1px solid rgba(41,73,168,.18);border-left: 3px solid #8b9bcc
+    margin: 22px 0;background: rgba(41,73,168,.07);border: 1px solid rgba(41,73,168,.18);border-left: 3px solid var(--accent-soft)
 }
 
 :host ::ng-deep .markdown-content .lesson-callout__label {
     font-size: 9px;
     font-weight: 800;
     letter-spacing: .14em;
-    text-transform: uppercase;color: #2949a8;
+    text-transform: uppercase;color: var(--accent);
     margin-bottom: 5px
 }
 
 :host ::ng-deep .markdown-content .lesson-callout p {
-    margin: 5px 0;color: #625c54
+    margin: 5px 0;color: var(--muted)
 }
 
 :host ::ng-deep .markdown-content .lesson-callout--warning {background: rgba(213, 142, 61, .06);border-color: rgba(213, 142, 61, .2);border-left-color: #dca65e
 }
 
-:host ::ng-deep .markdown-content .lesson-callout--warning .lesson-callout__label {color: #775514
+:host ::ng-deep .markdown-content .lesson-callout--warning .lesson-callout__label {color: var(--warning)
 }
 
 :host ::ng-deep .markdown-content .lesson-callout--important {background: rgba(134, 101, 196, .08);border-color: rgba(134, 101, 196, .22);border-left-color: #a17bd8
 }
 
-:host ::ng-deep .markdown-content .lesson-callout--important .lesson-callout__label {color: #4e3e88
+:host ::ng-deep .markdown-content .lesson-callout--important .lesson-callout__label {color: var(--info)
 }
 
-:host ::ng-deep .markdown-content .mermaid {background: #f1eee7;border: 1px solid rgba(42,36,28,.07);border-radius: 8px;
+:host ::ng-deep .markdown-content .mermaid {background: var(--surface);border: 1px solid color-mix(in srgb, var(--text) 7%, transparent);border-radius: 8px;
     padding: 18px;
     overflow-x: auto
 }
@@ -379,8 +379,8 @@
 :host ::ng-deep .markdown-content .lesson-video {
     position: relative;
     aspect-ratio: 16/9;
-    overflow: hidden;border-radius: 9px;background: #f1eee7;
-    margin: 24px 0;border: 1px solid rgba(42,36,28,.08)
+    overflow: hidden;border-radius: 9px;background: var(--surface);
+    margin: 24px 0;border: 1px solid color-mix(in srgb, var(--text) 8%, transparent)
 }
 
 :host ::ng-deep .markdown-content .lesson-video img {
@@ -397,7 +397,7 @@
     left: 50%;
     transform: translate(-50%, -50%);
     height: 58px;
-    width: 76px;border: 0;border-radius: 14px;background: #2949a8;color: #25221e;
+    width: 76px;border: 0;border-radius: 14px;background: var(--accent-action);color: var(--text);
     font-size: 22px;
     cursor: pointer;box-shadow: 0 9px 28px rgba(0, 0, 0, .3)
 }
@@ -405,7 +405,7 @@
 :host ::ng-deep .markdown-content .lesson-video__caption {
     position: absolute;
     right: 13px;
-    bottom: 12px;color: #2949a8;
+    bottom: 12px;color: var(--accent);
     font-size: 8px;
     letter-spacing: .16em;
     font-weight: 700
@@ -416,7 +416,7 @@
     height: 100%;border: 0
 }
 
-.completion-actions {border-top: 1px solid rgba(42,36,28,.07);
+.completion-actions {border-top: 1px solid color-mix(in srgb, var(--text) 7%, transparent);
     margin-top: 45px;
     padding-top: 24px
 }
@@ -430,10 +430,10 @@
     font: 700 10px 'DM Sans', sans-serif
 }
 
-.button-primary {background: linear-gradient(105deg, #2949a8, #2949a8);color: #fff
+.button-primary {background: linear-gradient(105deg, var(--accent-action), var(--accent-action));color: #fff
 }
 
-.button-secondary {border: 1px solid rgba(42,36,28,.12);background: #f1eee7;color: #25221e
+.button-secondary {border: 1px solid color-mix(in srgb, var(--text) 12%, transparent);background: var(--surface);color: var(--text)
 }
 
 .completion-check {
@@ -441,7 +441,7 @@
     width: 34px;
     flex: 0 0 34px;border-radius: 50%;
     display: grid;
-    place-items: center;background: rgba(105, 181, 142, .14);color: #176746;
+    place-items: center;background: rgba(105, 181, 142, .14);color: var(--success);
     font-size: 17px
 }
 
@@ -456,11 +456,11 @@
 
 .completion-success strong,
 .completion-block strong {
-    font: 700 12px Manrope, sans-serif;color: #176746
+    font: 700 12px Manrope, sans-serif;color: var(--success)
 }
 
 .completion-success p,
-.completion-block p {color: #625c54;
+.completion-block p {color: var(--muted);
     font-size: 10px;
     margin: 5px 0 0
 }
@@ -474,7 +474,7 @@
 }
 
 .completion-block>button {
-    margin-left: auto;background: none;border: 0;color: #176746;
+    margin-left: auto;background: none;border: 0;color: var(--success);
     font-size: 10px;
     cursor: pointer
 }
@@ -484,10 +484,10 @@
     grid-template-columns: 1fr 1fr;
     gap: 14px;
     margin-top: 42px;
-    padding-top: 20px;border-top: 1px solid rgba(42,36,28,.07)
+    padding-top: 20px;border-top: 1px solid color-mix(in srgb, var(--text) 7%, transparent)
 }
 
-.lesson-pager button {border: 1px solid rgba(42,36,28,.08);background: #f1eee7;border-radius: 7px;
+.lesson-pager button {border: 1px solid color-mix(in srgb, var(--text) 8%, transparent);background: var(--surface);border-radius: 7px;
     padding: 16px;
     text-align: left;
     display: flex;
@@ -507,14 +507,14 @@
     cursor: not-allowed
 }
 
-.lesson-pager button span {color: #2949a8;
+.lesson-pager button span {color: var(--accent);
     font-size: 8px;
     letter-spacing: .14em;
     font-weight: 700
 }
 
 .lesson-pager button strong {
-    font: 600 11px Manrope, sans-serif;color: #25221e;
+    font: 600 11px Manrope, sans-serif;color: var(--text);
     white-space: nowrap;
     text-overflow: ellipsis;
     overflow: hidden;
@@ -532,17 +532,17 @@
 }
 
 .lesson-toc button {border: 0;border-left: 2px solid transparent;background: none;
-    text-align: left;color: #625c54;
+    text-align: left;color: var(--muted);
     padding: 9px 9px;
     font: 400 9px/1.5 'DM Sans', sans-serif;
     cursor: pointer
 }
 
 .lesson-toc button:hover,
-.lesson-toc button.active {color: #2949a8
+.lesson-toc button.active {color: var(--accent)
 }
 
-.lesson-toc button.active {border-left-color: #8b9bcc;background: rgba(41,73,168,.07)
+.lesson-toc button.active {border-left-color: var(--accent-soft);background: rgba(41,73,168,.07)
 }
 
 .lesson-toc button.toc-level-3 {
@@ -550,18 +550,18 @@
     font-size: 8px
 }
 
-.toc-empty {color: #716978;
+.toc-empty {color: var(--muted);
     font-size: 9px
 }
 
-.sidebar-progress {border-top: 1px solid rgba(42,36,28,.08);
+.sidebar-progress {border-top: 1px solid color-mix(in srgb, var(--text) 8%, transparent);
     margin-top: 27px;
     padding-top: 17px
 }
 
 .progress-label {
     font-size: 8px;
-    letter-spacing: .15em;color: #2949a8;
+    letter-spacing: .15em;color: var(--accent);
     font-weight: 700
 }
 
@@ -570,27 +570,27 @@
 }
 
 .side-progress-meta strong {
-    font: 700 10px Manrope, sans-serif;color: #25221e
+    font: 700 10px Manrope, sans-serif;color: var(--text)
 }
 
 .progress-track {
-    height: 4px;border-radius: 8px;background: #fffdfa;
+    height: 4px;border-radius: 8px;background: var(--surface-raised);
     overflow: hidden
 }
 
 .progress-track span {
     display: block;
-    height: 100%;border-radius: 8px;background: linear-gradient(90deg, #2949a8, #2949a8)
+    height: 100%;border-radius: 8px;background: linear-gradient(90deg, var(--accent-action), var(--accent-action))
 }
 
 .progress-caption {
-    display: block;color: #625c54;
+    display: block;color: var(--muted);
     font-size: 8px;
     margin-top: 7px
 }
 
 .sidebar-progress>a {
-    display: inline-block;color: #2949a8;
+    display: inline-block;color: var(--accent);
     text-decoration: none;
     font-size: 9px;
     margin-top: 12px
@@ -603,7 +603,7 @@
 
 .loading-state {
     text-align: center;
-    padding: 120px;color: #625c54;
+    padding: 120px;color: var(--muted);
     font-size: 12px
 }
 
@@ -623,7 +623,7 @@
         top: 0;
         bottom: 0;
         height: auto;
-        width: min(310px, 86vw);background: #f1eee7;
+        width: min(310px, 86vw);background: var(--surface);
         z-index: 111;
         padding: 22px;
         overflow: auto;box-shadow: 0 0 50px rgba(0, 0, 0, .45);
@@ -661,7 +661,7 @@
         padding: 5px 0 14px
     }
 
-    .lesson-mobile-tools button {background: #f1eee7;border: 1px solid rgba(42,36,28,.1);border-radius: 5px;color: #25221e;
+    .lesson-mobile-tools button {background: var(--surface);border: 1px solid color-mix(in srgb, var(--text) 10%, transparent);border-radius: 5px;color: var(--text);
         padding: 9px 12px;
         font-size: 10px;
         cursor: pointer

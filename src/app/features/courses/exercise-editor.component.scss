@@ -1,20 +1,20 @@
-.exercise-editor {background: #f1eee7; }
-.exercise-editor__canvas-wrap { position:relative; min-height:390px; display:grid; place-items:center;background: radial-gradient(circle at 50% 45%,rgba(41,73,168,.34),transparent 57%),#f1eee7; }
+﻿.exercise-editor {background: var(--surface); }
+.exercise-editor__canvas-wrap { position:relative; min-height:390px; display:grid; place-items:center;background: radial-gradient(circle at 50% 45%,rgba(41,73,168,.34),transparent 57%),var(--surface); }
 .exercise-editor__canvas { display:block; width:min(100%,600px); height:min(58vw,520px); min-height:320px; }
 .exercise-editor__fallback { display:block; width:min(100%,600px); height:min(58vw,520px); min-height:320px; object-fit:contain; }
-.exercise-editor__loading,.exercise-editor__error { position:absolute; inset:0; display:grid; place-items:center; padding:24px;color: #a52e32; font-size:12px; text-align:center; }
-.exercise-editor__error {color: #a52e32; }
-.exercise-editor__canvas-hint { position:absolute; left:18px; bottom:15px;color: #776c7a; font-size:10px; }
-.exercise-editor__controls { padding:16px 20px 18px;border-top: 1px solid rgba(42,36,28,.08); }
+.exercise-editor__loading,.exercise-editor__error { position:absolute; inset:0; display:grid; place-items:center; padding:24px;color: var(--error); font-size:12px; text-align:center; }
+.exercise-editor__error {color: var(--error); }
+.exercise-editor__canvas-hint { position:absolute; left:18px; bottom:15px;color: var(--muted); font-size:10px; }
+.exercise-editor__controls { padding:16px 20px 18px;border-top: 1px solid color-mix(in srgb, var(--text) 8%, transparent); }
 .exercise-editor__control-row { display:flex; align-items:center; flex-wrap:wrap; gap:8px; }
-.editor-button {border: 1px solid rgba(42,36,28,.15);border-radius: 6px;background: #f1eee7;color: #25221e; padding:9px 12px; cursor:pointer; font:600 10px 'DM Sans',sans-serif; }
-.editor-button:hover,.editor-button:focus-visible {border-color: #8b9bcc;color: #fff; }
-.editor-button--primary {border-color: #8b9bcc;background: #2949a8;color: #fff; }
-.editor-field { display:flex; align-items:center; gap:7px; margin-left:auto;color: #625c54; font-size:10px; }
-.editor-field select {border: 1px solid rgba(42,36,28,.15);border-radius: 5px;background: #f1eee7;color: #625c54; padding:8px; }
-.editor-scrubber { display:grid; gap:6px; margin-top:14px;color: #625c54; font-size:10px; }
-.editor-scrubber input {accent-color: #2949a8; width:100%; }
-.editor-zoom { display:flex; align-items:center; gap:8px; margin-top:10px;color: #625c54; font-size:10px; }
-.exercise-editor__notice { display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:13px 20px 16px;border-top: 1px solid rgba(42,36,28,.06);color: #625c54; font-size:10px; line-height:1.55; }
-.exercise-editor__notice strong {color: #2949a8; }
+.editor-button {border: 1px solid rgba(42,36,28,.15);border-radius: 6px;background: var(--surface);color: var(--text); padding:9px 12px; cursor:pointer; font:600 10px 'DM Sans',sans-serif; }
+.editor-button:hover,.editor-button:focus-visible {border-color: var(--accent-soft);color: #fff; }
+.editor-button--primary {border-color: var(--accent-soft);background: var(--accent-action);color: #fff; }
+.editor-field { display:flex; align-items:center; gap:7px; margin-left:auto;color: var(--muted); font-size:10px; }
+.editor-field select {border: 1px solid rgba(42,36,28,.15);border-radius: 5px;background: var(--surface);color: var(--muted); padding:8px; }
+.editor-scrubber { display:grid; gap:6px; margin-top:14px;color: var(--muted); font-size:10px; }
+.editor-scrubber input {accent-color: var(--accent); width:100%; }
+.editor-zoom { display:flex; align-items:center; gap:8px; margin-top:10px;color: var(--muted); font-size:10px; }
+.exercise-editor__notice { display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:13px 20px 16px;border-top: 1px solid color-mix(in srgb, var(--text) 6%, transparent);color: var(--muted); font-size:10px; line-height:1.55; }
+.exercise-editor__notice strong {color: var(--accent); }
 @media(max-width:767px){.exercise-editor__canvas-wrap{min-height:300px}.exercise-editor__canvas{height:76vw;min-height:250px}.editor-field{margin-left:0}.exercise-editor__notice{display:block}}

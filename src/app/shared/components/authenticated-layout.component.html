@@ -22,6 +22,7 @@
       </button>
     </div>
     <button class="mobile-menu-toggle" (click)="mobileOpen = !mobileOpen" [attr.aria-label]="mobileOpen ? 'Close navigation' : 'Open navigation'">{{ mobileOpen ? '×' : '☰' }}</button>
+    <app-theme-toggle />
   </div>
   <nav class="mobile-nav-drawer" [class.mobile-nav-drawer--open]="mobileOpen" aria-label="Mobile member navigation">
     <a routerLink="/catalogue" (click)="mobileOpen = false">Courses</a>
