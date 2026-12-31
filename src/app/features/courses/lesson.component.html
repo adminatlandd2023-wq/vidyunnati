@@ -18,6 +18,23 @@
 
     <article class="lesson-main">
       <header class="lesson-heading"><p class="eyebrow">{{ currentModule?.title }}</p><h1>{{ lesson?.title }}</h1><p class="lesson-course-name">{{ activeCourse.title }}</p></header>
+      <section class="exercise-animation" *ngIf="exerciseAnimation as animation" aria-labelledby="exercise-animation-title">
+        <div class="exercise-animation__heading">
+          <div><p class="eyebrow">EXERCISE ANIMATION</p><h2 id="exercise-animation-title">{{ lesson?.title }}</h2><p>Looping 3D demonstration with the working muscles highlighted. Use the written cues below for setup and control.</p></div>
+          <span class="exercise-animation__quality">960px WebP · CC BY 4.0</span>
+        </div>
+        <div class="exercise-animation__body">
+          <div class="exercise-animation__media"><img [src]="'assets/visuals/gym/openreps/' + animation.asset + '.webp'" [alt]="'Looping 3D ' + lesson?.title + ' animation with target muscles highlighted'" width="960" height="960" loading="lazy" decoding="async"></div>
+          <aside class="exercise-animation__legend" aria-label="Target muscle legend">
+            <h3>Target muscles</h3>
+            <div class="muscle-level"><span class="muscle-swatch muscle-swatch--primary"></span><div><strong>{{ animation.primary }}</strong><small>Primary mover</small></div></div>
+            <div class="muscle-level"><span class="muscle-swatch muscle-swatch--secondary"></span><div><strong>{{ animation.secondary }}</strong><small>Assisting mover</small></div></div>
+            <div class="muscle-level"><span class="muscle-swatch muscle-swatch--support"></span><div><strong>{{ animation.support }}</strong><small>Stabilise and assist</small></div></div>
+            <p class="exercise-animation__note">Deep red indicates the main target; lighter red indicates supporting contribution; grey/white areas are not highlighted.</p>
+          </aside>
+        </div>
+        <small class="exercise-animation__credit">Exercise animation by <a href="https://github.com/murillowelsi/openreps" target="_blank" rel="noopener noreferrer">OpenReps</a>, licensed under CC BY 4.0. Animation is an educational illustration, not medical or training advice.</small>
+      </section>
       <div class="markdown-content" #markdownHost>
         <markdown [src]="markdownUrl" lineNumbers clipboard mermaid (ready)="afterMarkdownReady()"></markdown>
       </div>

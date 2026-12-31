@@ -45,6 +45,29 @@
     padding-top: 20px
 }
 
+.exercise-animation { margin: 0 0 34px; border: 1px solid rgba(255,255,255,.1); border-radius: 13px; overflow: hidden; background: #141118; }
+.exercise-animation__heading { display:flex; justify-content:space-between; gap:24px; align-items:flex-start; padding:24px 26px 20px; border-bottom:1px solid rgba(255,255,255,.08); }
+.exercise-animation__heading .eyebrow { margin-bottom:10px; }
+.exercise-animation__heading h2 { margin:0 0 8px; color:#f8f1f6; font:700 23px/1.2 Manrope,sans-serif; letter-spacing:-.04em; }
+.exercise-animation__heading p:not(.eyebrow) { margin:0; color:#a99eaa; font-size:12px; line-height:1.65; max-width:580px; }
+.exercise-animation__quality { color:#d487a7; font-size:10px; white-space:nowrap; }
+.exercise-animation__body { display:grid; grid-template-columns:minmax(0,1fr) 220px; min-height:390px; }
+.exercise-animation__media { display:grid; place-items:center; min-height:390px; background:radial-gradient(circle at 50% 47%,rgba(85,33,59,.3),transparent 54%),#111017; }
+.exercise-animation__media img { display:block; width:min(100%,560px); height:auto; aspect-ratio:1; object-fit:contain; }
+.exercise-animation__legend { padding:26px 22px; border-left:1px solid rgba(255,255,255,.08); }
+.exercise-animation__legend h3 { margin:0 0 20px; color:#f5edf3; font:700 13px Manrope,sans-serif; }
+.muscle-level { display:flex; align-items:center; gap:10px; margin:0 0 16px; }
+.muscle-level strong { display:block; color:#eee5ec; font-size:12px; }
+.muscle-level small { display:block; color:#938796; font-size:10px; margin-top:3px; }
+.muscle-swatch { width:12px; height:12px; flex:none; border-radius:50%; }
+.muscle-swatch--primary { background:#c0302a; box-shadow:0 0 13px rgba(192,48,42,.65); }
+.muscle-swatch--secondary { background:#e07168; box-shadow:0 0 11px rgba(224,113,104,.45); }
+.muscle-swatch--support { background:#f0b7b1; }
+.exercise-animation__note { margin:22px 0 0; padding-top:18px; border-top:1px solid rgba(255,255,255,.08); color:#978c99; font-size:10px; line-height:1.65; }
+.exercise-animation__credit { display:block; padding:12px 26px 16px; color:#807583; font-size:10px; border-top:1px solid rgba(255,255,255,.06); }
+.exercise-animation__credit a { color:#e08caf; }
+@media(max-width:767px){.exercise-animation__heading{display:block;padding:20px}.exercise-animation__quality{display:block;margin-top:12px}.exercise-animation__body{grid-template-columns:1fr}.exercise-animation__media{min-height:280px}.exercise-animation__legend{border-left:0;border-top:1px solid rgba(255,255,255,.08);padding:20px}.exercise-animation__credit{padding:12px 20px 16px}}
+
 .lesson-sidebar {
     position: sticky;
     top: 94px;

@@ -10,6 +10,30 @@ import { ProgressService } from '../../core/services/progress.service';
 import { LessonContentRendererService, LessonTocItem } from './lesson-content-renderer.service';
 
 interface LessonPointer { module: CourseModule; lesson: Lesson; }
+interface ExerciseAnimation { asset: string; primary: string; secondary: string; support: string; }
+
+const EXERCISE_ANIMATIONS: Record<string, ExerciseAnimation> = {
+  'squat-balance': { asset: 'bodyweight-squat', primary: 'Quadriceps', secondary: 'Glutes', support: 'Hamstrings' },
+  'hinge-control': { asset: 'romanian-deadlift', primary: 'Hamstrings', secondary: 'Glutes', support: 'Lower back' },
+  'horizontal-push': { asset: 'dumbbell-bench-press', primary: 'Chest', secondary: 'Triceps', support: 'Front shoulders' },
+  'horizontal-pull': { asset: 'bent-over-dumbbell-row', primary: 'Middle back', secondary: 'Lats', support: 'Biceps' },
+  'vertical-push': { asset: 'dumbbell-shoulder-press', primary: 'Shoulders', secondary: 'Triceps', support: 'Upper chest' },
+  'vertical-pull': { asset: 'lat-pulldown', primary: 'Lats', secondary: 'Biceps', support: 'Middle back' },
+  'single-leg-balance': { asset: 'bodyweight-walking-lunge', primary: 'Quadriceps', secondary: 'Glutes', support: 'Hamstrings' },
+  'trunk-bracing': { asset: 'plank', primary: 'Abdominals', secondary: 'Lower back', support: 'Glutes' },
+  'chest-press': { asset: 'dumbbell-bench-press', primary: 'Chest', secondary: 'Triceps', support: 'Front shoulders' },
+  'chest-fly': { asset: 'dumbbell-flyes', primary: 'Chest', secondary: 'Front shoulders', support: 'Biceps' },
+  'biceps-curl': { asset: 'dumbbell-curl', primary: 'Biceps', secondary: 'Forearms', support: 'Shoulders' },
+  'back-row': { asset: 'chest-supported-dumbbell-row', primary: 'Middle back', secondary: 'Lats', support: 'Biceps' },
+  'back-pulldown': { asset: 'lat-pulldown', primary: 'Lats', secondary: 'Biceps', support: 'Middle back' },
+  'triceps-pushdown': { asset: 'rope-pushdown', primary: 'Triceps', secondary: 'Forearms', support: 'Shoulders' },
+  'shoulder-raise': { asset: 'side-lateral-raise', primary: 'Shoulders', secondary: 'Traps', support: 'Core' },
+  'dead-bug': { asset: 'dead-bug', primary: 'Abdominals', secondary: 'Hip flexors', support: 'Shoulders' },
+  'quadriceps': { asset: 'dumbbell-squat', primary: 'Quadriceps', secondary: 'Glutes', support: 'Hamstrings' },
+  'glutes': { asset: 'glute-bridge', primary: 'Glutes', secondary: 'Hamstrings', support: 'Abdominals' },
+  'hamstrings': { asset: 'romanian-deadlift', primary: 'Hamstrings', secondary: 'Glutes', support: 'Lower back' },
+  'calves': { asset: 'standing-calf-raise', primary: 'Calves', secondary: 'Quadriceps', support: 'Glutes' }
+};
 
 @Component({ selector: 'app-lesson', standalone: true, changeDetection: ChangeDetectionStrategy.OnPush, imports: [CommonModule, RouterLink, MarkdownComponent], templateUrl: './lesson.component.html', styleUrl: './lesson.component.scss' })
 export class LessonComponent implements OnInit, OnDestroy {
@@ -17,7 +41,7 @@ export class LessonComponent implements OnInit, OnDestroy {
   private readonly route = inject(ActivatedRoute); private readonly router = inject(Router); private readonly courseService = inject(CourseService);
   private readonly auth = inject(AuthService); private readonly progress = inject(ProgressService); private readonly contentRenderer = inject(LessonContentRendererService);
   private routeSubscription?: Subscription; private scrollHandler = (): void => this.updateActiveHeading();
-  course?: Course; currentModule?: CourseModule; lesson?: Lesson; markdownUrl = ''; tocItems: LessonTocItem[] = []; activeHeadingId = '';
+  course?: Course; currentModule?: CourseModule; lesson?: Lesson; markdownUrl = ''; tocItems: LessonTocItem[] = []; activeHeadingId = ''; exerciseAnimation?: ExerciseAnimation;
   expandedModules = new Set<string>(); leftOpen = false; rightOpen = false; completeMessage = false; isAlreadyComplete = false;
   previous?: LessonPointer; next?: LessonPointer; loading = true; lessonError = '';
 
@@ -33,7 +57,7 @@ export class LessonComponent implements OnInit, OnDestroy {
           if (containing) { void this.router.navigate(['/courses', course.id, containing.id, lessonId], { replaceUrl: true }); return; }
         }
         if (!course || !module || !lesson) { void this.router.navigateByUrl('/catalogue'); return; }
-        this.course = course; this.lessonError = ''; this.currentModule = module; this.lesson = lesson; this.markdownUrl = lesson.contentPath;
+        this.course = course; this.lessonError = ''; this.currentModule = module; this.lesson = lesson; this.exerciseAnimation = EXERCISE_ANIMATIONS[lesson.id]; this.markdownUrl = lesson.contentPath;
         this.loading = false; this.completeMessage = false; this.tocItems = []; this.activeHeadingId = ''; this.leftOpen = false; this.rightOpen = false; this.expandedModules = new Set([module.id]);
         const username = this.auth.currentUser()?.username ?? ''; const location: LessonLocation = { courseId: course.id, moduleId: module.id, lessonId: lesson.id };
         this.progress.visitLesson(username, location); this.isAlreadyComplete = this.progress.isLessonComplete(username, course.id, lesson.id); this.setAdjacentLessons(course, location); window.scrollTo({ top: 0, behavior: 'auto' });
