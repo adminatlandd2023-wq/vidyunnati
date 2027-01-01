@@ -54,16 +54,6 @@ jobs:
       - name: Test UI requirements
         run: npm run test:ui
 
-      - name: Authenticate Firebase deployment
-        if: github.event_name != 'pull_request'
-        uses: google-github-actions/auth@v2
-        with:
-          credentials_json: '${{ secrets.FIREBASE_SERVICE_ACCOUNT_VIDYUNNATI }}'
-
-      - name: Deploy Firebase Functions
-        if: github.event_name != 'pull_request'
-        run: npx firebase deploy --only functions --project vidyunnati --non-interactive
-
       - name: Generate the search index
         run: npm run index:search
 
