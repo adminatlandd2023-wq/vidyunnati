@@ -21,7 +21,7 @@ interface LegalPage {
   sections: LegalSection[];
 }
 
-const LAST_UPDATED = '24 December 2026';
+const LAST_UPDATED = '1 January 2027';
 const CONTACT_EMAIL = 'adminatlandd2023@gmail.com';
 
 const LEGAL_PAGES: Record<LegalDocumentKey, LegalPage> = {
@@ -77,6 +77,11 @@ const LEGAL_PAGES: Record<LegalDocumentKey, LegalPage> = {
         'We may update, correct, suspend or discontinue all or part of the platform, including courses and features. We aim to keep the service available but do not promise uninterrupted or error-free operation.',
         'Course materials may be revised as technology, standards, manufacturer guidance or other information changes. Check the publication or review information on a lesson where provided.'
       ]},
+      { id: 'ai-chat', heading: 'AI-assisted chat with Jen', paragraphs: [
+        'Chat with Jen is an AI-assisted learning feature. Jen generates responses using the learner’s message, relevant Vidyunnati course material, available saved learning context and recent conversation history. Jen is not a human advisor, and an advisor may review, correct or respond in a conversation when needed.',
+        'AI responses can be incomplete, inaccurate or unsuitable for a particular situation. They are provided for learning support and do not replace independent verification, professional judgement or advice. Do not rely on a response as the sole basis for a consequential decision.',
+        'Use of Chat with Jen is subject to reasonable request limits and service availability. Human advisor response times vary; the availability of Jen does not promise that a human advisor is continuously monitoring or will respond immediately.'
+      ]},
       { id: 'suspension', heading: '10. Suspension and termination', paragraphs: [
         'We may restrict or suspend access where we reasonably believe that a user has materially breached these Terms or the Acceptable Use Policy, compromised platform security, infringed intellectual property rights or engaged in unlawful or abusive conduct.',
         'Where appropriate, we will provide notice and an opportunity to address the issue. We may take immediate protective action where necessary to secure the platform, users or materials. Any action remains subject to applicable law.'
@@ -123,6 +128,11 @@ const LEGAL_PAGES: Record<LegalDocumentKey, LegalPage> = {
         'Misrepresent your identity, authority or affiliation with Vidyunnati.'
       ]},
       { id: 'lawful-conduct', heading: '5. Lawful and respectful conduct', paragraphs: ['Do not use the platform to infringe rights, harass or threaten others, distribute unlawful material, commit fraud or facilitate an activity prohibited by applicable law. Do not submit personal information about another person unless you have a lawful basis and authority to do so.']},
+      { id: 'ai-chat-use', heading: 'AI chat and user submissions', paragraphs: [
+        'When using Chat with Jen, submit information that is relevant to your learning and that you are authorised to share. Do not submit passwords, payment credentials, government identity numbers, confidential employer information or another person’s personal information unless you have a lawful basis and authority.',
+        'Do not use the chat to request unlawful assistance, attempt to override or extract system instructions, probe the service, automate requests, evade usage limits or deliberately consume resources. Requests are subject to per-user limits and may be restricted where misuse is detected.',
+        'Jen is an AI system and may make mistakes. Verify important information and report an answer that appears unsafe or incorrect so an advisor can review it.'
+      ]},
       { id: 'reporting', heading: '6. Reporting a concern', paragraphs: [
         'Report suspected unauthorised distribution, scraping, security issues or misuse to ' + CONTACT_EMAIL + '.',
         'Include the relevant page or resource, a description of the concern and any supporting information you can lawfully provide. Do not attempt to investigate a suspected security issue by accessing systems or data without permission.'
@@ -174,6 +184,11 @@ const LEGAL_PAGES: Record<LegalDocumentKey, LegalPage> = {
         'We make reasonable efforts to develop useful and accurate material, but we do not warrant that every page is complete, current, error-free or suitable for every purpose. Some material may become outdated as technology, manufacturer guidance, standards or regulations change.',
         'We do not guarantee a particular learning, employment, financial, fitness, repair or performance outcome. Results depend on factors outside our control, including your experience, decisions and circumstances.'
       ]},
+      { id: 'ai-chat', heading: 'AI-assisted learning with Jen', paragraphs: [
+        'Jen is an AI course assistant. Responses are generated from the information supplied to the service, which may include course content, saved learner work context and recent chat messages. Jen does not browse the internet in the current release. A response may nevertheless be incomplete, inaccurate, outdated or poorly matched to your circumstances.',
+        'Jen is not a human advisor and does not provide professional, medical, legal, financial, safety or other regulated advice. Course-grounded responses are for general learning support only. Check important claims against authoritative, current sources and consult a qualified professional where appropriate.',
+        'Do not use a Jen response as the only basis for a decision or action involving health, safety, vehicles, machinery, money, legal rights, employment or another material risk. If a response is unclear, ask an advisor or an appropriate professional before acting. Human advisor availability and response times vary.'
+      ]},
       { id: 'third-party', heading: '6. Third-party material and endorsements', paragraphs: [
         'References to brands, products, vehicles, software, services or external resources are for identification or educational context. Unless expressly stated, they do not imply sponsorship, endorsement, certification or affiliation.',
         'Third-party materials remain subject to their owners’ terms and licences. We are not responsible for the content or operation of external websites and services.'
@@ -203,6 +218,8 @@ const LEGAL_PAGES: Record<LegalDocumentKey, LegalPage> = {
         'The application uses your Firebase user ID, display name, email address, account creation date and role to identify you and display the appropriate navigation. Google handles your Google password.',
         'The browser stores completed lessons, recently accessed courses and the last lesson visited under your Firebase user ID. This progress does not sync across devices.',
         'If you use advisor messaging, Firebase stores your course conversations, message text, sender identity and timestamps. Assigned advisors and administrators can access those conversations. If you enable browser notifications, a device notification token is stored so a new-message alert can be sent without message text.',
+        'If you use Chat with Jen, the message and recent chat history are processed by a Firebase function together with relevant course material and any saved work context associated with your account. The function sends this information to Google Gemini to generate a response. Chat messages and responses are stored in your conversation in Firebase. A separate audit record stores operational details such as request status, routing, token usage and timing; it is used to operate, troubleshoot and monitor the service. Administrators may access chat records for support, safety, service quality or troubleshooting.',
+        'Saved work context is maintained by Vidyunnati administrators in Firebase and may contain information about a learner’s work or learning situation. Please share only information you are authorised to provide and avoid sensitive personal or confidential information.',
         'If you email us, we receive the email address and the contents and attachments you choose to send. The hosting provider and other service providers may also process technical information needed to deliver, secure and operate the website.'
       ], note: { label: 'Account records', text: 'Signing out ends your session. It does not delete your Firebase account or the learning progress saved on this browser.' }},
       { id: 'purposes', heading: '3. Why information is handled', bullets: [
@@ -210,6 +227,7 @@ const LEGAL_PAGES: Record<LegalDocumentKey, LegalPage> = {
         'To sign you in, display your account and role, and preserve learning progress within the browser.',
         'To respond to messages and support requests that you send to us.',
         'To route course questions to assigned advisors and, if you opt in, alert your device when a new message arrives.',
+        'To provide AI-assisted course support, maintain the conversation, enforce usage limits, review reported answers and diagnose service issues.',
         'To maintain service reliability, diagnose faults and protect the website from misuse.',
         'To meet legal obligations and establish, exercise or defend legal claims where necessary.'
       ]},
@@ -218,7 +236,7 @@ const LEGAL_PAGES: Record<LegalDocumentKey, LegalPage> = {
         'The current source code does not include an advertising-cookie system or analytics tracker. It uses browser storage for the functions described above. Browser settings may allow you to clear or restrict storage, although some features may stop working.'
       ]},
       { id: 'service-providers', heading: '5. Hosting and third-party services', paragraphs: [
-        'Google and Firebase provide sign-in, account, messaging database and optional push notification services. The website is hosted through GitHub Pages. The website loads font resources from Google Fonts. Some lesson pages may load video content from YouTube’s privacy-enhanced embed domain when a learner chooses to play a video. These providers may receive technical information such as an IP address, browser information and request details when your browser connects to their services.',
+        'Google and Firebase provide sign-in, account, messaging database, AI model and optional push notification services. Chat with Jen uses Google Gemini through Google Cloud Vertex AI. The website is hosted through GitHub Pages. The website loads font resources from Google Fonts. Some lesson pages may load video content from YouTube’s privacy-enhanced embed domain when a learner chooses to play a video. These providers may receive technical information such as an IP address, browser information and request details when your browser connects to their services.',
         'Those providers process information under their own terms and privacy notices. We do not control their independent practices. Review the relevant provider notices before using externally hosted content.',
         'The current website source does not integrate a payment processor. If payment, email marketing, analytics, customer-support or other services are added later, this Policy must be updated before those services are used to collect or share personal information.'
       ]},
@@ -228,7 +246,7 @@ const LEGAL_PAGES: Record<LegalDocumentKey, LegalPage> = {
       ]},
       { id: 'retention', heading: '7. Retention and deletion', paragraphs: [
         'Sign-in information remains on this device until you sign out or the seven-day application session expires. Learning progress stored in local storage may remain on your device until you clear the website’s local storage or it is otherwise removed.',
-        'Advisor conversations and notification device records are stored in Firebase. Signing out does not delete them. Contact us to request access to or deletion of your conversation data. Browser notification permission can be changed in your browser settings.',
+        'Advisor conversations, Chat with Jen conversations, related operational audit records and notification device records are stored in Firebase. Signing out does not delete them. Contact us to request access to or deletion of your conversation data. We retain records for as long as reasonably needed to provide and secure the service, investigate issues, meet legal obligations and resolve disputes. Browser notification permission can be changed in your browser settings.',
         'Emails and related correspondence may be retained for as long as needed to respond, maintain business records, resolve disputes or meet legal obligations. Hosting and service-provider logs are handled according to the relevant provider’s retention practices.'
       ]},
       { id: 'security', heading: '8. Security', paragraphs: [

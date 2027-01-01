@@ -13,6 +13,7 @@ import { createInvoiceTestCallables } from './invoice-callables.js';
 import { createProductionInvoiceFunctions } from './invoice-production.js';
 import { createInvoiceRegisterCallables } from './invoice-register-callables.js';
 import { createMembershipEmailTestCallables } from './membership-email-test-callables.js';
+import { createJenChatCallables } from './jen-chat.js';
 initializeApp();
 const db = getFirestore();
 const courses = JSON.parse(readFileSync(new URL('./courses.json', import.meta.url), 'utf8').replace(/^\uFEFF/, ''));
@@ -523,6 +524,10 @@ export const { sendInvoicePreview, sendInvoiceTestEmail, getInvoiceTestEmailStat
 export const { sendMembershipEmailTest } = createMembershipEmailTestCallables({ db, requireCurrentAdmin });
 export const { runInvoiceMonth, scheduledInvoiceRun, retryInvoiceEmail } = createProductionInvoiceFunctions({ db, requireCurrentAdmin });
 export const { listInvoiceRegister, recordPayment } = createInvoiceRegisterCallables({ db, requireCurrentAdmin, options });
+export const { startJenConversation, sendJenMessage, reportJenAnswer } = createJenChatCallables({
+  db, getAuth, identity, admin, courses, options, membershipRef, customerIndexRef,
+  membershipState, subscriptionAccessStatus, key, FieldValue
+});
 export const startConversation = onCall(options, async request => {
   const caller = identity(request);
   const course = courseFor(field(request.data?.courseId));
@@ -547,7 +552,7 @@ export const sendMessage = onCall(options, async request => {
   const caller = identity(request);
   const id = field(request.data?.conversationId);
   const messageId = field(request.data?.messageId);
-  if (!/^[a-zA-Z0-9-]+$/.test(id) || !/^[a-zA-Z0-9-]+$/.test(messageId)) throw new HttpsError('invalid-argument', 'Invalid identifier.');
+  if (!/^[a-zA-Z0-9_-]+$/.test(id) || !/^[a-zA-Z0-9-]+$/.test(messageId)) throw new HttpsError('invalid-argument', 'Invalid identifier.');
   const text = field(request.data?.text, 4000);
   const ref = db.doc('conversations/' + id);
   const message = ref.collection('messages').doc(messageId);
@@ -558,8 +563,8 @@ export const sendMessage = onCall(options, async request => {
       throw new HttpsError('permission-denied', 'Conversation unavailable.');
     if (prior.exists) return;
     if (Date.now() - (limit.data()?.lastSent || 0) < 1000) throw new HttpsError('resource-exhausted', 'Please wait a moment.');
-    tx.create(message, { senderId: caller.uid, senderName: caller.token.name || 'Member', text, createdAt: FieldValue.serverTimestamp() });
-    tx.update(ref, { updatedAt: FieldValue.serverTimestamp() });
+    tx.create(message, { senderId: caller.uid, senderName: caller.token.name || 'Member', senderType: admin(caller.token) ? 'admin' : caller.token.role === 'Advisor' ? 'advisor' : 'user', text, createdAt: FieldValue.serverTimestamp() });
+    tx.update(ref, { updatedAt: FieldValue.serverTimestamp(), ...(admin(caller.token) ? { needsAdmin: false } : {}) });
     tx.set(rate, { lastSent: Date.now() });
   });
   return { ok: true };
@@ -635,5 +640,20 @@ export const notifyNewMessage = onDocumentCreated({ ...membershipAdminOptions, d
     await Promise.all(result.responses.map((response, i) =>
       ['messaging/registration-token-not-registered', 'messaging/invalid-registration-token'].includes(response.error?.code)
         ? devices.docs[i].ref.delete() : Promise.resolve()));
+  }
+  if (conversation.type === 'jen' && message.aiStatus === 'failed') {
+    const adminDevices = await db.collection('adminPushDevices').get();
+    const devices = [...new Map(adminDevices.docs.map(device => [device.data().token, device])).values()];
+    for (let offset = 0; offset < devices.length; offset += 500) {
+      const batch = devices.slice(offset, offset + 500);
+      const result = await getMessaging().sendEachForMulticast({
+        tokens: batch.map(device => device.data().token),
+        data: { kind: 'jen-admin-review', conversationId: event.params.conversationId },
+        webpush: { headers: { TTL: '3600' } }
+      });
+      await Promise.all(result.responses.map((response, index) =>
+        ['messaging/registration-token-not-registered', 'messaging/invalid-registration-token'].includes(response.error?.code)
+          ? batch[index].ref.delete() : Promise.resolve()));
+    }
   }
 });

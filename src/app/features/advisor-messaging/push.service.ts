@@ -62,7 +62,8 @@ export class PushService implements OnDestroy {
     this.stop = onMessage(messaging, payload => {
       const data = payload.data || {};
       const connectRequest = data['kind'] === 'virtual-connect';
-      const body = connectRequest ? `${data['userName'] || 'A learner'} wants to connect` : 'You have a new message in your inbox.';
+      const adminReview = data['kind'] === 'jen-admin-review';
+      const body = connectRequest ? `${data['userName'] || 'A learner'} wants to connect` : adminReview ? 'Jen could not answer a learner. Please review the chat.' : 'You have a new message in your inbox.';
       this.status.set(connectRequest ? body : 'A new message has arrived. Check your inbox.');
       void worker.showNotification('Vidyunnati', {
         body,

@@ -20,7 +20,7 @@ export class SeoService {
     const path = url.split('?')[0].split('#')[0];
     const isPublic = path === '/' || ['/request-access', '/terms', '/acceptable-use', '/disclaimer', '/privacy'].includes(path);
     const titles: Record<string, string> = {
-      '/': 'Vidyunnati | Practical learning with advisor support',
+      '/': 'Vidyunnati | AI Accelerated Learning',
       '/request-access': 'Request access | Vidyunnati',
       '/terms': 'Terms of Use | Vidyunnati',
       '/acceptable-use': 'Acceptable Use | Vidyunnati',
@@ -28,7 +28,7 @@ export class SeoService {
       '/privacy': 'Privacy Policy | Vidyunnati'
     };
     const descriptions: Record<string, string> = {
-      '/': 'Vidyunnati helps adults elevate their lives through concise, practical courses with optional human advisor support.',
+      '/': 'Accelerate practical learning with concise lessons, 24/7 AI support from Jen, and a human Admin who can step in when you need another perspective.',
       '/request-access': 'Request Vidyunnati membership access to concise practical courses and optional human advisor support.'
     };
     this.title.setTitle(titles[path] ?? 'Vidyunnati');

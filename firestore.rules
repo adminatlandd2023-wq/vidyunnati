@@ -13,6 +13,11 @@ service cloud.firestore {
       }
     }
     match /courseAdvisorAssignments/{id} { allow read: if signedIn(); allow write: if false; }
+    match /course_summary/{courseId} { allow read, write: if false; match /lessons/{lessonId} { allow read, write: if false; } }
+    match /user_work_data/{uid} { allow read, write: if false; }
+    match /chat_audit/{requestId} { allow read, write: if false; }
+    match /aiDailyUsage/{usageId} { allow read, write: if false; }
+    match /aiGlobalDailyUsage/{usageId} { allow read, write: if false; }
     match /{document=**} { allow read, write: if false; }
   }
 }

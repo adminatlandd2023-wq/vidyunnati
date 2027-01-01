@@ -28,3 +28,4 @@
 @media(max-width:767px){.app-nav--with-connect .member-search{right:139px}.connect-trigger{display:block;position:absolute;top:76px;right:19px;min-height:36px;margin:0;padding:7px 9px;font-size:10px}}
 
 .wordmark{display:inline-flex;align-items:center;gap:9px}.wordmark-mark{display:block;width:40px;height:40px;flex:none}
+@media (min-width:768px) and (max-width:1100px){.app-nav{height:124px}.app-nav-inner{height:68px}.member-search{position:absolute;top:73px;left:32px;right:32px;width:auto;margin:0}.app-shell-content{min-height:calc(100vh - 124px)}}

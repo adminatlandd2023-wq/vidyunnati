@@ -55,38 +55,55 @@
         <p class="eyebrow">THE VIDYUNNATI IDEA</p>
         <h2>Knowledge is only<br><span>the beginning.</span></h2>
       </div>
-      <p class="section-intro">The most powerful learning does more than add information. It changes how you think, what you can do, and what you can share with others.</p>
+      <p class="section-intro">Learning moves faster when support is built in. Meet Jen, your AI learning partner, with an Admin able to step into the conversation when a human perspective matters.</p>
     </div>
+    <article class="jen-spotlight" aria-labelledby="jen-spotlight-heading">
+      <div class="jen-spotlight__intro">
+        <h3 id="jen-spotlight-heading">Meet Jen.<br>Your AI learning partner.</h3>
+        <p>Ask in your own words. Jen finds relevant course lessons and can bring in the work context saved for you. If the course doesn’t cover it, Jen can still use your saved context—and is instructed to say when there isn’t enough information.</p>
+      </div>
+      <div class="jen-spotlight__exchange">
+        <p class="jen-spotlight__caption">AN EXAMPLE OF JEN IN YOUR LEARNING</p>
+        <div class="jen-spotlight__message jen-spotlight__message--learner">
+          <span>YOUR QUESTION</span>
+          <p>How could this lesson help with what I’m working on?</p>
+        </div>
+        <div class="jen-spotlight__message jen-spotlight__message--jen">
+          <span>JEN <i>AI</i></span>
+          <p>I’ll connect the relevant lesson to the work context available for you.</p>
+        </div>
+      </div>
+    </article>
     <div class="pillar-grid">
       <article class="pillar-card pillar-card--one">
         <div class="pillar-art art-orbit"><span></span><i></i><b></b></div>
         <div class="pillar-number">01 / POSSIBILITY</div>
         <h3>Knowledge Without Boundaries</h3>
-        <p>Explore disciplines beyond the limits of a single profession, skill, or point of view.</p>
+        <p>Build range across disciplines with a growing library of focused, practical learning.</p>
       </article>
       <article class="pillar-card pillar-card--two">
         <div class="pillar-art art-stack"><span></span><i></i><b></b></div>
-        <div class="pillar-number">02 / CLARITY</div>
-        <h3>Learning With Clarity</h3>
-        <p>Follow thoughtfully structured courses, with practical explanations and clear paths through complex topics.</p>
+        <div class="pillar-number">02 / HUMAN PERSPECTIVE</div>
+        <h3>An advisor can step in</h3>
+        <p>When you need more context or a course correction, an Admin can join the conversation and help you move forward.</p>
       </article>
       <article class="pillar-card pillar-card--three">
         <div class="pillar-art art-rise"><span></span><i></i><b></b></div>
         <div class="pillar-number">03 / IMPACT</div>
         <h3>Growth Through Knowledge</h3>
-        <p>Turn what you discover into better decisions, stronger capabilities, and progress worth sharing.</p>
+        <p>Apply ideas to your goals and work, then keep moving with a clearer next step.</p>
       </article>
     </div>
   </section>
 
   <section class="section support-section page-container" aria-labelledby="support-heading">
     <div class="section-heading section-heading--split">
-      <div><p class="eyebrow">YOUR MEMBERSHIP, YOUR PACE</p><h2 id="support-heading">Learn alone.<br><span>Ask when useful.</span></h2></div>
-      <p class="section-intro">Every membership includes the freedom to learn independently and optional human advisor support when you want a second perspective or a practical next step.</p>
+      <div><p class="eyebrow">A LEARNING EXPERIENCE WITH YOU IN MIND</p><h2 id="support-heading">Learn at your pace.<br><span>Get unstuck sooner.</span></h2></div>
+      <p class="section-intro">Your membership brings together concise, carefully structured learning, on-demand AI assistance from Jen, and human advisor support when you need a second perspective or a course correction.</p>
     </div>
     <div class="pillar-grid support-grid">
-      <article class="pillar-card"><div class="pillar-number">01 / INDEPENDENT</div><h3>Learn independently</h3><p>Follow concise five-minute lessons, revisit ideas, and build your own learning rhythm across every discipline.</p></article>
-      <article class="pillar-card"><div class="pillar-number">02 / HUMAN SUPPORT</div><h3>Connect with an advisor</h3><p>Request a conversation when you need context, encouragement, or help choosing your next course.</p></article>
+      <article class="pillar-card"><div class="pillar-number">01 / BITE-SIZED LEARNING</div><h3>Make every few minutes count</h3><p>Explore focused lessons designed to turn complex ideas into practical, approachable steps. Revisit them whenever you need a refresher.</p></article>
+      <article class="pillar-card"><div class="pillar-number">02 / JEN + ADVISOR SUPPORT</div><h3>Answers now. Human perspective when it matters.</h3><p>Chat with Jen whenever a question comes up. If you need nuance or a course correction, an advisor can step in and help you move forward.</p></article>
     </div>
   </section>
 
@@ -95,18 +112,24 @@
       <div class="pricing-copy">
         <p class="eyebrow">ONE MEMBERSHIP. ROOM TO GROW.</p>
         <h2>Everything you need<br>to <span>keep moving.</span></h2>
-        <p>One straightforward membership gives each learner access to the full Vidyunnati learning experience, with new knowledge added as the platform grows.</p>
+        <p>One membership brings your complete learning library and a connected support experience together. New knowledge is added as Vidyunnati grows.</p>
         <div class="pricing-note"><span class="check-icon">✓</span> One learner. Complete access. No course-by-course limits.</div>
       </div>
       <div class="pricing-card">
         <div class="pricing-card-top"><span>VIDYUNNATI MEMBERSHIP</span><span class="pricing-live-dot">●</span></div>
         <div class="membership-intro"><strong>Learning that grows with you.</strong><p>Contact us to discuss membership and access.</p></div>
         <div class="price-divider"></div>
+        <div class="membership-ai">
+          <div class="membership-ai__top"><span>JEN / AI SUPPORT</span></div>
+          <h3>AI support, 24/7.</h3>
+          <p>Course-grounded help for the question in front of you, with an Admin able to step in when you need human context.</p>
+        </div>
         <ul class="pricing-includes">
           <li><span>✓</span> Access to all {{ courses.length }} current courses</li>
           <li><span>✓</span> Every new course added in the future</li>
           <li><span>✓</span> All course updates and additional lessons</li>
           <li><span>✓</span> Complete access across disciplines</li>
+          <li><span>HUMAN</span> Advisor support for context and course correction</li>
         </ul>
         <a class="button button-primary button-full" routerLink="/request-access">Request access <span aria-hidden="true">→</span></a>
       </div>
@@ -119,7 +142,7 @@
       <div class="contact-content">
         <p class="eyebrow">YOUR NEXT CHAPTER STARTS HERE</p>
         <h2>Curiosity is a<br><span>good place to start.</span></h2>
-        <p>Membership includes every course and optional advisor support. Request access with the Google account you plan to use.</p>
+        <p>Membership brings every course, 24/7 access to Jen, and a human advisor support path together. Request access with the Google account you plan to use.</p>
         <div class="contact-email-row"><a class="button button-primary" routerLink="/request-access">Request access <span aria-hidden="true">→</span></a><a class="copy-button" href="mailto:adminatlandd2023@gmail.com">Email us</a></div>
       </div>
       <div class="contact-decoration"><div class="decoration-ring decoration-ring--one"></div><div class="decoration-ring decoration-ring--two"></div><div class="decoration-core">V</div></div>

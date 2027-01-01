@@ -3,8 +3,8 @@ import { getApp } from 'firebase/app';
 import { collection, getFirestore, limit, onSnapshot, orderBy, query, where, Unsubscribe, Timestamp } from 'firebase/firestore';
 import { getFunctions, httpsCallable } from 'firebase/functions';
 
-export interface Conversation { id: string; courseTitle: string; learnerName: string; advisorName: string; participants: string[]; updatedAt?: Timestamp; }
-export interface ChatMessage { id: string; text: string; senderId: string; senderName: string; createdAt?: Timestamp; }
+export interface Conversation { id: string; type?: 'jen' | 'advisor'; courseTitle: string; learnerName: string; advisorName: string; participants: string[]; needsAdmin?: boolean; updatedAt?: Timestamp; }
+export interface ChatMessage { id: string; text: string; senderId: string; senderName: string; senderType?: 'user' | 'jen' | 'admin' | 'advisor'; createdAt?: Timestamp; }
 @Injectable()
 export class MessagingService implements OnDestroy {
   readonly conversations = signal<Conversation[]>([]);
@@ -37,7 +37,8 @@ export class MessagingService implements OnDestroy {
       () => this.error.set('This conversation could not be loaded.'));
   }
   async call<T>(name: string, data: unknown): Promise<T> {
-    return (await httpsCallable<unknown, T>(getFunctions(getApp(), 'asia-south1'), name, { timeout: 15000 })(data)).data;
+    const timeout = name === 'sendJenMessage' ? 120000 : 30000;
+    return (await httpsCallable<unknown, T>(getFunctions(getApp(), 'asia-south1'), name, { timeout })(data)).data;
   }
   ngOnDestroy(): void { clearTimeout(this.timer); this.subscriptions.forEach(stop => stop()); this.messageSubscription?.(); }
 }

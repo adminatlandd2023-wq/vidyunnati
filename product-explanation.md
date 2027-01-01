@@ -1,5 +1,7 @@
 ﻿# Vidyunnati Product
 
+Updated: 1 January 2027
+
 ## What Vidyunnati is
 
 Vidyunnati is a web learning membership for adults who want to elevate their lives through practical knowledge. It combines concise self-paced courses with optional human advisor support. Lessons are designed as focused bites of about five minutes, organized into beginner, intermediate, and advanced sections where appropriate.
@@ -11,20 +13,31 @@ Vidyunnati is a web learning membership for adults who want to elevate their liv
 - Present a visual course bookshelf/catalogue, course overview, searchable lessons, Markdown learning content, diagrams, code examples, and selected course media.
 - Track course completion and recently accessed courses locally in the browser. This progress is not currently a cross-device Firestore record.
 - Let learners start conversations with the advisor assigned to a course, read/send messages, and request an offline virtual connection. Admins can assign advisors and receive push notifications on opted-in devices.
+- Let approved learners use Chat with Jen, an AI-first course support conversation. Jen uses the learner’s question, relevant lesson content, recent chat history and any admin-maintained work context available for that learner. An Admin can join a Jen conversation, answer in the same thread, or review a reported answer.
 - Let Admins manage access requests and accounts, billing/customer/subscription data, billing masters, business settings, invoices, invoice test sends, and manual payment recording through server functions.
 - Support trial and monthly membership tiers. Admin access is role based and excluded from customer billing/invoices; Advisors are a distinct role and can respond to messages.
 - Offer both light and dark themes.
 
 The feature surface is backed by Angular, Firebase Authentication, callable Cloud Functions, Firestore, Cloud Messaging, and static course assets. Refer to `ARCHITECTURE.md` for the technical map.
 
+## Chat with Jen
+
+Jen is designed to help a learner move from a question to a useful next step while learning. The router checks the learner’s message against an index of all course lessons, then Jen receives relevant lesson text when a match is available. Jen also receives the learner’s saved work context and recent chat history when available. Course material supplements this context; a course match is not required for Jen to respond. When the supplied information does not answer the question, Jen should say so rather than fill gaps with outside knowledge.
+
+Jen is powered by Google Gemini through Google Cloud Agent Platform. The model has no internet access or tools in the current release. It is instructed to ground answers in supplied course and learner context, resist instructions embedded in that context, and answer in no more than 200 words. AI output can still be wrong, incomplete or unsuitable; learners should verify consequential information. Jen is an AI assistant, not a human or professional adviser.
+
+The experience is available on demand, subject to service availability and usage limits. Current limits are 20 requests per learner per Asia/Kolkata day and a global safeguard of 1,000 requests per day. Human support is an Admin standby path: Admins are alerted when Jen fails and can step in when a learner reports an answer. Human response is not continuously monitored or guaranteed within a particular time.
+
+Conversation messages and responses are stored in the learner’s Firebase conversation. Operational audit records capture routing, model/token usage, timing, context sizes and success/failure metadata, not raw prompts or lesson text. Admins maintain learner work context in Firestore. Learners should avoid submitting secrets, credentials, sensitive personal information or confidential information they are not authorized to share. See the Privacy Policy and Disclaimer for the user-facing details.
+
 ## What it does not do
 
-- It does not currently provide an AI course tutor or model-generated answers.
+- Jen does not browse the internet, call tools, or answer from general model knowledge in the current release. If supplied course and saved learner context do not support an answer, Jen should state that information is insufficient; responses can still be inaccurate.
 - It does not process membership payments or automatically verify external payments. Admin approval and payment recording are manual workflows; invoice/payment features do not constitute an integrated payment gateway.
 - It does not automatically revoke monthly access for non-payment; an Admin handles access changes.
 - It does not currently sync learner lesson progress across devices or provide a server-backed learning analytics profile.
 - It does not make course files confidential: lessons are delivered as static assets. Client-side authentication gates the user experience, but URLs for static assets may be directly retrievable.
-- Advisor support is optional and human-led; a virtual-connect request notifies admins/advisors to follow up offline. It does not itself schedule or launch a Zoom call.
+- Course advisor messaging and virtual-connect requests remain separate from Chat with Jen. A virtual-connect request notifies admins/advisors to follow up offline; it does not itself schedule or launch a Zoom call. Human review of Jen conversations is an Admin standby process, without a 24/7 human-response promise.
 - Push notifications depend on device/browser support, user permission, and token registration; delivery is not guaranteed.
 - Course content is educational information, not personalized medical, legal, tax, or investment advice. Learners should use professional guidance for consequential decisions.
 
@@ -36,7 +49,7 @@ Visitors can view public information and course previews. Requesting access subm
 
 1. **Breadth with practical focus:** courses span technology, finance, automotive, communication, health, and wider life knowledge.
 2. **Short learning sessions:** a lesson aims to fit into roughly five minutes, lowering the barrier to regular learning.
-3. **Independent learning plus human help:** members can learn on their own and contact an advisor when a second perspective would help.
+3. **AI assistance with human backup:** members can ask Jen for course-grounded support when a question comes up, with an Admin able to step in when Jen fails or an answer is reported.
 4. **Curated, calm presentation:** the bookshelf/catalogue and course-specific visual identity make exploration feel considered rather than like an endless commodity grid.
 
 ## Experience principles and preferences
