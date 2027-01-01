@@ -7,7 +7,7 @@
     "node": "^22.22.3 || ^24.15.0 || ^26.0.0"
   },
   "scripts": {
-    "test:ui": "node --test tools/ui-requirements.test.mjs",
+    "test:ui": "node --test tools/ui-requirements.test.mjs tools/dependency-manifest.test.mjs",
     "test:angular": "ng test --no-watch",
     "test:rules": "firebase emulators:exec --only firestore --project demo-vidyunnati \"node --test tests/firestore.rules.test.mjs\"",
     "sync:course-catalog": "node tools/sync-course-catalog.mjs",
