@@ -25,6 +25,7 @@ import { ThemeService } from './theme.service';
     .theme-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
     svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
     @media(max-width:767px){.theme-toggle{width:34px;height:34px}}
+    @media(min-width:768px) and (max-width:1024px){.theme-toggle{width:44px;height:44px}}
   `],
 })
 export class ThemeToggleComponent {
