@@ -10,6 +10,10 @@ import { adminUnsavedGuard } from './features/admin/admin-unsaved.guard';
 
 export const routes: Routes = [
   { path: '', component: PublicHomeComponent, pathMatch: 'full', canActivate: [guestOnlyGuard] },
+  { path: 'why-vidyunnati', component: PublicHomeComponent, canActivate: [guestOnlyGuard], data: { landingSection: 'why' } },
+  { path: 'courses', component: PublicHomeComponent, canActivate: [guestOnlyGuard], data: { landingSection: 'courses' } },
+  { path: 'membership', component: PublicHomeComponent, canActivate: [guestOnlyGuard], data: { landingSection: 'pricing' } },
+  { path: 'contact', component: PublicHomeComponent, canActivate: [guestOnlyGuard], data: { landingSection: 'contact' } },
   { path: 'login', component: LoginComponent, canActivate: [guestOnlyGuard] },
   { path: 'request-access', component: RequestAccessComponent },
   { path: 'terms', component: LegalPageComponent, data: { legalPage: 'terms' } },

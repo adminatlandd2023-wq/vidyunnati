@@ -1,7 +1,8 @@
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, HostListener, OnInit, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { RouterLink } from '@angular/router';
+import { NavigationEnd, Router, RouterLink, ActivatedRoute } from '@angular/router';
+import { filter } from 'rxjs';
 import { Course } from '../../core/models';
 import { CourseService } from '../../core/services/course.service';
 import { ThemeToggleComponent } from '../../shared/components/theme-toggle.component';
@@ -19,6 +20,8 @@ export class PublicHomeComponent implements OnInit {
   private readonly courseService = inject(CourseService);
   private readonly destroyRef = inject(DestroyRef);
   private readonly host = inject(ElementRef<HTMLElement>);
+  private readonly router = inject(Router);
+  private readonly route = inject(ActivatedRoute);
   courses: Course[] = [];
   readonly courseError = signal('');
   isScrolled = false;
@@ -29,6 +32,13 @@ export class PublicHomeComponent implements OnInit {
   overviewCourse: Course | null = null;
 
   ngOnInit(): void {
+    const landingSection = this.route.snapshot.data['landingSection'] as string | undefined;
+    this.activeSection = landingSection || 'top';
+    this.router.events.pipe(filter((event): event is NavigationEnd => event instanceof NavigationEnd), takeUntilDestroyed(this.destroyRef)).subscribe(() => {
+      const section = this.route.snapshot.data['landingSection'] as string | undefined;
+      if (!section) return;
+      window.setTimeout(() => document.getElementById(section)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 0);
+    });
     this.courseService.getCourses().pipe(takeUntilDestroyed(this.destroyRef)).subscribe({ next: (courses) => {
       this.courses = courses;
     }, error: () => this.courseError.set('Course highlights could not be loaded. Please refresh and try again.') });
@@ -77,7 +87,14 @@ export class PublicHomeComponent implements OnInit {
 
   scrollTo(sectionId: string): void {
     this.mobileMenuOpen = false;
-    document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const routeBySection: Record<string, string> = {
+      top: '/',
+      why: '/why-vidyunnati',
+      courses: '/courses',
+      pricing: '/membership',
+      contact: '/contact'
+    };
+    void this.router.navigateByUrl(routeBySection[sectionId] || '/');
   }
 
   lessonsCount(course: Course): number {
