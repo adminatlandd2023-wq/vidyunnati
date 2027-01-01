@@ -68,6 +68,13 @@ Sign in once with the intended administrator account, then use the Firebase Admi
 - Individual Markdown files are under `src/assets/content/<course>/<module>/<lesson>.md`.
 - Course-specific card visuals and images belong in `src/assets/courses/<course-id>/`.
 - Shared reusable assets belong in `src/assets/shared/`.
+- `src/assets/data/courses.json` is the canonical course catalog. After changing it, run `npm run sync:course-catalog`; the Functions test suite checks that its deployment copy stays identical.
+
+## Verification
+
+- `npm run test:ui` checks key interface requirements and published legal copy.
+- `npm --prefix functions test` checks backend policy, Jen routing, authorization, quotas, failure persistence and catalog parity.
+- `npm run test:rules` starts the Firestore emulator and checks client read/write access against `firestore.rules`. A Java 21 runtime is required locally.
 
 ### Supported Markdown conventions
 

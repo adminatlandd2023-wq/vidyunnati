@@ -36,7 +36,7 @@ function aiClient() {
   return new GoogleGenAI({ enterprise: true, project: process.env.GCLOUD_PROJECT, location: REGION });
 }
 
-function normalizeRoute(value, index) {
+export function normalizeRoute(value, index) {
   const route = typeof value === 'string' ? JSON.parse(value) : value;
   const allowed = new Set(['matched', 'ambiguous', 'no_lesson', 'no_course']);
   if (!route || !allowed.has(route.status) || !Array.isArray(route.candidates)) throw new Error('Router returned an invalid shape.');
@@ -47,7 +47,7 @@ function normalizeRoute(value, index) {
     return { status: route.status, courseId: route.courseId, lessonIds: [route.lessonId] };
   }
   if (route.status === 'ambiguous') {
-    const candidates = route.candidates.slice(0, MAX_LESSONS).filter(item => findLesson(item?.courseId, item?.lessonId));
+    const candidates = route.candidates.filter(item => findLesson(item?.courseId, item?.lessonId)).slice(0, MAX_LESSONS);
     return { status: candidates.length ? route.status : 'no_course', courseId: null, candidates: candidates.map(item => ({ courseId: item.courseId, lessonId: item.lessonId })) };
   }
   return { status: route.status, courseId: null, lessonIds: [], candidates: [] };
@@ -62,6 +62,8 @@ function underWordLimit(value) {
 
 export function createJenChatCallables(deps) {
   const { db, getAuth, identity, admin, options, membershipRef, customerIndexRef, membershipState, subscriptionAccessStatus, FieldValue } = deps;
+  const createAiClient = deps.createAiClient || aiClient;
+  const logSink = deps.logSink || logger;
   const startJenConversation = onCall({ ...options, timeoutSeconds: 30 }, async request => {
     const caller = identity(request);
     const account = await getAuth().getUser(caller.uid).catch(() => null);
@@ -85,7 +87,7 @@ export function createJenChatCallables(deps) {
         learnerName: account.displayName || caller.token.name || 'Learner', advisorId: null, advisorName: 'Jen',
         participants: [caller.uid], needsAdmin: false, updatedAt: FieldValue.serverTimestamp(), createdAt: FieldValue.serverTimestamp() });
     });
-    logger.info('jen_chat_conversation_ready', { uid: caller.uid, conversationId });
+    logSink.info('jen_chat_conversation_ready', { uid: caller.uid, conversationId });
     return { id: conversationId, type: 'jen', courseTitle: 'Chat with Jen', learnerName: account.displayName || caller.token.name || 'Learner', advisorName: 'Jen', participants: [caller.uid] };
   });
 
@@ -135,7 +137,7 @@ export function createJenChatCallables(deps) {
       tx.set(usageRef, { uid: caller.uid, day, count: count + 1, updatedAt: FieldValue.serverTimestamp() }, { merge: true });
       tx.set(globalUsageRef, { day, count: globalCount + 1, updatedAt: FieldValue.serverTimestamp() }, { merge: true });
     });
-    const log = (phase, data = {}) => logger.info('jen_chat_phase', { uid: caller.uid, requestId, conversationId, phase, elapsedMs: Date.now() - startedAt, ...data });
+    const log = (phase, data = {}) => logSink.info('jen_chat_phase', { uid: caller.uid, requestId, conversationId, phase, elapsedMs: Date.now() - startedAt, ...data });
     let failurePhase = 'context_load';
     const audit = { uid: caller.uid, requestId, conversationId, localDay: day, createdAt: FieldValue.serverTimestamp(), status: 'started', inputChars: text.length, modelRouter: ROUTER_MODEL, modelAnswer: ANSWER_MODEL };
     try {
@@ -173,7 +175,7 @@ export function createJenChatCallables(deps) {
       audit.chatHistoryChars = historyText.length;
       log('context_loaded', { courseCount: index.length, lessonCount: audit.courseIndexLessons, totalCourseLessons: audit.courseIndexTotalLessons, indexChars: audit.courseIndexChars, indexTruncated: audit.courseIndexTruncated, userWorkDataPresent: !!userContext, userWorkDataChars: userContext.length, chatHistoryCount: historySnapshot.size, chatHistoryChars: historyText.length });
 
-      const client = aiClient();
+      const client = createAiClient();
       const routeStarted = Date.now();
       failurePhase = 'router_call';
       log('router_call_started', { model: ROUTER_MODEL, location: REGION });
@@ -232,12 +234,12 @@ export function createJenChatCallables(deps) {
       audit.failurePhase = failurePhase;
       audit.needsAdmin = true;
       audit.totalLatencyMs = Date.now() - startedAt;
-      await auditRef.create(audit).catch(auditError => logger.error('jen_chat_audit_write_failed', { uid: caller.uid, requestId, error: safeError(auditError) }));
+      await auditRef.create(audit).catch(auditError => logSink.error('jen_chat_audit_write_failed', { uid: caller.uid, requestId, error: safeError(auditError) }));
       await userMessageRef.create({ senderId: caller.uid, senderName: account.displayName || caller.token.name || 'Learner', senderType: 'user', text, requestId, createdAt: new Date(), aiStatus: 'failed' })
-        .catch(writeError => logger.error('jen_chat_failed_message_write_failed', { uid: caller.uid, requestId, error: safeError(writeError) }));
+        .catch(writeError => logSink.error('jen_chat_failed_message_write_failed', { uid: caller.uid, requestId, error: safeError(writeError) }));
       await convoRef.set({ type: 'jen', courseTitle: 'Chat with Jen', learnerId: caller.uid, learnerName: account.displayName || caller.token.name || 'Learner', advisorName: 'Jen', participants: [caller.uid], needsAdmin: true, updatedAt: FieldValue.serverTimestamp(), lastMessagePreview: text.slice(0, 180) }, { merge: true })
-        .catch(writeError => logger.error('jen_chat_failed_conversation_update_failed', { uid: caller.uid, requestId, error: safeError(writeError) }));
-      logger.error('jen_chat_request_failed', { uid: caller.uid, requestId, conversationId, elapsedMs: Date.now() - startedAt, failurePhase, error: detail });
+        .catch(writeError => logSink.error('jen_chat_failed_conversation_update_failed', { uid: caller.uid, requestId, error: safeError(writeError) }));
+      logSink.error('jen_chat_request_failed', { uid: caller.uid, requestId, conversationId, elapsedMs: Date.now() - startedAt, failurePhase, error: detail });
       if (error instanceof HttpsError) throw error;
       throw new HttpsError('unavailable', 'Jen could not answer right now. Please try again later.');
     }
@@ -253,7 +255,7 @@ export function createJenChatCallables(deps) {
     const auditRef = db.doc('chat_audit/' + digest(caller.uid + ':' + message.data().requestId));
     await auditRef.set({ reportedAt: FieldValue.serverTimestamp(), reportedBy: caller.uid }, { merge: true });
     await db.doc(`conversations/${conversationId}`).set({ needsAdmin: true, updatedAt: FieldValue.serverTimestamp() }, { merge: true });
-    logger.warn('jen_answer_reported', { uid: caller.uid, conversationId, requestId: message.data().requestId, messageId });
+    logSink.warn('jen_answer_reported', { uid: caller.uid, conversationId, requestId: message.data().requestId, messageId });
     return { ok: true };
   });
   return { startJenConversation, sendJenMessage, reportJenAnswer };

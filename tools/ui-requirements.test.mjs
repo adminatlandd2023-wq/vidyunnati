@@ -17,8 +17,8 @@ test('payment integration backlog includes price, review time, and approval evid
 
 test('access request groups fields and reports invalid inputs beside each required control', () => {
   for (const group of ['About you', 'Billing details', 'Service location']) assert.ok(access.includes(`<legend>${group}</legend>`));
-  for (const id of ['name', 'email', 'billingName', 'billingAddressLine1', 'city', 'stateProvince', 'postalCode', 'country']) assert.match(access, new RegExp(`id: '${id}'`));
-  assert.match(access, /\[class\.input-error\]="fieldError\(id, label\)"/);
+  for (const id of ['name', 'email', 'billingName', 'billingAddressLine1', 'city', 'stateProvince', 'postalCode', 'country']) assert.ok(access.includes(`id=\"${id}\"`));
+  assert.match(access, /\[class\.input-error\]="fieldError\('/);
   assert.match(accessCode, /ReactiveFormsModule/);
   assert.match(accessCode, /markAllAsTouched\(\)/);
   assert.match(access, /\[disabled\]="busy\(\)"/);
@@ -26,6 +26,14 @@ test('access request groups fields and reports invalid inputs beside each requir
   assert.match(access, /value="monthly"/);
   assert.match(accessCode, /monthlyPrice/);
   assert.match(accessCss, /@media\s*\(min-width:\s*601px\)[\s\S]*\.access-card\s*\{\s*width:\s*min\(80vw,\s*1120px\)/);
+});
+
+test('public legal notices contain the approved operator and no setup placeholders', () => {
+  const legal = read('src/app/features/legal/legal-page.component.ts');
+  assert.match(legal, /SA HUF/);
+  assert.match(legal, /Aadhithyan B/);
+  assert.match(legal, /Chennai - 600041/);
+  assert.doesNotMatch(legal, /\[(?:FULL HUF|FULL LEGAL NAME|BUSINESS ADDRESS|NAME AND DESIGNATION)/);
 });
 
 test('membership review exposes request billing and activity details', () => {

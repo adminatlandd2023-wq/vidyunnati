@@ -4,6 +4,9 @@ on:
   push:
     branches:
       - main
+  pull_request:
+    branches:
+      - main
   workflow_dispatch:
 
 permissions:
@@ -33,6 +36,27 @@ jobs:
             npm install --no-audit --no-fund
           fi
 
+      - name: Set up Java for the Firestore emulator
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Install Functions dependencies
+        run: npm ci --prefix functions --no-audit --no-fund
+
+      - name: Test Firebase Functions
+        run: npm --prefix functions test
+
+      - name: Test Firestore security rules
+        run: npm run test:rules
+
+      - name: Test UI requirements
+        run: npm run test:ui
+
+      - name: Generate the search index
+        run: npm run index:search
+
       - name: Determine GitHub Pages base path
         id: base
         shell: bash
@@ -48,6 +72,7 @@ jobs:
         run: npx ng build --configuration production --base-href "${{ steps.base.outputs.base_href }}"
 
       - name: Deploy to Firebase Hosting
+        if: github.event_name != 'pull_request'
         uses: FirebaseExtended/action-hosting-deploy@v0
         with:
           repoToken: '${{ secrets.GITHUB_TOKEN }}'
@@ -56,11 +81,13 @@ jobs:
           channelId: live
 
       - name: Upload Pages artifact
+        if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v4
         with:
           path: dist/vidyunnati/browser
 
   deploy:
+    if: github.event_name != 'pull_request'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

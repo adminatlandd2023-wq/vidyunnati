@@ -4,33 +4,431 @@
     "title": "Angular",
     "shortTitle": "Angular",
     "categoryId": "technology-computing",
-    "description": "Build structured, maintainable web applications with components, routing, forms, and modern Angular patterns.",
+    "description": "Learn Angular in short, focused lessons across Beginner, Intermediate, and Advanced sections. Build from components and signals to forms, APIs, testing, and production design.",
     "eyebrow": "Frontend engineering",
     "image": "assets/courses/angular/cover.webp",
+    "icon": "assets/course-icons/angular.jpg",
     "visualType": "abstract",
     "accent": "coral",
     "modules": [
       {
         "id": "foundations",
-        "title": "Foundations",
-        "description": "Understand the framework and the shape of an Angular application.",
+        "title": "Beginner",
+        "description": "Start an app, build components, render data, and navigate between pages.",
         "lessons": [
           {
             "id": "what-is-angular",
             "title": "What Angular Is",
             "contentPath": "assets/content/angular/foundations/what-is-angular.md"
+          },
+          {
+            "id": "typescript-readiness",
+            "title": "TypeScript Readiness",
+            "contentPath": "assets/content/angular/foundations/typescript-readiness.md"
+          },
+          {
+            "id": "http-readiness",
+            "title": "HTTP Readiness",
+            "contentPath": "assets/content/angular/foundations/http-readiness.md"
+          },
+          {
+            "id": "first-app",
+            "title": "Create and Run an App",
+            "contentPath": "assets/content/angular/foundations/first-app.md"
+          },
+          {
+            "id": "angular-workspace",
+            "title": "Explore the Workspace",
+            "contentPath": "assets/content/angular/foundations/angular-workspace.md"
+          },
+          {
+            "id": "component-tree",
+            "title": "Think in a Component Tree",
+            "contentPath": "assets/content/angular/foundations/component-tree.md"
+          },
+          {
+            "id": "first-component",
+            "title": "Your First Component",
+            "contentPath": "assets/content/angular/foundations/first-component.md"
+          },
+          {
+            "id": "template-expressions",
+            "title": "Safe Template Expressions",
+            "contentPath": "assets/content/angular/foundations/template-expressions.md"
+          },
+          {
+            "id": "template-bindings",
+            "title": "Template Bindings",
+            "contentPath": "assets/content/angular/foundations/template-bindings.md"
+          },
+          {
+            "id": "events-and-state",
+            "title": "Events and State",
+            "contentPath": "assets/content/angular/foundations/events-and-state.md"
+          },
+          {
+            "id": "control-flow",
+            "title": "Conditional and Repeated Views",
+            "contentPath": "assets/content/angular/foundations/control-flow.md"
+          },
+          {
+            "id": "class-and-style",
+            "title": "Class and Style Bindings",
+            "contentPath": "assets/content/angular/foundations/class-and-style.md"
+          },
+          {
+            "id": "pipes",
+            "title": "Display Values with Pipes",
+            "contentPath": "assets/content/angular/foundations/pipes.md"
+          },
+          {
+            "id": "signals-basics",
+            "title": "Signals and Derived Values",
+            "contentPath": "assets/content/angular/foundations/signals-basics.md"
+          },
+          {
+            "id": "component-styles",
+            "title": "Component Styles",
+            "contentPath": "assets/content/angular/foundations/component-styles.md"
+          },
+          {
+            "id": "empty-states",
+            "title": "Loading and Empty States",
+            "contentPath": "assets/content/angular/foundations/empty-states.md"
+          },
+          {
+            "id": "template-forms",
+            "title": "A First Form",
+            "contentPath": "assets/content/angular/foundations/template-forms.md"
+          },
+          {
+            "id": "shared-services",
+            "title": "Share Logic with a Service",
+            "contentPath": "assets/content/angular/foundations/shared-services.md"
+          },
+          {
+            "id": "router-basics",
+            "title": "First Routes",
+            "contentPath": "assets/content/angular/foundations/router-basics.md"
+          },
+          {
+            "id": "route-links",
+            "title": "Navigation Links",
+            "contentPath": "assets/content/angular/foundations/route-links.md"
+          },
+          {
+            "id": "debugging",
+            "title": "Debug an Angular Page",
+            "contentPath": "assets/content/angular/foundations/debugging.md"
+          },
+          {
+            "id": "first-test",
+            "title": "Your First Test",
+            "contentPath": "assets/content/angular/foundations/first-test.md"
+          },
+          {
+            "id": "beginner-exercise",
+            "title": "Hands-on: Build a Course List",
+            "contentPath": "assets/content/angular/foundations/beginner-exercise.md"
+          },
+          {
+            "id": "beginner-review",
+            "title": "Beginner Checkpoint",
+            "contentPath": "assets/content/angular/foundations/beginner-review.md"
           }
         ]
       },
       {
         "id": "components",
-        "title": "Components and Templates",
-        "description": "Compose interfaces using reusable components and declarative templates.",
+        "title": "Intermediate",
+        "description": "Connect components, services, forms, routes, and APIs with clear data flow.",
         "lessons": [
           {
             "id": "components-and-templates",
             "title": "Components and Templates",
             "contentPath": "assets/content/angular/components/components-and-templates.md"
+          },
+          {
+            "id": "component-inputs",
+            "title": "Inputs and Outputs",
+            "contentPath": "assets/content/angular/components/component-inputs.md"
+          },
+          {
+            "id": "content-projection",
+            "title": "Content Projection",
+            "contentPath": "assets/content/angular/components/content-projection.md"
+          },
+          {
+            "id": "component-lifecycle",
+            "title": "Component Lifecycle",
+            "contentPath": "assets/content/angular/components/component-lifecycle.md"
+          },
+          {
+            "id": "view-queries",
+            "title": "View Queries",
+            "contentPath": "assets/content/angular/components/view-queries.md"
+          },
+          {
+            "id": "dependency-injection",
+            "title": "Services and Dependency Injection",
+            "contentPath": "assets/content/angular/components/dependency-injection.md"
+          },
+          {
+            "id": "di-scopes",
+            "title": "Dependency Injection Scopes",
+            "contentPath": "assets/content/angular/components/di-scopes.md"
+          },
+          {
+            "id": "reactive-forms",
+            "title": "Reactive Forms",
+            "contentPath": "assets/content/angular/components/reactive-forms.md"
+          },
+          {
+            "id": "typed-forms",
+            "title": "Typed Forms",
+            "contentPath": "assets/content/angular/components/typed-forms.md"
+          },
+          {
+            "id": "form-validation",
+            "title": "Validate and Explain Errors",
+            "contentPath": "assets/content/angular/components/form-validation.md"
+          },
+          {
+            "id": "form-arrays",
+            "title": "Dynamic Form Arrays",
+            "contentPath": "assets/content/angular/components/form-arrays.md"
+          },
+          {
+            "id": "async-validation",
+            "title": "Async Validation",
+            "contentPath": "assets/content/angular/components/async-validation.md"
+          },
+          {
+            "id": "http-client",
+            "title": "Load Data with HttpClient",
+            "contentPath": "assets/content/angular/components/http-client.md"
+          },
+          {
+            "id": "http-errors",
+            "title": "HTTP Error States",
+            "contentPath": "assets/content/angular/components/http-errors.md"
+          },
+          {
+            "id": "rx-observables",
+            "title": "Observable Streams",
+            "contentPath": "assets/content/angular/components/rx-observables.md"
+          },
+          {
+            "id": "rx-switchmap",
+            "title": "Cancel Stale Searches",
+            "contentPath": "assets/content/angular/components/rx-switchmap.md"
+          },
+          {
+            "id": "signal-rxjs-interop",
+            "title": "Signals and RxJS Together",
+            "contentPath": "assets/content/angular/components/signal-rxjs-interop.md"
+          },
+          {
+            "id": "route-parameters",
+            "title": "Route Parameters and Guards",
+            "contentPath": "assets/content/angular/components/route-parameters.md"
+          },
+          {
+            "id": "route-resolvers",
+            "title": "Route Data Resolvers",
+            "contentPath": "assets/content/angular/components/route-resolvers.md"
+          },
+          {
+            "id": "local-state",
+            "title": "Local State Lifetime",
+            "contentPath": "assets/content/angular/components/local-state.md"
+          },
+          {
+            "id": "component-testing",
+            "title": "Test a Component",
+            "contentPath": "assets/content/angular/components/component-testing.md"
+          },
+          {
+            "id": "http-testing",
+            "title": "Test an HTTP Service",
+            "contentPath": "assets/content/angular/components/http-testing.md"
+          },
+          {
+            "id": "intermediate-exercise",
+            "title": "Hands-on: Course Search and Form",
+            "contentPath": "assets/content/angular/components/intermediate-exercise.md"
+          },
+          {
+            "id": "intermediate-review",
+            "title": "Intermediate Checkpoint",
+            "contentPath": "assets/content/angular/components/intermediate-review.md"
+          }
+        ]
+      },
+      {
+        "id": "advanced",
+        "title": "Advanced",
+        "description": "Design reliable state, secure boundaries, accessible experiences, and production delivery.",
+        "lessons": [
+          {
+            "id": "state-boundaries",
+            "title": "State Ownership and Boundaries",
+            "contentPath": "assets/content/angular/advanced/state-boundaries.md"
+          },
+          {
+            "id": "lazy-loading",
+            "title": "Lazy Loading Features",
+            "contentPath": "assets/content/angular/advanced/lazy-loading.md"
+          },
+          {
+            "id": "http-interceptors",
+            "title": "HTTP Interceptors",
+            "contentPath": "assets/content/angular/advanced/http-interceptors.md"
+          },
+          {
+            "id": "security-boundaries",
+            "title": "Security Boundaries",
+            "contentPath": "assets/content/angular/advanced/security-boundaries.md"
+          },
+          {
+            "id": "rendering-hydration",
+            "title": "Server Rendering and Hydration",
+            "contentPath": "assets/content/angular/advanced/rendering-hydration.md"
+          },
+          {
+            "id": "performance",
+            "title": "Measure and Improve Performance",
+            "contentPath": "assets/content/angular/advanced/performance.md"
+          },
+          {
+            "id": "accessibility",
+            "title": "Accessible Interactions",
+            "contentPath": "assets/content/angular/advanced/accessibility.md"
+          },
+          {
+            "id": "release-checklist",
+            "title": "Release a Learning Hub",
+            "contentPath": "assets/content/angular/advanced/release-checklist.md"
+          },
+          {
+            "id": "feature-boundaries",
+            "title": "Draw Feature Boundaries",
+            "contentPath": "assets/content/angular/advanced/feature-boundaries.md"
+          },
+          {
+            "id": "route-scoped-providers",
+            "title": "Scope Services to a Route",
+            "contentPath": "assets/content/angular/advanced/route-scoped-providers.md"
+          },
+          {
+            "id": "injection-tokens",
+            "title": "Inject Configuration Through a Token",
+            "contentPath": "assets/content/angular/advanced/injection-tokens.md"
+          },
+          {
+            "id": "state-machines",
+            "title": "Model an Async State Explicitly",
+            "contentPath": "assets/content/angular/advanced/state-machines.md"
+          },
+          {
+            "id": "rxjs-lifetimes",
+            "title": "End Streams With Their Owner",
+            "contentPath": "assets/content/angular/advanced/rxjs-lifetimes.md"
+          },
+          {
+            "id": "ngmodule-migration",
+            "title": "Migrate an NgModule Feature Gradually",
+            "contentPath": "assets/content/angular/advanced/ngmodule-migration.md"
+          },
+          {
+            "id": "component-contract-tests",
+            "title": "Test a Component Contract",
+            "contentPath": "assets/content/angular/advanced/component-contract-tests.md"
+          },
+          {
+            "id": "service-http-tests",
+            "title": "Test an HTTP Service Without a Server",
+            "contentPath": "assets/content/angular/advanced/service-http-tests.md"
+          },
+          {
+            "id": "router-flow-tests",
+            "title": "Test a Route as a User Journey",
+            "contentPath": "assets/content/angular/advanced/router-flow-tests.md"
+          },
+          {
+            "id": "accessibility-tests",
+            "title": "Check Accessibility in a Real Flow",
+            "contentPath": "assets/content/angular/advanced/accessibility-tests.md"
+          },
+          {
+            "id": "untrusted-html",
+            "title": "Treat Dynamic HTML as Untrusted",
+            "contentPath": "assets/content/angular/advanced/untrusted-html.md"
+          },
+          {
+            "id": "authorization-boundaries",
+            "title": "Enforce Access on the Server",
+            "contentPath": "assets/content/angular/advanced/authorization-boundaries.md"
+          },
+          {
+            "id": "csrf-and-credentials",
+            "title": "Review Credentials and Cross-Site Requests",
+            "contentPath": "assets/content/angular/advanced/csrf-and-credentials.md"
+          },
+          {
+            "id": "rendering-strategy",
+            "title": "Choose a Rendering Strategy Per Route",
+            "contentPath": "assets/content/angular/advanced/rendering-strategy.md"
+          },
+          {
+            "id": "hydration-mismatches",
+            "title": "Diagnose Hydration Mismatches",
+            "contentPath": "assets/content/angular/advanced/hydration-mismatches.md"
+          },
+          {
+            "id": "deferred-views",
+            "title": "Defer a Heavy View",
+            "contentPath": "assets/content/angular/advanced/deferred-views.md"
+          },
+          {
+            "id": "core-web-vitals",
+            "title": "Measure the User's Wait",
+            "contentPath": "assets/content/angular/advanced/core-web-vitals.md"
+          },
+          {
+            "id": "large-list-performance",
+            "title": "Keep Large Lists Responsive",
+            "contentPath": "assets/content/angular/advanced/large-list-performance.md"
+          },
+          {
+            "id": "environment-config",
+            "title": "Separate Public Configuration From Secrets",
+            "contentPath": "assets/content/angular/advanced/environment-config.md"
+          },
+          {
+            "id": "deployment-rewrites",
+            "title": "Test a Direct Route Refresh",
+            "contentPath": "assets/content/angular/advanced/deployment-rewrites.md"
+          },
+          {
+            "id": "upgrade-strategy",
+            "title": "Upgrade Angular in Small Steps",
+            "contentPath": "assets/content/angular/advanced/upgrade-strategy.md"
+          },
+          {
+            "id": "observability",
+            "title": "Make Failures Diagnosable",
+            "contentPath": "assets/content/angular/advanced/observability.md"
+          },
+          {
+            "id": "ai-assisted-review",
+            "title": "Review AI-Assisted Code",
+            "contentPath": "assets/content/angular/advanced/ai-assisted-review.md"
+          },
+          {
+            "id": "capstone-integration",
+            "title": "Capstone: Integrate a Learning Hub Slice",
+            "contentPath": "assets/content/angular/advanced/capstone-integration.md"
           }
         ]
       }
@@ -41,33 +439,296 @@
     "title": "C#",
     "shortTitle": "C#",
     "categoryId": "technology-computing",
-    "description": "Learn the C# language from types and control flow to object-oriented design and practical application structure.",
+    "description": "Learn C# in focused five-minute lessons across Beginner, Intermediate, and Advanced sections, from syntax and types to asynchronous code, APIs, testing, and architecture.",
     "eyebrow": ".NET development",
     "image": "assets/courses/csharp/cover.webp",
+    "icon": "assets/course-icons/csharp.jpg",
     "visualType": "abstract",
     "accent": "violet",
     "modules": [
       {
         "id": "language-basics",
-        "title": "Language Basics",
-        "description": "Build a reliable foundation in syntax, types, and control flow.",
+        "title": "Beginner",
+        "description": "Write and reason about your first C# programs.",
         "lessons": [
           {
-            "id": "types-and-variables",
             "title": "Types and Variables",
+            "id": "types-and-variables",
             "contentPath": "assets/content/csharp/language-basics/types-and-variables.md"
+          },
+          {
+            "title": "Install the SDK and Create a Project",
+            "id": "sdk-and-first-project",
+            "contentPath": "assets/content/csharp/language-basics/sdk-and-first-project.md"
+          },
+          {
+            "title": "Read a Console Program",
+            "id": "program-flow",
+            "contentPath": "assets/content/csharp/language-basics/program-flow.md"
+          },
+          {
+            "title": "Expressions and Operators",
+            "id": "expressions-and-operators",
+            "contentPath": "assets/content/csharp/language-basics/expressions-and-operators.md"
+          },
+          {
+            "title": "Strings and Interpolation",
+            "id": "strings-and-interpolation",
+            "contentPath": "assets/content/csharp/language-basics/strings-and-interpolation.md"
+          },
+          {
+            "title": "Convert User Input Safely",
+            "id": "parse-user-input",
+            "contentPath": "assets/content/csharp/language-basics/parse-user-input.md"
+          },
+          {
+            "title": "Choose with if and else",
+            "id": "conditions",
+            "contentPath": "assets/content/csharp/language-basics/conditions.md"
+          },
+          {
+            "title": "Use switch for Clear Alternatives",
+            "id": "switch-patterns",
+            "contentPath": "assets/content/csharp/language-basics/switch-patterns.md"
+          },
+          {
+            "title": "Repeat Work with Loops",
+            "id": "loops",
+            "contentPath": "assets/content/csharp/language-basics/loops.md"
+          },
+          {
+            "title": "Arrays and Lists",
+            "id": "arrays-and-lists",
+            "contentPath": "assets/content/csharp/language-basics/arrays-and-lists.md"
+          },
+          {
+            "title": "Extract a Method",
+            "id": "methods-and-parameters",
+            "contentPath": "assets/content/csharp/language-basics/methods-and-parameters.md"
+          },
+          {
+            "title": "Represent Missing Values",
+            "id": "nullable-values",
+            "contentPath": "assets/content/csharp/language-basics/nullable-values.md"
+          },
+          {
+            "title": "Handle Failure at the Right Boundary",
+            "id": "exceptions",
+            "contentPath": "assets/content/csharp/language-basics/exceptions.md"
+          },
+          {
+            "title": "Read a Small File Safely",
+            "id": "files-and-paths",
+            "contentPath": "assets/content/csharp/language-basics/files-and-paths.md"
+          },
+          {
+            "title": "Beginner Checkpoint",
+            "id": "beginner-checkpoint",
+            "contentPath": "assets/content/csharp/language-basics/beginner-checkpoint.md"
           }
         ]
       },
       {
         "id": "object-oriented-programming",
-        "title": "Object-Oriented Programming",
-        "description": "Organise behaviour and data using classes and objects.",
+        "title": "Intermediate",
+        "description": "Use objects, collections, asynchronous code, and tests in practical applications.",
         "lessons": [
           {
-            "id": "classes-and-objects",
             "title": "Classes and Objects",
+            "id": "classes-and-objects",
             "contentPath": "assets/content/csharp/object-oriented-programming/classes-and-objects.md"
+          },
+          {
+            "title": "Properties and Invariants",
+            "id": "properties-and-invariants",
+            "contentPath": "assets/content/csharp/object-oriented-programming/properties-and-invariants.md"
+          },
+          {
+            "title": "Records and Value Equality",
+            "id": "records-and-value-equality",
+            "contentPath": "assets/content/csharp/object-oriented-programming/records-and-value-equality.md"
+          },
+          {
+            "title": "Inheritance or Composition",
+            "id": "inheritance-and-composition",
+            "contentPath": "assets/content/csharp/object-oriented-programming/inheritance-and-composition.md"
+          },
+          {
+            "title": "Interfaces as Contracts",
+            "id": "interfaces-and-contracts",
+            "contentPath": "assets/content/csharp/object-oriented-programming/interfaces-and-contracts.md"
+          },
+          {
+            "title": "Pass Behavior and Publish Events",
+            "id": "delegates-and-events",
+            "contentPath": "assets/content/csharp/object-oriented-programming/delegates-and-events.md"
+          },
+          {
+            "title": "Reuse Logic with Generics",
+            "id": "generics",
+            "contentPath": "assets/content/csharp/object-oriented-programming/generics.md"
+          },
+          {
+            "title": "Choose a Collection by Access Pattern",
+            "id": "dictionaries-and-sets",
+            "contentPath": "assets/content/csharp/object-oriented-programming/dictionaries-and-sets.md"
+          },
+          {
+            "title": "Filter and Project with LINQ",
+            "id": "linq-filter-project",
+            "contentPath": "assets/content/csharp/object-oriented-programming/linq-filter-project.md"
+          },
+          {
+            "title": "Group and Aggregate",
+            "id": "linq-group-aggregate",
+            "contentPath": "assets/content/csharp/object-oriented-programming/linq-group-aggregate.md"
+          },
+          {
+            "title": "Nullable Reference Flow",
+            "id": "nullable-reference-flow",
+            "contentPath": "assets/content/csharp/object-oriented-programming/nullable-reference-flow.md"
+          },
+          {
+            "title": "Await Asynchronous Work",
+            "id": "async-await",
+            "contentPath": "assets/content/csharp/object-oriented-programming/async-await.md"
+          },
+          {
+            "title": "Cooperate with Cancellation",
+            "id": "cancellation",
+            "contentPath": "assets/content/csharp/object-oriented-programming/cancellation.md"
+          },
+          {
+            "title": "Dispose Owned Resources",
+            "id": "resource-lifetimes",
+            "contentPath": "assets/content/csharp/object-oriented-programming/resource-lifetimes.md"
+          },
+          {
+            "title": "Read and Write JSON",
+            "id": "json-serialization",
+            "contentPath": "assets/content/csharp/object-oriented-programming/json-serialization.md"
+          },
+          {
+            "title": "Call an HTTP API Safely",
+            "id": "httpclient",
+            "contentPath": "assets/content/csharp/object-oriented-programming/httpclient.md"
+          },
+          {
+            "title": "Dependency Injection at the Boundary",
+            "id": "dependency-injection",
+            "contentPath": "assets/content/csharp/object-oriented-programming/dependency-injection.md"
+          },
+          {
+            "title": "Test a Rule without Infrastructure",
+            "id": "unit-tests",
+            "contentPath": "assets/content/csharp/object-oriented-programming/unit-tests.md"
+          },
+          {
+            "title": "Intermediate Checkpoint",
+            "id": "intermediate-checkpoint",
+            "contentPath": "assets/content/csharp/object-oriented-programming/intermediate-checkpoint.md"
+          }
+        ]
+      },
+      {
+        "id": "advanced",
+        "title": "Advanced",
+        "description": "Design reliable, maintainable applications and diagnose production behavior.",
+        "lessons": [
+          {
+            "title": "Draw Application Boundaries",
+            "id": "architecture-boundaries",
+            "contentPath": "assets/content/csharp/advanced/architecture-boundaries.md"
+          },
+          {
+            "title": "Expose a Small HTTP Endpoint",
+            "id": "http-endpoints",
+            "contentPath": "assets/content/csharp/advanced/http-endpoints.md"
+          },
+          {
+            "title": "Query Data with EF Core",
+            "id": "ef-core-queries",
+            "contentPath": "assets/content/csharp/advanced/ef-core-queries.md"
+          },
+          {
+            "title": "Run Independent I/O Concurrently",
+            "id": "concurrent-io",
+            "contentPath": "assets/content/csharp/advanced/concurrent-io.md"
+          },
+          {
+            "title": "Process Results as They Arrive",
+            "id": "async-streams",
+            "contentPath": "assets/content/csharp/advanced/async-streams.md"
+          },
+          {
+            "title": "Queue Work with Channels",
+            "id": "channels-and-backpressure",
+            "contentPath": "assets/content/csharp/advanced/channels-and-backpressure.md"
+          },
+          {
+            "title": "Understand Allocation and Garbage Collection",
+            "id": "memory-and-gc",
+            "contentPath": "assets/content/csharp/advanced/memory-and-gc.md"
+          },
+          {
+            "title": "Use Span for Measured Hot Paths",
+            "id": "span-and-memory",
+            "contentPath": "assets/content/csharp/advanced/span-and-memory.md"
+          },
+          {
+            "title": "Profile before Optimizing",
+            "id": "profiles-and-benchmarks",
+            "contentPath": "assets/content/csharp/advanced/profiles-and-benchmarks.md"
+          },
+          {
+            "title": "Validate at the Trust Boundary",
+            "id": "input-validation",
+            "contentPath": "assets/content/csharp/advanced/input-validation.md"
+          },
+          {
+            "title": "Enforce Authorization on the Server",
+            "id": "authorization",
+            "contentPath": "assets/content/csharp/advanced/authorization.md"
+          },
+          {
+            "title": "Keep Secrets out of Source",
+            "id": "secrets-and-configuration",
+            "contentPath": "assets/content/csharp/advanced/secrets-and-configuration.md"
+          },
+          {
+            "title": "Keep Multi-Step Updates Consistent",
+            "id": "database-transactions",
+            "contentPath": "assets/content/csharp/advanced/database-transactions.md"
+          },
+          {
+            "title": "Test the Real Boundary",
+            "id": "integration-tests",
+            "contentPath": "assets/content/csharp/advanced/integration-tests.md"
+          },
+          {
+            "title": "Log Outcomes, Not Secrets",
+            "id": "observability",
+            "contentPath": "assets/content/csharp/advanced/observability.md"
+          },
+          {
+            "title": "Publish for the Target Runtime",
+            "id": "publish-and-runtime",
+            "contentPath": "assets/content/csharp/advanced/publish-and-runtime.md"
+          },
+          {
+            "title": "Evaluate Trimming and Native AOT",
+            "id": "trimming-aot",
+            "contentPath": "assets/content/csharp/advanced/trimming-aot.md"
+          },
+          {
+            "title": "Plan an Upgrade",
+            "id": "upgrade-and-compatibility",
+            "contentPath": "assets/content/csharp/advanced/upgrade-and-compatibility.md"
+          },
+          {
+            "title": "Capstone: One Learning Hub Slice",
+            "id": "capstone-slice",
+            "contentPath": "assets/content/csharp/advanced/capstone-slice.md"
           }
         ]
       }
@@ -78,33 +739,370 @@
     "title": "Toastmasters",
     "shortTitle": "Toastmasters",
     "categoryId": "communication-leadership",
-    "description": "Develop confident speaking, structured storytelling, active listening, and constructive evaluation through deliberate practice.",
+    "description": "Practice speaking, feedback, impromptu answers, meeting leadership, and advanced presentations in focused five-minute lessons.",
     "eyebrow": "Communication & leadership",
     "image": "assets/courses/toastmasters/cover.webp",
+    "icon": "assets/course-icons/toastmasters.jpg",
     "visualType": "abstract",
     "accent": "rose",
     "modules": [
       {
         "id": "speaking-foundations",
         "title": "Speaking Foundations",
-        "description": "Prepare a message, organise it clearly, and deliver with purpose.",
+        "description": "Plan, structure, rehearse, and time a clear short speech for a specific audience.",
         "lessons": [
           {
             "id": "building-a-speech",
             "title": "Building a Speech",
             "contentPath": "assets/content/toastmasters/speaking-foundations/building-a-speech.md"
+          },
+          {
+            "id": "choose-one-audience",
+            "title": "Choose One Audience",
+            "contentPath": "assets/content/toastmasters/speaking-foundations/choose-one-audience.md"
+          },
+          {
+            "id": "find-a-focused-topic",
+            "title": "Find a Focused Topic",
+            "contentPath": "assets/content/toastmasters/speaking-foundations/find-a-focused-topic.md"
+          },
+          {
+            "id": "define-your-message",
+            "title": "Define Your Main Message",
+            "contentPath": "assets/content/toastmasters/speaking-foundations/define-your-message.md"
+          },
+          {
+            "id": "choose-a-purpose",
+            "title": "Choose a Speaking Purpose",
+            "contentPath": "assets/content/toastmasters/speaking-foundations/choose-a-purpose.md"
+          },
+          {
+            "id": "outline-three-moves",
+            "title": "Outline Three Moves",
+            "contentPath": "assets/content/toastmasters/speaking-foundations/outline-three-moves.md"
+          },
+          {
+            "id": "write-an-opening",
+            "title": "Write an Opening",
+            "contentPath": "assets/content/toastmasters/speaking-foundations/write-an-opening.md"
+          },
+          {
+            "id": "use-a-concrete-example",
+            "title": "Use a Concrete Example",
+            "contentPath": "assets/content/toastmasters/speaking-foundations/use-a-concrete-example.md"
+          },
+          {
+            "id": "explain-with-analogy",
+            "title": "Explain With Analogy",
+            "contentPath": "assets/content/toastmasters/speaking-foundations/explain-with-analogy.md"
+          },
+          {
+            "id": "make-transitions-clear",
+            "title": "Make Transitions Clear",
+            "contentPath": "assets/content/toastmasters/speaking-foundations/make-transitions-clear.md"
+          },
+          {
+            "id": "finish-with-purpose",
+            "title": "Finish With Purpose",
+            "contentPath": "assets/content/toastmasters/speaking-foundations/finish-with-purpose.md"
+          },
+          {
+            "id": "edit-for-the-ear",
+            "title": "Edit for the Ear",
+            "contentPath": "assets/content/toastmasters/speaking-foundations/edit-for-the-ear.md"
+          },
+          {
+            "id": "rehearse-in-stages",
+            "title": "Rehearse in Stages",
+            "contentPath": "assets/content/toastmasters/speaking-foundations/rehearse-in-stages.md"
+          },
+          {
+            "id": "time-your-speech",
+            "title": "Time Your Speech",
+            "contentPath": "assets/content/toastmasters/speaking-foundations/time-your-speech.md"
+          },
+          {
+            "id": "manage-speaking-nerves",
+            "title": "Manage Speaking Nerves",
+            "contentPath": "assets/content/toastmasters/speaking-foundations/manage-speaking-nerves.md"
+          },
+          {
+            "id": "use-visual-aids",
+            "title": "Use Visual Aids",
+            "contentPath": "assets/content/toastmasters/speaking-foundations/use-visual-aids.md"
           }
         ]
       },
       {
         "id": "delivery-and-feedback",
         "title": "Delivery and Feedback",
-        "description": "Use vocal and physical delivery, then improve through evaluation.",
+        "description": "Use voice and physical delivery deliberately, then give and use specific feedback.",
         "lessons": [
           {
             "id": "delivery-and-evaluation",
             "title": "Delivery and Evaluation",
             "contentPath": "assets/content/toastmasters/delivery-and-feedback/delivery-and-evaluation.md"
+          },
+          {
+            "id": "speak-at-a-useful-pace",
+            "title": "Speak at a Useful Pace",
+            "contentPath": "assets/content/toastmasters/delivery-and-feedback/speak-at-a-useful-pace.md"
+          },
+          {
+            "id": "use-deliberate-pauses",
+            "title": "Use Deliberate Pauses",
+            "contentPath": "assets/content/toastmasters/delivery-and-feedback/use-deliberate-pauses.md"
+          },
+          {
+            "id": "make-your-voice-clear",
+            "title": "Make Your Voice Clear",
+            "contentPath": "assets/content/toastmasters/delivery-and-feedback/make-your-voice-clear.md"
+          },
+          {
+            "id": "stand-with-purpose",
+            "title": "Stand With Purpose",
+            "contentPath": "assets/content/toastmasters/delivery-and-feedback/stand-with-purpose.md"
+          },
+          {
+            "id": "gesture-for-meaning",
+            "title": "Gesture for Meaning",
+            "contentPath": "assets/content/toastmasters/delivery-and-feedback/gesture-for-meaning.md"
+          },
+          {
+            "id": "make-eye-contact",
+            "title": "Make Eye Contact",
+            "contentPath": "assets/content/toastmasters/delivery-and-feedback/make-eye-contact.md"
+          },
+          {
+            "id": "read-the-room",
+            "title": "Read the Room",
+            "contentPath": "assets/content/toastmasters/delivery-and-feedback/read-the-room.md"
+          },
+          {
+            "id": "recover-after-a-slip",
+            "title": "Recover After a Slip",
+            "contentPath": "assets/content/toastmasters/delivery-and-feedback/recover-after-a-slip.md"
+          },
+          {
+            "id": "listen-before-evaluating",
+            "title": "Listen Before Evaluating",
+            "contentPath": "assets/content/toastmasters/delivery-and-feedback/listen-before-evaluating.md"
+          },
+          {
+            "id": "give-specific-praise",
+            "title": "Give Specific Praise",
+            "contentPath": "assets/content/toastmasters/delivery-and-feedback/give-specific-praise.md"
+          },
+          {
+            "id": "offer-one-next-step",
+            "title": "Offer One Next Step",
+            "contentPath": "assets/content/toastmasters/delivery-and-feedback/offer-one-next-step.md"
+          },
+          {
+            "id": "ask-for-feedback",
+            "title": "Ask for Feedback",
+            "contentPath": "assets/content/toastmasters/delivery-and-feedback/ask-for-feedback.md"
+          },
+          {
+            "id": "use-recordings-well",
+            "title": "Use Recordings Well",
+            "contentPath": "assets/content/toastmasters/delivery-and-feedback/use-recordings-well.md"
+          },
+          {
+            "id": "evaluate-online-speaking",
+            "title": "Evaluate Online Speaking",
+            "contentPath": "assets/content/toastmasters/delivery-and-feedback/evaluate-online-speaking.md"
+          }
+        ]
+      },
+      {
+        "id": "impromptu-speaking",
+        "title": "Impromptu Speaking",
+        "description": "Answer unexpected prompts with a clear point, compact structure, and purposeful close.",
+        "lessons": [
+          {
+            "id": "pause-before-answering",
+            "title": "Pause Before Answering",
+            "contentPath": "assets/content/toastmasters/impromptu-speaking/pause-before-answering.md"
+          },
+          {
+            "id": "answer-the-question",
+            "title": "Answer the Question",
+            "contentPath": "assets/content/toastmasters/impromptu-speaking/answer-the-question.md"
+          },
+          {
+            "id": "use-point-reason-example",
+            "title": "Use Point Reason Example",
+            "contentPath": "assets/content/toastmasters/impromptu-speaking/use-point-reason-example.md"
+          },
+          {
+            "id": "tell-a-mini-story",
+            "title": "Tell a Mini Story",
+            "contentPath": "assets/content/toastmasters/impromptu-speaking/tell-a-mini-story.md"
+          },
+          {
+            "id": "compare-two-options",
+            "title": "Compare Two Options",
+            "contentPath": "assets/content/toastmasters/impromptu-speaking/compare-two-options.md"
+          },
+          {
+            "id": "use-past-present-future",
+            "title": "Use Past Present Future",
+            "contentPath": "assets/content/toastmasters/impromptu-speaking/use-past-present-future.md"
+          },
+          {
+            "id": "bridge-an-unfamiliar-prompt",
+            "title": "Bridge an Unfamiliar Prompt",
+            "contentPath": "assets/content/toastmasters/impromptu-speaking/bridge-an-unfamiliar-prompt.md"
+          },
+          {
+            "id": "handle-surprise",
+            "title": "Handle a Surprising Prompt",
+            "contentPath": "assets/content/toastmasters/impromptu-speaking/handle-surprise.md"
+          },
+          {
+            "id": "close-an-impromptu-answer",
+            "title": "Close an Impromptu Answer",
+            "contentPath": "assets/content/toastmasters/impromptu-speaking/close-an-impromptu-answer.md"
+          },
+          {
+            "id": "practice-with-constraints",
+            "title": "Practice With Constraints",
+            "contentPath": "assets/content/toastmasters/impromptu-speaking/practice-with-constraints.md"
+          },
+          {
+            "id": "listen-as-a-table-topics-speaker",
+            "title": "Listen as a Table Topics Speaker",
+            "contentPath": "assets/content/toastmasters/impromptu-speaking/listen-as-a-table-topics-speaker.md"
+          }
+        ]
+      },
+      {
+        "id": "meeting-leadership",
+        "title": "Meeting Leadership",
+        "description": "Run meeting roles, manage handoffs and timing, evaluate, and mentor with clarity.",
+        "lessons": [
+          {
+            "id": "understand-meeting-flow",
+            "title": "Understand Meeting Flow",
+            "contentPath": "assets/content/toastmasters/meeting-leadership/understand-meeting-flow.md"
+          },
+          {
+            "id": "prepare-as-meeting-host",
+            "title": "Prepare as Meeting Host",
+            "contentPath": "assets/content/toastmasters/meeting-leadership/prepare-as-meeting-host.md"
+          },
+          {
+            "id": "introduce-a-speaker",
+            "title": "Introduce a Speaker",
+            "contentPath": "assets/content/toastmasters/meeting-leadership/introduce-a-speaker.md"
+          },
+          {
+            "id": "manage-time-signals",
+            "title": "Manage Time Signals",
+            "contentPath": "assets/content/toastmasters/meeting-leadership/manage-time-signals.md"
+          },
+          {
+            "id": "lead-impromptu-round",
+            "title": "Lead an Impromptu Round",
+            "contentPath": "assets/content/toastmasters/meeting-leadership/lead-impromptu-round.md"
+          },
+          {
+            "id": "serve-as-evaluator",
+            "title": "Serve as Evaluator",
+            "contentPath": "assets/content/toastmasters/meeting-leadership/serve-as-evaluator.md"
+          },
+          {
+            "id": "observe-language",
+            "title": "Observe Language",
+            "contentPath": "assets/content/toastmasters/meeting-leadership/observe-language.md"
+          },
+          {
+            "id": "track-filler-words",
+            "title": "Track Filler Words",
+            "contentPath": "assets/content/toastmasters/meeting-leadership/track-filler-words.md"
+          },
+          {
+            "id": "give-a-general-evaluation",
+            "title": "Give a General Evaluation",
+            "contentPath": "assets/content/toastmasters/meeting-leadership/give-a-general-evaluation.md"
+          },
+          {
+            "id": "chair-a-short-discussion",
+            "title": "Chair a Short Discussion",
+            "contentPath": "assets/content/toastmasters/meeting-leadership/chair-a-short-discussion.md"
+          },
+          {
+            "id": "handle-agenda-changes",
+            "title": "Handle Agenda Changes",
+            "contentPath": "assets/content/toastmasters/meeting-leadership/handle-agenda-changes.md"
+          },
+          {
+            "id": "mentor-a-new-member",
+            "title": "Mentor a New Member",
+            "contentPath": "assets/content/toastmasters/meeting-leadership/mentor-a-new-member.md"
+          }
+        ]
+      },
+      {
+        "id": "advanced-speaking",
+        "title": "Advanced Speaking",
+        "description": "Persuade, handle questions, adapt to audiences, teach, moderate, and plan a speaking challenge.",
+        "lessons": [
+          {
+            "id": "persuade-with-a-claim",
+            "title": "Persuade With a Claim",
+            "contentPath": "assets/content/toastmasters/advanced-speaking/persuade-with-a-claim.md"
+          },
+          {
+            "id": "support-a-claim",
+            "title": "Support a Claim",
+            "contentPath": "assets/content/toastmasters/advanced-speaking/support-a-claim.md"
+          },
+          {
+            "id": "handle-questions",
+            "title": "Handle Audience Questions",
+            "contentPath": "assets/content/toastmasters/advanced-speaking/handle-questions.md"
+          },
+          {
+            "id": "adapt-to-different-audiences",
+            "title": "Adapt to Different Audiences",
+            "contentPath": "assets/content/toastmasters/advanced-speaking/adapt-to-different-audiences.md"
+          },
+          {
+            "id": "tell-stories-ethically",
+            "title": "Tell Stories Ethically",
+            "contentPath": "assets/content/toastmasters/advanced-speaking/tell-stories-ethically.md"
+          },
+          {
+            "id": "use-humor-with-care",
+            "title": "Use Humor With Care",
+            "contentPath": "assets/content/toastmasters/advanced-speaking/use-humor-with-care.md"
+          },
+          {
+            "id": "design-a-workshop",
+            "title": "Design a Mini Workshop",
+            "contentPath": "assets/content/toastmasters/advanced-speaking/design-a-workshop.md"
+          },
+          {
+            "id": "lead-a-panel",
+            "title": "Lead a Panel",
+            "contentPath": "assets/content/toastmasters/advanced-speaking/lead-a-panel.md"
+          },
+          {
+            "id": "speak-in-a-crisis",
+            "title": "Speak in a Difficult Moment",
+            "contentPath": "assets/content/toastmasters/advanced-speaking/speak-in-a-crisis.md"
+          },
+          {
+            "id": "build-a-speaking-portfolio",
+            "title": "Build a Speaking Portfolio",
+            "contentPath": "assets/content/toastmasters/advanced-speaking/build-a-speaking-portfolio.md"
+          },
+          {
+            "id": "plan-your-next-challenge",
+            "title": "Plan Your Next Challenge",
+            "contentPath": "assets/content/toastmasters/advanced-speaking/plan-your-next-challenge.md"
           }
         ]
       }
@@ -115,33 +1113,171 @@
     "title": "PC Building",
     "shortTitle": "PC Building",
     "categoryId": "technology-computing",
-    "description": "Plan, assemble, and validate a desktop PC while understanding compatibility, airflow, cable management, and first boot.",
+    "description": "Build a PC through short Beginner, Intermediate, and Advanced lessons, from planning and compatibility to assembly, validation, and recovery.",
     "eyebrow": "Hardware workshop",
     "image": "assets/courses/pc-building/cover.webp",
+    "icon": "assets/course-icons/pc-building.jpg",
     "visualType": "photo",
     "accent": "pink",
     "modules": [
       {
-        "id": "planning-the-build",
-        "title": "Planning the Build",
-        "description": "Translate requirements into a balanced and compatible parts list.",
+        "id": "beginner",
+        "title": "Beginner",
+        "description": "Define PC workloads and budget, read compatibility evidence, and prepare safe tools and a viable parts list.",
         "lessons": [
           {
             "id": "planning-a-balanced-build",
             "title": "Planning a Balanced Build",
             "contentPath": "assets/content/pc-building/planning-the-build/planning-a-balanced-build.md"
+          },
+          {
+            "id": "workload-first",
+            "title": "Workload Before Parts",
+            "contentPath": "assets/content/pc-building/beginner/workload-first.md"
+          },
+          {
+            "id": "budget-and-upgrade-horizon",
+            "title": "Budget and Upgrade Horizon",
+            "contentPath": "assets/content/pc-building/beginner/budget-and-upgrade-horizon.md"
+          },
+          {
+            "id": "parts-list-evidence",
+            "title": "Build a Verified Parts List",
+            "contentPath": "assets/content/pc-building/beginner/parts-list-evidence.md"
+          },
+          {
+            "id": "cpu-board-socket",
+            "title": "CPU and Motherboard Fit",
+            "contentPath": "assets/content/pc-building/beginner/cpu-board-socket.md"
+          },
+          {
+            "id": "memory-fit",
+            "title": "Choose a Compatible Memory Kit",
+            "contentPath": "assets/content/pc-building/beginner/memory-fit.md"
+          },
+          {
+            "id": "case-clearances",
+            "title": "Case Size and Clearance",
+            "contentPath": "assets/content/pc-building/beginner/case-clearances.md"
+          },
+          {
+            "id": "power-plan",
+            "title": "Power Supply Plan",
+            "contentPath": "assets/content/pc-building/beginner/power-plan.md"
+          },
+          {
+            "id": "tools-and-esd",
+            "title": "Tools, Workspace, and ESD",
+            "contentPath": "assets/content/pc-building/beginner/tools-and-esd.md"
+          },
+          {
+            "id": "beginner-build-checkpoint",
+            "title": "Beginner Parts Checkpoint",
+            "contentPath": "assets/content/pc-building/beginner/beginner-build-checkpoint.md"
           }
         ]
       },
       {
-        "id": "assembly-and-first-boot",
-        "title": "Assembly and First Boot",
-        "description": "Prepare the workspace, assemble methodically, and verify the system.",
+        "id": "intermediate",
+        "title": "Intermediate",
+        "description": "Install components safely, connect power and I/O, and reach a verified first boot.",
         "lessons": [
           {
             "id": "safe-assembly",
             "title": "Safe Assembly",
             "contentPath": "assets/content/pc-building/assembly-and-first-boot/safe-assembly.md"
+          },
+          {
+            "id": "board-preparation",
+            "title": "Prepare the Motherboard",
+            "contentPath": "assets/content/pc-building/intermediate/board-preparation.md"
+          },
+          {
+            "id": "install-cpu",
+            "title": "Install the CPU Carefully",
+            "contentPath": "assets/content/pc-building/intermediate/install-cpu.md"
+          },
+          {
+            "id": "install-memory",
+            "title": "Seat the Memory Kit",
+            "contentPath": "assets/content/pc-building/intermediate/install-memory.md"
+          },
+          {
+            "id": "m2-and-sata",
+            "title": "Install Storage Without Guessing",
+            "contentPath": "assets/content/pc-building/intermediate/m2-and-sata.md"
+          },
+          {
+            "id": "cooler-and-thermal-interface",
+            "title": "Mount the CPU Cooler",
+            "contentPath": "assets/content/pc-building/intermediate/cooler-and-thermal-interface.md"
+          },
+          {
+            "id": "case-power-and-front-panel",
+            "title": "Connect Case and Power Leads",
+            "contentPath": "assets/content/pc-building/intermediate/case-power-and-front-panel.md"
+          },
+          {
+            "id": "gpu-and-display",
+            "title": "Seat the GPU and Attach the Display",
+            "contentPath": "assets/content/pc-building/intermediate/gpu-and-display.md"
+          },
+          {
+            "id": "first-post",
+            "title": "First Power-On and POST",
+            "contentPath": "assets/content/pc-building/intermediate/first-post.md"
+          },
+          {
+            "id": "intermediate-assembly-checkpoint",
+            "title": "Assembly Checkpoint",
+            "contentPath": "assets/content/pc-building/intermediate/intermediate-assembly-checkpoint.md"
+          }
+        ]
+      },
+      {
+        "id": "advanced",
+        "title": "Advanced",
+        "description": "Install firmware, operating system, and drivers; validate stability, tune cooling, and isolate failures.",
+        "lessons": [
+          {
+            "id": "firmware-update-decision",
+            "title": "When to Update Firmware",
+            "contentPath": "assets/content/pc-building/advanced/firmware-update-decision.md"
+          },
+          {
+            "id": "os-install-plan",
+            "title": "Plan an Operating System Install",
+            "contentPath": "assets/content/pc-building/advanced/os-install-plan.md"
+          },
+          {
+            "id": "driver-order",
+            "title": "Install Drivers Deliberately",
+            "contentPath": "assets/content/pc-building/advanced/driver-order.md"
+          },
+          {
+            "id": "validation-baseline",
+            "title": "Create a Stability Baseline",
+            "contentPath": "assets/content/pc-building/advanced/validation-baseline.md"
+          },
+          {
+            "id": "thermal-airflow-tuning",
+            "title": "Observe Airflow and Noise",
+            "contentPath": "assets/content/pc-building/advanced/thermal-airflow-tuning.md"
+          },
+          {
+            "id": "backup-and-recovery",
+            "title": "Set Up Backup and Recovery",
+            "contentPath": "assets/content/pc-building/advanced/backup-and-recovery.md"
+          },
+          {
+            "id": "fault-isolation",
+            "title": "Troubleshoot One Variable at a Time",
+            "contentPath": "assets/content/pc-building/advanced/fault-isolation.md"
+          },
+          {
+            "id": "build-capstone",
+            "title": "PC Build Handover",
+            "contentPath": "assets/content/pc-building/advanced/build-capstone.md"
           }
         ]
       }
@@ -152,33 +1288,194 @@
     "title": "PC Components in Detail",
     "shortTitle": "PC Components",
     "categoryId": "technology-computing",
-    "description": "Understand what each major PC component does, how performance is measured, and where compatibility matters.",
+    "description": "Understand PC components and their history in Building Blocks, then explore advanced designs including ASIC miners, accelerators, and quantum computers.",
     "eyebrow": "Computer hardware",
     "image": "assets/courses/pc-components/cover.webp",
+    "icon": "assets/course-icons/pc-components.jpg",
     "visualType": "photo",
     "accent": "pink",
     "modules": [
       {
-        "id": "processing-and-memory",
-        "title": "Processing and Memory",
-        "description": "Explore CPUs, GPUs, RAM, and the relationships between them.",
+        "id": "building-blocks",
+        "title": "Building Blocks",
+        "description": "Trace how computing components evolved and understand the roles, interfaces, and constraints of each major PC part.",
         "lessons": [
+          {
+            "id": "computing-layers",
+            "title": "From Switches to a Computer",
+            "contentPath": "assets/content/pc-components/building-blocks/computing-layers.md"
+          },
+          {
+            "id": "transistors-and-logic",
+            "title": "Transistors, Gates and Integrated Circuits",
+            "contentPath": "assets/content/pc-components/building-blocks/transistors-and-logic.md"
+          },
+          {
+            "id": "cpu-evolution",
+            "title": "CPU: From Instructions to Cores",
+            "contentPath": "assets/content/pc-components/building-blocks/cpu-evolution.md"
+          },
+          {
+            "id": "cache-hierarchy",
+            "title": "CPU Cache: Keeping Data Close",
+            "contentPath": "assets/content/pc-components/building-blocks/cache-hierarchy.md"
+          },
+          {
+            "id": "dram-history",
+            "title": "DRAM: The History of Working Memory",
+            "contentPath": "assets/content/pc-components/building-blocks/dram-history.md"
+          },
+          {
+            "id": "ddr-dimms",
+            "title": "DDR Generations and DIMM Fit",
+            "contentPath": "assets/content/pc-components/building-blocks/ddr-dimms.md"
+          },
+          {
+            "id": "memory-channels",
+            "title": "Memory Channels and Bandwidth",
+            "contentPath": "assets/content/pc-components/building-blocks/memory-channels.md"
+          },
+          {
+            "id": "gpu-history",
+            "title": "GPU: From Display to Parallel Compute",
+            "contentPath": "assets/content/pc-components/building-blocks/gpu-history.md"
+          },
           {
             "id": "cpu-gpu-and-ram",
             "title": "CPU, GPU and RAM",
             "contentPath": "assets/content/pc-components/processing-and-memory/cpu-gpu-and-ram.md"
-          }
-        ]
-      },
-      {
-        "id": "storage-power-and-cooling",
-        "title": "Storage, Power and Cooling",
-        "description": "Understand storage devices, power supplies, and thermal management.",
-        "lessons": [
+          },
+          {
+            "id": "motherboard-and-chipset",
+            "title": "Motherboard, Chipset and Connectors",
+            "contentPath": "assets/content/pc-components/building-blocks/motherboard-and-chipset.md"
+          },
+          {
+            "id": "pcie-lanes",
+            "title": "PCI Express Lanes and Versions",
+            "contentPath": "assets/content/pc-components/building-blocks/pcie-lanes.md"
+          },
+          {
+            "id": "hdd-history",
+            "title": "Hard Drives: Moving Heads and Magnetic Bits",
+            "contentPath": "assets/content/pc-components/building-blocks/hdd-history.md"
+          },
+          {
+            "id": "flash-and-ssd",
+            "title": "Flash Memory and Solid-State Drives",
+            "contentPath": "assets/content/pc-components/building-blocks/flash-and-ssd.md"
+          },
+          {
+            "id": "nvme-sata",
+            "title": "NVMe, SATA and M.2 Are Different Things",
+            "contentPath": "assets/content/pc-components/building-blocks/nvme-sata.md"
+          },
           {
             "id": "storage-psu-and-thermals",
             "title": "Storage, PSU and Thermals",
             "contentPath": "assets/content/pc-components/storage-power-and-cooling/storage-psu-and-thermals.md"
+          },
+          {
+            "id": "psu-basics",
+            "title": "Power Supply: AC In, DC Out",
+            "contentPath": "assets/content/pc-components/building-blocks/psu-basics.md"
+          },
+          {
+            "id": "cooling-basics",
+            "title": "Heat, Coolers and Airflow",
+            "contentPath": "assets/content/pc-components/building-blocks/cooling-basics.md"
+          },
+          {
+            "id": "networking-nic",
+            "title": "Network Hardware and the NIC",
+            "contentPath": "assets/content/pc-components/building-blocks/networking-nic.md"
+          },
+          {
+            "id": "audio-usb-io",
+            "title": "Audio, USB and External I/O",
+            "contentPath": "assets/content/pc-components/building-blocks/audio-usb-io.md"
+          },
+          {
+            "id": "firmware-uefi",
+            "title": "Firmware, UEFI and the Boot Path",
+            "contentPath": "assets/content/pc-components/building-blocks/firmware-uefi.md"
+          },
+          {
+            "id": "blocks-checkpoint",
+            "title": "Building Blocks Checkpoint",
+            "contentPath": "assets/content/pc-components/building-blocks/blocks-checkpoint.md"
+          }
+        ]
+      },
+      {
+        "id": "advanced",
+        "title": "Advanced",
+        "description": "Compare specialized processors, reliability features, virtualization, clusters, and quantum computing against real workloads.",
+        "lessons": [
+          {
+            "id": "heterogeneous-compute",
+            "title": "Heterogeneous Compute: Match the Processor to the Job",
+            "contentPath": "assets/content/pc-components/advanced/heterogeneous-compute.md"
+          },
+          {
+            "id": "gpu-compute",
+            "title": "GPU Compute Beyond Games",
+            "contentPath": "assets/content/pc-components/advanced/gpu-compute.md"
+          },
+          {
+            "id": "asic-miners",
+            "title": "ASIC Miners and Proof of Work",
+            "contentPath": "assets/content/pc-components/advanced/asic-miners.md"
+          },
+          {
+            "id": "fpga-versus-asic",
+            "title": "FPGA, ASIC and the Flexibility Tradeoff",
+            "contentPath": "assets/content/pc-components/advanced/fpga-versus-asic.md"
+          },
+          {
+            "id": "ai-accelerators",
+            "title": "AI Accelerators and Matrix Work",
+            "contentPath": "assets/content/pc-components/advanced/ai-accelerators.md"
+          },
+          {
+            "id": "ecc-memory",
+            "title": "ECC Memory and Error Detection",
+            "contentPath": "assets/content/pc-components/advanced/ecc-memory.md"
+          },
+          {
+            "id": "ssd-endurance",
+            "title": "SSD Endurance, Wear and Data Protection",
+            "contentPath": "assets/content/pc-components/advanced/ssd-endurance.md"
+          },
+          {
+            "id": "virtualization-iommu",
+            "title": "Virtual Machines and I/O Isolation",
+            "contentPath": "assets/content/pc-components/advanced/virtualization-iommu.md"
+          },
+          {
+            "id": "clusters-and-hpc",
+            "title": "Clusters and the Cost of Communication",
+            "contentPath": "assets/content/pc-components/advanced/clusters-and-hpc.md"
+          },
+          {
+            "id": "network-offload",
+            "title": "Network Offload and SmartNICs",
+            "contentPath": "assets/content/pc-components/advanced/network-offload.md"
+          },
+          {
+            "id": "quantum-basics",
+            "title": "Quantum Bits and Gates",
+            "contentPath": "assets/content/pc-components/advanced/quantum-basics.md"
+          },
+          {
+            "id": "quantum-limits",
+            "title": "Noise, Error Correction and Quantum Limits",
+            "contentPath": "assets/content/pc-components/advanced/quantum-limits.md"
+          },
+          {
+            "id": "advanced-components-capstone",
+            "title": "Advanced Components Capstone",
+            "contentPath": "assets/content/pc-components/advanced/advanced-components-capstone.md"
           }
         ]
       }
@@ -189,33 +1486,116 @@
     "title": "Yamaha R15 V3 Maintenance",
     "shortTitle": "R15 V3 Maintenance",
     "categoryId": "automotive",
-    "description": "A practical maintenance guide for the 2020 BS6 Yamaha R15 V3, focused on inspection routines, consumables, and safe ownership.",
-    "eyebrow": "Motorcycle care · 2020 BS6",
+    "description": "Short lessons for the 2020 BS6 Yamaha R15 V3: safe owner checks, authorized workshop care, and service planning with the exact model booklet.",
+    "eyebrow": "Motorcycle care Â· 2020 BS6",
     "image": "assets/courses/r15-v3-maintenance/cover.webp",
+    "icon": "assets/course-icons/r15-v3-maintenance.jpg",
     "visualType": "photo",
     "accent": "blue",
     "modules": [
       {
         "id": "owner-checks",
-        "title": "Owner Checks",
-        "description": "Build a repeatable inspection routine before and after rides.",
+        "title": "Easy Self-Service",
+        "description": "Learn safe pre-ride checks and simple care.",
         "lessons": [
           {
             "id": "pre-ride-inspection",
             "title": "Pre-ride Inspection",
             "contentPath": "assets/content/r15-v3-maintenance/owner-checks/pre-ride-inspection.md"
+          },
+          {
+            "id": "cold-tyre-check",
+            "title": "Cold Tyre and Wheel Check",
+            "contentPath": "assets/content/r15-v3-maintenance/owner-checks/cold-tyre-check.md"
+          },
+          {
+            "id": "chain-visual-check",
+            "title": "Inspect the Final Drive Chain",
+            "contentPath": "assets/content/r15-v3-maintenance/owner-checks/chain-visual-check.md"
+          },
+          {
+            "id": "oil-coolant-levels",
+            "title": "Oil and Coolant: Safe Checks",
+            "contentPath": "assets/content/r15-v3-maintenance/owner-checks/oil-coolant-levels.md"
+          },
+          {
+            "id": "controls-and-lights",
+            "title": "Controls, Lights and Brakes",
+            "contentPath": "assets/content/r15-v3-maintenance/owner-checks/controls-and-lights.md"
+          },
+          {
+            "id": "washing-and-storage",
+            "title": "Washing and Short-Term Storage",
+            "contentPath": "assets/content/r15-v3-maintenance/owner-checks/washing-and-storage.md"
           }
         ]
       },
       {
         "id": "routine-maintenance",
-        "title": "Routine Maintenance",
-        "description": "Understand chain care, tyres, fluids, and service records.",
+        "title": "Yamaha Workshop Service",
+        "description": "Prepare for authorized service and understand specialist work.",
         "lessons": [
           {
             "id": "chain-tyres-and-fluids",
             "title": "Chain, Tyres and Fluids",
             "contentPath": "assets/content/r15-v3-maintenance/routine-maintenance/chain-tyres-and-fluids.md"
+          },
+          {
+            "id": "workshop-service-brief",
+            "title": "Prepare a Yamaha Service Brief",
+            "contentPath": "assets/content/r15-v3-maintenance/routine-maintenance/workshop-service-brief.md"
+          },
+          {
+            "id": "brake-system-service",
+            "title": "Brake Service Boundaries",
+            "contentPath": "assets/content/r15-v3-maintenance/routine-maintenance/brake-system-service.md"
+          },
+          {
+            "id": "chain-sprocket-service",
+            "title": "Chain and Sprocket Care",
+            "contentPath": "assets/content/r15-v3-maintenance/routine-maintenance/chain-sprocket-service.md"
+          },
+          {
+            "id": "cooling-air-intake",
+            "title": "Cooling and Air Intake",
+            "contentPath": "assets/content/r15-v3-maintenance/routine-maintenance/cooling-air-intake.md"
+          },
+          {
+            "id": "post-service-r15",
+            "title": "Check the Bike After Service",
+            "contentPath": "assets/content/r15-v3-maintenance/routine-maintenance/post-service-r15.md"
+          }
+        ]
+      },
+      {
+        "id": "service-intervals",
+        "title": "Periodic Maintenance",
+        "description": "Track distance, time, wear, and service history.",
+        "lessons": [
+          {
+            "id": "r15-service-booklet",
+            "title": "Read the Exact Service Booklet",
+            "contentPath": "assets/content/r15-v3-maintenance/service-intervals/r15-service-booklet.md"
+          },
+          {
+            "id": "r15-distance-time",
+            "title": "Distance or Time: Which Comes First?",
+            "contentPath": "assets/content/r15-v3-maintenance/service-intervals/r15-distance-time.md"
+          },
+          {
+            "id": "r15-regular-log",
+            "title": "Keep a Service and Wear Log",
+            "contentPath": "assets/content/r15-v3-maintenance/service-intervals/r15-regular-log.md"
+          },
+          {
+            "id": "r15-severe-use",
+            "title": "Adjust for Severe Use",
+            "contentPath": "assets/content/r15-v3-maintenance/service-intervals/r15-severe-use.md"
+          },
+          {
+            "id": "r15-annual-review",
+            "title": "Annual Ownership Review",
+            "contentPath": "assets/content/r15-v3-maintenance/service-intervals/r15-annual-review.md"
           }
         ]
       }
@@ -226,33 +1606,116 @@
     "title": "TVS Jupiter 110 Maintenance",
     "shortTitle": "Jupiter 110 Maintenance",
     "categoryId": "automotive",
-    "description": "Learn practical inspection and upkeep for the 2026 TVS Jupiter 110 Drum Alloy, with model-specific checks verified against its owner documentation.",
-    "eyebrow": "Scooter care · 2026",
+    "description": "Short lessons for the 2026 TVS Jupiter 110 Drum Alloy: easy owner checks, authorized TVS workshop care, and official service milestones.",
+    "eyebrow": "Scooter care Â· 2026",
     "image": "assets/courses/tvs-jupiter-maintenance/cover.webp",
+    "icon": "assets/course-icons/tvs-jupiter-maintenance.jpg",
     "visualType": "photo",
     "accent": "silver",
     "modules": [
       {
         "id": "daily-inspection",
-        "title": "Daily Inspection",
-        "description": "Check the basic systems that affect safe, reliable everyday riding.",
+        "title": "Easy Self-Service",
+        "description": "Build a safe daily inspection and care routine.",
         "lessons": [
           {
             "id": "daily-safety-checks",
             "title": "Daily Safety Checks",
             "contentPath": "assets/content/tvs-jupiter-maintenance/daily-inspection/daily-safety-checks.md"
+          },
+          {
+            "id": "jupiter-cold-tyres",
+            "title": "Cold Tyres and Wheels",
+            "contentPath": "assets/content/tvs-jupiter-maintenance/daily-inspection/jupiter-cold-tyres.md"
+          },
+          {
+            "id": "jupiter-brake-check",
+            "title": "Drum Brake Feel",
+            "contentPath": "assets/content/tvs-jupiter-maintenance/daily-inspection/jupiter-brake-check.md"
+          },
+          {
+            "id": "jupiter-lights-controls",
+            "title": "Lights, Horn and Controls",
+            "contentPath": "assets/content/tvs-jupiter-maintenance/daily-inspection/jupiter-lights-controls.md"
+          },
+          {
+            "id": "jupiter-leaks-storage",
+            "title": "Leaks and Storage Area",
+            "contentPath": "assets/content/tvs-jupiter-maintenance/daily-inspection/jupiter-leaks-storage.md"
+          },
+          {
+            "id": "jupiter-wash-care",
+            "title": "Cleaning and Parking",
+            "contentPath": "assets/content/tvs-jupiter-maintenance/daily-inspection/jupiter-wash-care.md"
           }
         ]
       },
       {
         "id": "service-basics",
-        "title": "Service Basics",
-        "description": "Understand scheduled service items and how to maintain a useful record.",
+        "title": "TVS Workshop Service",
+        "description": "Plan authorized service and review completed work.",
         "lessons": [
           {
             "id": "service-schedule-and-records",
             "title": "Service Schedule and Records",
             "contentPath": "assets/content/tvs-jupiter-maintenance/service-basics/service-schedule-and-records.md"
+          },
+          {
+            "id": "jupiter-workshop-brief",
+            "title": "Prepare a TVS Service Visit",
+            "contentPath": "assets/content/tvs-jupiter-maintenance/service-basics/jupiter-workshop-brief.md"
+          },
+          {
+            "id": "jupiter-engine-oil",
+            "title": "Engine Oil and Drivetrain Service",
+            "contentPath": "assets/content/tvs-jupiter-maintenance/service-basics/jupiter-engine-oil.md"
+          },
+          {
+            "id": "jupiter-brake-tyre-service",
+            "title": "Brake and Tyre Workshop Checks",
+            "contentPath": "assets/content/tvs-jupiter-maintenance/service-basics/jupiter-brake-tyre-service.md"
+          },
+          {
+            "id": "jupiter-air-filter-battery",
+            "title": "Air Filter and Battery",
+            "contentPath": "assets/content/tvs-jupiter-maintenance/service-basics/jupiter-air-filter-battery.md"
+          },
+          {
+            "id": "jupiter-post-service",
+            "title": "Check the Scooter After Service",
+            "contentPath": "assets/content/tvs-jupiter-maintenance/service-basics/jupiter-post-service.md"
+          }
+        ]
+      },
+      {
+        "id": "service-intervals",
+        "title": "Periodic Maintenance",
+        "description": "Follow the official distance and time windows.",
+        "lessons": [
+          {
+            "id": "jupiter-first-service",
+            "title": "First Scheduled Service",
+            "contentPath": "assets/content/tvs-jupiter-maintenance/service-intervals/jupiter-first-service.md"
+          },
+          {
+            "id": "jupiter-second-third",
+            "title": "Second and Third Services",
+            "contentPath": "assets/content/tvs-jupiter-maintenance/service-intervals/jupiter-second-third.md"
+          },
+          {
+            "id": "jupiter-paid-services",
+            "title": "Later Paid Services",
+            "contentPath": "assets/content/tvs-jupiter-maintenance/service-intervals/jupiter-paid-services.md"
+          },
+          {
+            "id": "jupiter-severe-use",
+            "title": "Dust, Rain and Heavy Use",
+            "contentPath": "assets/content/tvs-jupiter-maintenance/service-intervals/jupiter-severe-use.md"
+          },
+          {
+            "id": "jupiter-service-log",
+            "title": "A Simple Service Log",
+            "contentPath": "assets/content/tvs-jupiter-maintenance/service-intervals/jupiter-service-log.md"
           }
         ]
       }
@@ -263,33 +1726,121 @@
     "title": "Hyundai Creta SX(O) Maintenance",
     "shortTitle": "Creta Maintenance",
     "categoryId": "automotive",
-    "description": "A practical care guide for the 2020 Hyundai Creta SX(O) diesel automatic, covering routine checks, service planning, and ownership records.",
-    "eyebrow": "Car care · 2020 diesel automatic",
+    "description": "Short lessons for the 2020 Hyundai Creta SX(O) diesel automatic: owner checks, authorized workshop service, and model-specific intervals.",
+    "eyebrow": "Car care Â· 2020 diesel automatic",
     "image": "assets/courses/creta-maintenance/cover.webp",
+    "icon": "assets/course-icons/creta-maintenance.jpg",
     "visualType": "photo",
     "accent": "silver",
     "modules": [
       {
         "id": "daily-vehicle-checks",
-        "title": "Daily Vehicle Checks",
-        "description": "Build a simple routine for tyres, lights, fluids, and warning indicators.",
+        "title": "Easy Self-Service",
+        "description": "Inspect the car safely before driving.",
         "lessons": [
           {
             "id": "before-the-drive",
             "title": "Before the Drive",
             "contentPath": "assets/content/creta-maintenance/daily-vehicle-checks/before-the-drive.md"
+          },
+          {
+            "id": "creta-cold-tyres",
+            "title": "Tyres, Pressure and Spare",
+            "contentPath": "assets/content/creta-maintenance/daily-vehicle-checks/creta-cold-tyres.md"
+          },
+          {
+            "id": "creta-lights-visibility",
+            "title": "Lights and Visibility",
+            "contentPath": "assets/content/creta-maintenance/daily-vehicle-checks/creta-lights-visibility.md"
+          },
+          {
+            "id": "creta-fluid-checks",
+            "title": "Owner-Checkable Fluids",
+            "contentPath": "assets/content/creta-maintenance/daily-vehicle-checks/creta-fluid-checks.md"
+          },
+          {
+            "id": "creta-dashboard-warnings",
+            "title": "Understand Warning Lights",
+            "contentPath": "assets/content/creta-maintenance/daily-vehicle-checks/creta-dashboard-warnings.md"
+          },
+          {
+            "id": "creta-cleaning-storage",
+            "title": "Cleaning and Longer Parking",
+            "contentPath": "assets/content/creta-maintenance/daily-vehicle-checks/creta-cleaning-storage.md"
           }
         ]
       },
       {
         "id": "planned-maintenance",
-        "title": "Planned Maintenance",
-        "description": "Understand service intervals, records, and when to use a qualified workshop.",
+        "title": "Hyundai Workshop Service",
+        "description": "Plan and review authorized workshop work.",
         "lessons": [
           {
             "id": "service-planning",
             "title": "Service Planning",
             "contentPath": "assets/content/creta-maintenance/planned-maintenance/service-planning.md"
+          },
+          {
+            "id": "creta-workshop-brief",
+            "title": "Prepare an Authorized Service Visit",
+            "contentPath": "assets/content/creta-maintenance/planned-maintenance/creta-workshop-brief.md"
+          },
+          {
+            "id": "creta-diesel-fuel-system",
+            "title": "Diesel Fuel System Boundaries",
+            "contentPath": "assets/content/creta-maintenance/planned-maintenance/creta-diesel-fuel-system.md"
+          },
+          {
+            "id": "creta-brakes-steering",
+            "title": "Brake, Steering and Suspension Checks",
+            "contentPath": "assets/content/creta-maintenance/planned-maintenance/creta-brakes-steering.md"
+          },
+          {
+            "id": "creta-cooling-battery",
+            "title": "Cooling and Electrical Health",
+            "contentPath": "assets/content/creta-maintenance/planned-maintenance/creta-cooling-battery.md"
+          },
+          {
+            "id": "creta-automatic-care",
+            "title": "Automatic Transmission Care",
+            "contentPath": "assets/content/creta-maintenance/planned-maintenance/creta-automatic-care.md"
+          },
+          {
+            "id": "creta-post-service",
+            "title": "Review the Completed Job",
+            "contentPath": "assets/content/creta-maintenance/planned-maintenance/creta-post-service.md"
+          }
+        ]
+      },
+      {
+        "id": "service-intervals",
+        "title": "Periodic Maintenance",
+        "description": "Track the diesel automatic service schedule.",
+        "lessons": [
+          {
+            "id": "creta-initial-check",
+            "title": "Initial Inspection",
+            "contentPath": "assets/content/creta-maintenance/service-intervals/creta-initial-check.md"
+          },
+          {
+            "id": "creta-diesel-oil",
+            "title": "Diesel Oil and Filter Interval",
+            "contentPath": "assets/content/creta-maintenance/service-intervals/creta-diesel-oil.md"
+          },
+          {
+            "id": "creta-brake-fluid",
+            "title": "Brake Fluid and Coolant Milestones",
+            "contentPath": "assets/content/creta-maintenance/service-intervals/creta-brake-fluid.md"
+          },
+          {
+            "id": "creta-transmission-interval",
+            "title": "Automatic Transmission Schedule",
+            "contentPath": "assets/content/creta-maintenance/service-intervals/creta-transmission-interval.md"
+          },
+          {
+            "id": "creta-severe-use",
+            "title": "Severe Use and Service Planning",
+            "contentPath": "assets/content/creta-maintenance/service-intervals/creta-severe-use.md"
           }
         ]
       }
@@ -300,33 +1851,2781 @@
     "title": "Gym Workouts",
     "shortTitle": "Gym Workouts",
     "categoryId": "health-fitness",
-    "description": "Build a sustainable training foundation with movement patterns, training structure, recovery, and progression.",
+    "description": "Build safe gym skills in short lessons on muscle groups, warm-ups, exercise form, targeted workouts, load progression, and advanced training methods.",
     "eyebrow": "Strength & conditioning",
     "image": "assets/courses/gym-workouts/cover.webp",
+    "icon": "assets/course-icons/gym-workouts.jpg",
     "visualType": "photo",
     "accent": "rose",
     "modules": [
       {
         "id": "training-foundations",
         "title": "Training Foundations",
-        "description": "Understand how to structure a session and build consistent habits.",
+        "description": "Learn muscle groups, warmups, safe starting effort, recovery, and steady progression.",
         "lessons": [
           {
             "id": "building-a-training-session",
             "title": "Building a Training Session",
             "contentPath": "assets/content/gym-workouts/training-foundations/building-a-training-session.md"
+          },
+          {
+            "id": "muscle-groups-map",
+            "title": "Map the Major Muscle Groups",
+            "contentPath": "assets/content/gym-workouts/training-foundations/muscle-groups-map.md"
+          },
+          {
+            "id": "warmup-ramp",
+            "title": "Warm Up Gradually",
+            "contentPath": "assets/content/gym-workouts/training-foundations/warmup-ramp.md"
+          },
+          {
+            "id": "movement-specific-warmups",
+            "title": "Rehearse the First Exercise",
+            "contentPath": "assets/content/gym-workouts/training-foundations/movement-specific-warmups.md"
+          },
+          {
+            "id": "choose-starting-load",
+            "title": "Choose a Starting Load",
+            "contentPath": "assets/content/gym-workouts/training-foundations/choose-starting-load.md"
+          },
+          {
+            "id": "effort-and-repetitions",
+            "title": "Judge Effort Without Guessing",
+            "contentPath": "assets/content/gym-workouts/training-foundations/effort-and-repetitions.md"
+          },
+          {
+            "id": "training-log",
+            "title": "Keep a Useful Training Log",
+            "contentPath": "assets/content/gym-workouts/training-foundations/training-log.md"
+          },
+          {
+            "id": "progress-one-variable",
+            "title": "Progress One Variable at a Time",
+            "contentPath": "assets/content/gym-workouts/training-foundations/progress-one-variable.md"
+          },
+          {
+            "id": "recovery-basics",
+            "title": "Recovery Is Part of Training",
+            "contentPath": "assets/content/gym-workouts/training-foundations/recovery-basics.md"
+          },
+          {
+            "id": "cooldown-and-notes",
+            "title": "Finish and Review a Session",
+            "contentPath": "assets/content/gym-workouts/training-foundations/cooldown-and-notes.md"
+          },
+          {
+            "id": "stop-signs",
+            "title": "Know When to Stop",
+            "contentPath": "assets/content/gym-workouts/training-foundations/stop-signs.md"
           }
         ]
       },
       {
         "id": "movement-patterns",
         "title": "Movement Patterns",
-        "description": "Learn the major movement patterns and how to practise them safely.",
+        "description": "Practise squats, hinges, pushes, pulls, single-leg balance, bracing, and setup.",
         "lessons": [
           {
             "id": "squat-hinge-push-pull",
             "title": "Squat, Hinge, Push and Pull",
             "contentPath": "assets/content/gym-workouts/movement-patterns/squat-hinge-push-pull.md"
+          },
+          {
+            "id": "squat-balance",
+            "title": "Squat Balance and Depth",
+            "contentPath": "assets/content/gym-workouts/movement-patterns/squat-balance.md"
+          },
+          {
+            "id": "hinge-control",
+            "title": "The Hip Hinge",
+            "contentPath": "assets/content/gym-workouts/movement-patterns/hinge-control.md"
+          },
+          {
+            "id": "horizontal-push",
+            "title": "Horizontal Pushing",
+            "contentPath": "assets/content/gym-workouts/movement-patterns/horizontal-push.md"
+          },
+          {
+            "id": "horizontal-pull",
+            "title": "Horizontal Pulling",
+            "contentPath": "assets/content/gym-workouts/movement-patterns/horizontal-pull.md"
+          },
+          {
+            "id": "vertical-push",
+            "title": "Overhead Pressing",
+            "contentPath": "assets/content/gym-workouts/movement-patterns/vertical-push.md"
+          },
+          {
+            "id": "vertical-pull",
+            "title": "Vertical Pulling",
+            "contentPath": "assets/content/gym-workouts/movement-patterns/vertical-pull.md"
+          },
+          {
+            "id": "single-leg-balance",
+            "title": "Single-Leg Work",
+            "contentPath": "assets/content/gym-workouts/movement-patterns/single-leg-balance.md"
+          },
+          {
+            "id": "trunk-bracing",
+            "title": "Trunk Stability",
+            "contentPath": "assets/content/gym-workouts/movement-patterns/trunk-bracing.md"
+          },
+          {
+            "id": "range-of-motion",
+            "title": "Choose a Comfortable Range",
+            "contentPath": "assets/content/gym-workouts/movement-patterns/range-of-motion.md"
+          },
+          {
+            "id": "exercise-setup",
+            "title": "Set Up Before Loading",
+            "contentPath": "assets/content/gym-workouts/movement-patterns/exercise-setup.md"
+          }
+        ]
+      },
+      {
+        "id": "targeted-workouts",
+        "title": "Targeted Workouts",
+        "description": "Train chest, biceps, back, triceps, shoulders, abs, quads, glutes, hamstrings, and calves with controlled form.",
+        "lessons": [
+          {
+            "id": "chest-map",
+            "title": "Chest Muscles in a Workout",
+            "contentPath": "assets/content/gym-workouts/targeted-workouts/chest-map.md"
+          },
+          {
+            "id": "chest-press",
+            "title": "Dumbbell Chest Press",
+            "contentPath": "assets/content/gym-workouts/targeted-workouts/chest-press.md"
+          },
+          {
+            "id": "chest-fly",
+            "title": "Chest Fly as an Accessory",
+            "contentPath": "assets/content/gym-workouts/targeted-workouts/chest-fly.md"
+          },
+          {
+            "id": "biceps-map",
+            "title": "What Biceps Training Does",
+            "contentPath": "assets/content/gym-workouts/targeted-workouts/biceps-map.md"
+          },
+          {
+            "id": "biceps-curl",
+            "title": "Controlled Dumbbell Curl",
+            "contentPath": "assets/content/gym-workouts/targeted-workouts/biceps-curl.md"
+          },
+          {
+            "id": "back-map",
+            "title": "Back Muscles and Pulling",
+            "contentPath": "assets/content/gym-workouts/targeted-workouts/back-map.md"
+          },
+          {
+            "id": "back-row",
+            "title": "Supported Row",
+            "contentPath": "assets/content/gym-workouts/targeted-workouts/back-row.md"
+          },
+          {
+            "id": "back-pulldown",
+            "title": "Pulldown Setup and Form",
+            "contentPath": "assets/content/gym-workouts/targeted-workouts/back-pulldown.md"
+          },
+          {
+            "id": "triceps-map",
+            "title": "Triceps and Pressing",
+            "contentPath": "assets/content/gym-workouts/targeted-workouts/triceps-map.md"
+          },
+          {
+            "id": "triceps-pushdown",
+            "title": "Cable Triceps Pushdown",
+            "contentPath": "assets/content/gym-workouts/targeted-workouts/triceps-pushdown.md"
+          },
+          {
+            "id": "shoulders-map",
+            "title": "Shoulder Training Directions",
+            "contentPath": "assets/content/gym-workouts/targeted-workouts/shoulders-map.md"
+          },
+          {
+            "id": "shoulder-raise",
+            "title": "Lateral Raise",
+            "contentPath": "assets/content/gym-workouts/targeted-workouts/shoulder-raise.md"
+          },
+          {
+            "id": "abs-map",
+            "title": "Abdominals and Trunk Control",
+            "contentPath": "assets/content/gym-workouts/targeted-workouts/abs-map.md"
+          },
+          {
+            "id": "dead-bug",
+            "title": "Dead Bug Basics",
+            "contentPath": "assets/content/gym-workouts/targeted-workouts/dead-bug.md"
+          },
+          {
+            "id": "quadriceps",
+            "title": "Quads: Squats and Steps",
+            "contentPath": "assets/content/gym-workouts/targeted-workouts/quadriceps.md"
+          },
+          {
+            "id": "glutes",
+            "title": "Glutes: Bridge and Hinge",
+            "contentPath": "assets/content/gym-workouts/targeted-workouts/glutes.md"
+          },
+          {
+            "id": "hamstrings",
+            "title": "Hamstrings: Hinge and Curl",
+            "contentPath": "assets/content/gym-workouts/targeted-workouts/hamstrings.md"
+          },
+          {
+            "id": "calves",
+            "title": "Calves: Controlled Raises",
+            "contentPath": "assets/content/gym-workouts/targeted-workouts/calves.md"
+          }
+        ]
+      },
+      {
+        "id": "advanced-methods",
+        "title": "Advanced Methods",
+        "description": "Use circuits, supersets, drop sets, and volume decisions only when basic technique and recovery are reliable.",
+        "lessons": [
+          {
+            "id": "advanced-methods-optional",
+            "title": "Advanced Methods Are Optional",
+            "contentPath": "assets/content/gym-workouts/advanced-methods/advanced-methods-optional.md"
+          },
+          {
+            "id": "circuit-basics",
+            "title": "Circuit Training Basics",
+            "contentPath": "assets/content/gym-workouts/advanced-methods/circuit-basics.md"
+          },
+          {
+            "id": "circuit-pacing",
+            "title": "Pace a Circuit",
+            "contentPath": "assets/content/gym-workouts/advanced-methods/circuit-pacing.md"
+          },
+          {
+            "id": "superset-basics",
+            "title": "Supersets",
+            "contentPath": "assets/content/gym-workouts/advanced-methods/superset-basics.md"
+          },
+          {
+            "id": "superset-interference",
+            "title": "Manage Superset Fatigue",
+            "contentPath": "assets/content/gym-workouts/advanced-methods/superset-interference.md"
+          },
+          {
+            "id": "drop-set-basics",
+            "title": "Drop Sets",
+            "contentPath": "assets/content/gym-workouts/advanced-methods/drop-set-basics.md"
+          },
+          {
+            "id": "tempo-control",
+            "title": "Control the Lowering Phase",
+            "contentPath": "assets/content/gym-workouts/advanced-methods/tempo-control.md"
+          },
+          {
+            "id": "strength-vs-growth",
+            "title": "Strength and Muscle Growth",
+            "contentPath": "assets/content/gym-workouts/advanced-methods/strength-vs-growth.md"
+          },
+          {
+            "id": "weekly-volume",
+            "title": "Count Weekly Work",
+            "contentPath": "assets/content/gym-workouts/advanced-methods/weekly-volume.md"
+          },
+          {
+            "id": "plateau-review",
+            "title": "Review a Plateau",
+            "contentPath": "assets/content/gym-workouts/advanced-methods/plateau-review.md"
+          },
+          {
+            "id": "deload-decisions",
+            "title": "When to Reduce Training Stress",
+            "contentPath": "assets/content/gym-workouts/advanced-methods/deload-decisions.md"
+          },
+          {
+            "id": "advanced-checkpoint",
+            "title": "Advanced Methods Checkpoint",
+            "contentPath": "assets/content/gym-workouts/advanced-methods/advanced-checkpoint.md"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "java",
+    "title": "Java",
+    "shortTitle": "Java",
+    "categoryId": "technology-computing",
+    "description": "Learn Java from core syntax and object design through collections, concurrency, testing, and production practices in short lessons.",
+    "eyebrow": "Programming language",
+    "image": "assets/courses/java/cover.svg",
+    "icon": "assets/course-icons/java.jpg",
+    "visualType": "abstract",
+    "accent": "blue",
+    "modules": [
+      {
+        "id": "beginner",
+        "title": "Beginner",
+        "description": "Write small Java programs and understand types, control flow, methods, and objects.",
+        "lessons": [
+          {
+            "id": "jdk-jvm-first-run",
+            "title": "JDK, JVM and Your First Run",
+            "contentPath": "assets/content/java/beginner/jdk-jvm-first-run.md"
+          },
+          {
+            "id": "program-structure",
+            "title": "Read a Java Program",
+            "contentPath": "assets/content/java/beginner/program-structure.md"
+          },
+          {
+            "id": "types-variables",
+            "title": "Types and Variables",
+            "contentPath": "assets/content/java/beginner/types-variables.md"
+          },
+          {
+            "id": "expressions-operators",
+            "title": "Expressions and Operators",
+            "contentPath": "assets/content/java/beginner/expressions-operators.md"
+          },
+          {
+            "id": "strings-text",
+            "title": "Strings and Text",
+            "contentPath": "assets/content/java/beginner/strings-text.md"
+          },
+          {
+            "id": "conditions-switch",
+            "title": "Conditions and Switch",
+            "contentPath": "assets/content/java/beginner/conditions-switch.md"
+          },
+          {
+            "id": "loops",
+            "title": "Loops and Termination",
+            "contentPath": "assets/content/java/beginner/loops.md"
+          },
+          {
+            "id": "methods-parameters",
+            "title": "Methods and Parameters",
+            "contentPath": "assets/content/java/beginner/methods-parameters.md"
+          },
+          {
+            "id": "arrays",
+            "title": "Arrays",
+            "contentPath": "assets/content/java/beginner/arrays.md"
+          },
+          {
+            "id": "classes-objects",
+            "title": "Classes and Objects",
+            "contentPath": "assets/content/java/beginner/classes-objects.md"
+          },
+          {
+            "id": "constructors-encapsulation",
+            "title": "Constructors and Encapsulation",
+            "contentPath": "assets/content/java/beginner/constructors-encapsulation.md"
+          },
+          {
+            "id": "exceptions",
+            "title": "Exceptions and Recovery",
+            "contentPath": "assets/content/java/beginner/exceptions.md"
+          },
+          {
+            "id": "packages-imports",
+            "title": "Packages and Imports",
+            "contentPath": "assets/content/java/beginner/packages-imports.md"
+          },
+          {
+            "id": "beginner-checkpoint",
+            "title": "Beginner Checkpoint",
+            "contentPath": "assets/content/java/beginner/beginner-checkpoint.md"
+          }
+        ]
+      },
+      {
+        "id": "intermediate",
+        "title": "Intermediate",
+        "description": "Use contracts, collections, functional operations, I/O, and tests to build maintainable applications.",
+        "lessons": [
+          {
+            "id": "interfaces-composition",
+            "title": "Interfaces and Composition",
+            "contentPath": "assets/content/java/intermediate/interfaces-composition.md"
+          },
+          {
+            "id": "inheritance",
+            "title": "Inheritance with Restraint",
+            "contentPath": "assets/content/java/intermediate/inheritance.md"
+          },
+          {
+            "id": "records-enums",
+            "title": "Records and Enums",
+            "contentPath": "assets/content/java/intermediate/records-enums.md"
+          },
+          {
+            "id": "lists-sets-maps",
+            "title": "Lists, Sets and Maps",
+            "contentPath": "assets/content/java/intermediate/lists-sets-maps.md"
+          },
+          {
+            "id": "generics",
+            "title": "Generics and Type Safety",
+            "contentPath": "assets/content/java/intermediate/generics.md"
+          },
+          {
+            "id": "equality-hashcode",
+            "title": "Equality and Hash Codes",
+            "contentPath": "assets/content/java/intermediate/equality-hashcode.md"
+          },
+          {
+            "id": "lambdas",
+            "title": "Lambdas and Method References",
+            "contentPath": "assets/content/java/intermediate/lambdas.md"
+          },
+          {
+            "id": "streams",
+            "title": "Streams as Pipelines",
+            "contentPath": "assets/content/java/intermediate/streams.md"
+          },
+          {
+            "id": "optional",
+            "title": "Optional and Missing Values",
+            "contentPath": "assets/content/java/intermediate/optional.md"
+          },
+          {
+            "id": "files-paths",
+            "title": "Files and Paths",
+            "contentPath": "assets/content/java/intermediate/files-paths.md"
+          },
+          {
+            "id": "date-time",
+            "title": "Dates, Time Zones and Durations",
+            "contentPath": "assets/content/java/intermediate/date-time.md"
+          },
+          {
+            "id": "tests-debugging",
+            "title": "Tests and Debugging",
+            "contentPath": "assets/content/java/intermediate/tests-debugging.md"
+          },
+          {
+            "id": "intermediate-checkpoint",
+            "title": "Intermediate Checkpoint",
+            "contentPath": "assets/content/java/intermediate/intermediate-checkpoint.md"
+          }
+        ]
+      },
+      {
+        "id": "advanced",
+        "title": "Advanced",
+        "description": "Reason about concurrency, runtime behavior, APIs, security, and system boundaries.",
+        "lessons": [
+          {
+            "id": "threads-safety",
+            "title": "Threads and Shared State",
+            "contentPath": "assets/content/java/advanced/threads-safety.md"
+          },
+          {
+            "id": "executors-virtual",
+            "title": "Executors and Virtual Threads",
+            "contentPath": "assets/content/java/advanced/executors-virtual.md"
+          },
+          {
+            "id": "completable-future",
+            "title": "Asynchronous Composition",
+            "contentPath": "assets/content/java/advanced/completable-future.md"
+          },
+          {
+            "id": "memory-gc",
+            "title": "Memory and Garbage Collection",
+            "contentPath": "assets/content/java/advanced/memory-gc.md"
+          },
+          {
+            "id": "jfr-profiling",
+            "title": "Profile Before Optimising",
+            "contentPath": "assets/content/java/advanced/jfr-profiling.md"
+          },
+          {
+            "id": "modules-encapsulation",
+            "title": "Modules and API Boundaries",
+            "contentPath": "assets/content/java/advanced/modules-encapsulation.md"
+          },
+          {
+            "id": "reflection-annotations",
+            "title": "Reflection and Annotations",
+            "contentPath": "assets/content/java/advanced/reflection-annotations.md"
+          },
+          {
+            "id": "http-client",
+            "title": "HTTP Client Boundaries",
+            "contentPath": "assets/content/java/advanced/http-client.md"
+          },
+          {
+            "id": "jdbc-transactions",
+            "title": "JDBC and Transactions",
+            "contentPath": "assets/content/java/advanced/jdbc-transactions.md"
+          },
+          {
+            "id": "serialization",
+            "title": "Serialization and Data Contracts",
+            "contentPath": "assets/content/java/advanced/serialization.md"
+          },
+          {
+            "id": "security",
+            "title": "Secure Java Boundaries",
+            "contentPath": "assets/content/java/advanced/security.md"
+          },
+          {
+            "id": "api-design",
+            "title": "Stable Public APIs",
+            "contentPath": "assets/content/java/advanced/api-design.md"
+          },
+          {
+            "id": "advanced-capstone",
+            "title": "Advanced Java Capstone",
+            "contentPath": "assets/content/java/advanced/advanced-capstone.md"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "spring-java-frameworks",
+    "title": "Spring, Spring Boot and Java Frameworks",
+    "shortTitle": "Java Frameworks",
+    "categoryId": "technology-computing",
+    "description": "Understand Spring Framework, Spring Boot, data, security, testing, and neighboring Java frameworks through practical five-minute lessons.",
+    "eyebrow": "Java application frameworks",
+    "image": "assets/courses/spring-java-frameworks/cover.svg",
+    "icon": "assets/course-icons/spring-java-frameworks.jpg",
+    "visualType": "abstract",
+    "accent": "coral",
+    "modules": [
+      {
+        "id": "beginner",
+        "title": "Beginner",
+        "description": "Create a small Spring Boot service and understand beans, configuration, HTTP, data, and tests.",
+        "lessons": [
+          {
+            "id": "framework-map",
+            "title": "Map the Java Framework Landscape",
+            "contentPath": "assets/content/spring-java-frameworks/beginner/framework-map.md"
+          },
+          {
+            "id": "dependency-injection",
+            "title": "Dependency Injection and Beans",
+            "contentPath": "assets/content/spring-java-frameworks/beginner/dependency-injection.md"
+          },
+          {
+            "id": "boot-project",
+            "title": "Start a Spring Boot Project",
+            "contentPath": "assets/content/spring-java-frameworks/beginner/boot-project.md"
+          },
+          {
+            "id": "project-layout",
+            "title": "Application Structure",
+            "contentPath": "assets/content/spring-java-frameworks/beginner/project-layout.md"
+          },
+          {
+            "id": "auto-configuration",
+            "title": "What Auto-Configuration Does",
+            "contentPath": "assets/content/spring-java-frameworks/beginner/auto-configuration.md"
+          },
+          {
+            "id": "configuration-profiles",
+            "title": "Configuration and Profiles",
+            "contentPath": "assets/content/spring-java-frameworks/beginner/configuration-profiles.md"
+          },
+          {
+            "id": "rest-controller",
+            "title": "Your First REST Controller",
+            "contentPath": "assets/content/spring-java-frameworks/beginner/rest-controller.md"
+          },
+          {
+            "id": "request-validation",
+            "title": "Validate Incoming Data",
+            "contentPath": "assets/content/spring-java-frameworks/beginner/request-validation.md"
+          },
+          {
+            "id": "error-responses",
+            "title": "Consistent Error Responses",
+            "contentPath": "assets/content/spring-java-frameworks/beginner/error-responses.md"
+          },
+          {
+            "id": "service-boundary",
+            "title": "Keep Business Rules in Services",
+            "contentPath": "assets/content/spring-java-frameworks/beginner/service-boundary.md"
+          },
+          {
+            "id": "spring-data",
+            "title": "Repositories and Spring Data",
+            "contentPath": "assets/content/spring-java-frameworks/beginner/spring-data.md"
+          },
+          {
+            "id": "jpa-entities",
+            "title": "JPA Entity Basics",
+            "contentPath": "assets/content/spring-java-frameworks/beginner/jpa-entities.md"
+          },
+          {
+            "id": "first-tests",
+            "title": "Test the First Endpoint",
+            "contentPath": "assets/content/spring-java-frameworks/beginner/first-tests.md"
+          },
+          {
+            "id": "beginner-checkpoint",
+            "title": "Beginner Framework Checkpoint",
+            "contentPath": "assets/content/spring-java-frameworks/beginner/beginner-checkpoint.md"
+          }
+        ]
+      },
+      {
+        "id": "intermediate",
+        "title": "Intermediate",
+        "description": "Design data and security boundaries, integrate services, and test realistic behavior.",
+        "lessons": [
+          {
+            "id": "transactions",
+            "title": "Transaction Boundaries",
+            "contentPath": "assets/content/spring-java-frameworks/intermediate/transactions.md"
+          },
+          {
+            "id": "schema-migrations",
+            "title": "Database Schema Migrations",
+            "contentPath": "assets/content/spring-java-frameworks/intermediate/schema-migrations.md"
+          },
+          {
+            "id": "pagination",
+            "title": "Pagination and Query Cost",
+            "contentPath": "assets/content/spring-java-frameworks/intermediate/pagination.md"
+          },
+          {
+            "id": "dto-mapping",
+            "title": "DTOs and API Contracts",
+            "contentPath": "assets/content/spring-java-frameworks/intermediate/dto-mapping.md"
+          },
+          {
+            "id": "security-filter-chain",
+            "title": "Spring Security Request Flow",
+            "contentPath": "assets/content/spring-java-frameworks/intermediate/security-filter-chain.md"
+          },
+          {
+            "id": "authentication-authorization",
+            "title": "Authentication and Authorization",
+            "contentPath": "assets/content/spring-java-frameworks/intermediate/authentication-authorization.md"
+          },
+          {
+            "id": "tokens-oauth",
+            "title": "Tokens and OAuth 2.0",
+            "contentPath": "assets/content/spring-java-frameworks/intermediate/tokens-oauth.md"
+          },
+          {
+            "id": "integration-testing",
+            "title": "Integration Tests With Real Boundaries",
+            "contentPath": "assets/content/spring-java-frameworks/intermediate/integration-testing.md"
+          },
+          {
+            "id": "test-slices",
+            "title": "Focused Test Slices",
+            "contentPath": "assets/content/spring-java-frameworks/intermediate/test-slices.md"
+          },
+          {
+            "id": "caching",
+            "title": "Caching Without Stale Truth",
+            "contentPath": "assets/content/spring-java-frameworks/intermediate/caching.md"
+          },
+          {
+            "id": "scheduling-events",
+            "title": "Scheduling and Application Events",
+            "contentPath": "assets/content/spring-java-frameworks/intermediate/scheduling-events.md"
+          },
+          {
+            "id": "http-clients",
+            "title": "Calling Another Service",
+            "contentPath": "assets/content/spring-java-frameworks/intermediate/http-clients.md"
+          },
+          {
+            "id": "messaging-boundaries",
+            "title": "Messaging and Idempotency",
+            "contentPath": "assets/content/spring-java-frameworks/intermediate/messaging-boundaries.md"
+          },
+          {
+            "id": "observability",
+            "title": "Logs, Metrics and Health",
+            "contentPath": "assets/content/spring-java-frameworks/intermediate/observability.md"
+          },
+          {
+            "id": "intermediate-checkpoint",
+            "title": "Intermediate Framework Checkpoint",
+            "contentPath": "assets/content/spring-java-frameworks/intermediate/intermediate-checkpoint.md"
+          }
+        ]
+      },
+      {
+        "id": "advanced",
+        "title": "Advanced",
+        "description": "Compare frameworks and design resilient, observable, deployable Java services.",
+        "lessons": [
+          {
+            "id": "modular-monolith",
+            "title": "Modular Monolith Before Microservices",
+            "contentPath": "assets/content/spring-java-frameworks/advanced/modular-monolith.md"
+          },
+          {
+            "id": "spring-cloud",
+            "title": "Spring Cloud in Context",
+            "contentPath": "assets/content/spring-java-frameworks/advanced/spring-cloud.md"
+          },
+          {
+            "id": "resilience",
+            "title": "Timeouts, Retries and Circuit Breakers",
+            "contentPath": "assets/content/spring-java-frameworks/advanced/resilience.md"
+          },
+          {
+            "id": "distributed-consistency",
+            "title": "Distributed Data Consistency",
+            "contentPath": "assets/content/spring-java-frameworks/advanced/distributed-consistency.md"
+          },
+          {
+            "id": "security-depth",
+            "title": "Defense in Depth",
+            "contentPath": "assets/content/spring-java-frameworks/advanced/security-depth.md"
+          },
+          {
+            "id": "performance",
+            "title": "Performance From Measurements",
+            "contentPath": "assets/content/spring-java-frameworks/advanced/performance.md"
+          },
+          {
+            "id": "tracing",
+            "title": "Trace Across Boundaries",
+            "contentPath": "assets/content/spring-java-frameworks/advanced/tracing.md"
+          },
+          {
+            "id": "container-deploy",
+            "title": "Package and Deploy a Service",
+            "contentPath": "assets/content/spring-java-frameworks/advanced/container-deploy.md"
+          },
+          {
+            "id": "aot-native",
+            "title": "AOT and Native Images",
+            "contentPath": "assets/content/spring-java-frameworks/advanced/aot-native.md"
+          },
+          {
+            "id": "webflux",
+            "title": "Reactive WebFlux Tradeoffs",
+            "contentPath": "assets/content/spring-java-frameworks/advanced/webflux.md"
+          },
+          {
+            "id": "spring-batch",
+            "title": "Spring Batch Jobs",
+            "contentPath": "assets/content/spring-java-frameworks/advanced/spring-batch.md"
+          },
+          {
+            "id": "quarkus-micronaut",
+            "title": "Quarkus and Micronaut",
+            "contentPath": "assets/content/spring-java-frameworks/advanced/quarkus-micronaut.md"
+          },
+          {
+            "id": "jakarta-hibernate",
+            "title": "Jakarta EE and Hibernate",
+            "contentPath": "assets/content/spring-java-frameworks/advanced/jakarta-hibernate.md"
+          },
+          {
+            "id": "quarkus-injection",
+            "title": "Quarkus Injection and Extensions",
+            "contentPath": "assets/content/spring-java-frameworks/advanced/quarkus-injection.md"
+          },
+          {
+            "id": "quarkus-development",
+            "title": "Quarkus Development and Packaging",
+            "contentPath": "assets/content/spring-java-frameworks/advanced/quarkus-development.md"
+          },
+          {
+            "id": "micronaut-injection",
+            "title": "Micronaut Compile-Time Injection",
+            "contentPath": "assets/content/spring-java-frameworks/advanced/micronaut-injection.md"
+          },
+          {
+            "id": "micronaut-http-testing",
+            "title": "Micronaut HTTP and Tests",
+            "contentPath": "assets/content/spring-java-frameworks/advanced/micronaut-http-testing.md"
+          },
+          {
+            "id": "jakarta-specifications",
+            "title": "Jakarta EE Specifications and Runtimes",
+            "contentPath": "assets/content/spring-java-frameworks/advanced/jakarta-specifications.md"
+          },
+          {
+            "id": "hibernate-persistence-context",
+            "title": "Hibernate Persistence Context",
+            "contentPath": "assets/content/spring-java-frameworks/advanced/hibernate-persistence-context.md"
+          },
+          {
+            "id": "vertx-event-loop",
+            "title": "Vert.x and Event Loops",
+            "contentPath": "assets/content/spring-java-frameworks/advanced/vertx-event-loop.md"
+          },
+          {
+            "id": "framework-choice",
+            "title": "Choose a Framework With Evidence",
+            "contentPath": "assets/content/spring-java-frameworks/advanced/framework-choice.md"
+          },
+          {
+            "id": "advanced-framework-capstone",
+            "title": "Advanced Framework Capstone",
+            "contentPath": "assets/content/spring-java-frameworks/advanced/advanced-framework-capstone.md"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "java-build-tools",
+    "title": "Gradle, Maven and Ant",
+    "shortTitle": "Java Build Tools",
+    "categoryId": "technology-computing",
+    "description": "Understand Java builds from Maven, Gradle, and Ant basics to dependency control, CI, caching, publishing, and safe upgrades.",
+    "eyebrow": "Build engineering",
+    "image": "assets/courses/java-build-tools/cover.svg",
+    "icon": "assets/course-icons/java-build-tools.jpg",
+    "visualType": "abstract",
+    "accent": "silver",
+    "modules": [
+      {
+        "id": "beginner",
+        "title": "Beginner",
+        "description": "Understand build files, dependencies, wrappers, tasks, targets, and the three tools.",
+        "lessons": [
+          {
+            "id": "what-a-build-does",
+            "title": "What a Java Build Does",
+            "contentPath": "assets/content/java-build-tools/beginner/what-a-build-does.md"
+          },
+          {
+            "id": "jdk-toolchain",
+            "title": "JDK Versus Build Tool",
+            "contentPath": "assets/content/java-build-tools/beginner/jdk-toolchain.md"
+          },
+          {
+            "id": "maven-pom",
+            "title": "Read a Maven POM",
+            "contentPath": "assets/content/java-build-tools/beginner/maven-pom.md"
+          },
+          {
+            "id": "maven-lifecycle",
+            "title": "Maven Lifecycle Phases",
+            "contentPath": "assets/content/java-build-tools/beginner/maven-lifecycle.md"
+          },
+          {
+            "id": "maven-dependencies",
+            "title": "Maven Dependencies and Scopes",
+            "contentPath": "assets/content/java-build-tools/beginner/maven-dependencies.md"
+          },
+          {
+            "id": "gradle-files",
+            "title": "Gradle Build Anatomy",
+            "contentPath": "assets/content/java-build-tools/beginner/gradle-files.md"
+          },
+          {
+            "id": "gradle-task-graph",
+            "title": "Gradle Tasks and Dependencies",
+            "contentPath": "assets/content/java-build-tools/beginner/gradle-task-graph.md"
+          },
+          {
+            "id": "gradle-dependencies",
+            "title": "Gradle Dependency Configurations",
+            "contentPath": "assets/content/java-build-tools/beginner/gradle-dependencies.md"
+          },
+          {
+            "id": "wrappers",
+            "title": "Use Project Wrappers",
+            "contentPath": "assets/content/java-build-tools/beginner/wrappers.md"
+          },
+          {
+            "id": "ant-buildfile",
+            "title": "Ant Targets and Tasks",
+            "contentPath": "assets/content/java-build-tools/beginner/ant-buildfile.md"
+          },
+          {
+            "id": "tool-comparison",
+            "title": "Choose Maven, Gradle or Ant",
+            "contentPath": "assets/content/java-build-tools/beginner/tool-comparison.md"
+          },
+          {
+            "id": "beginner-build-checkpoint",
+            "title": "Beginner Build Checkpoint",
+            "contentPath": "assets/content/java-build-tools/beginner/beginner-build-checkpoint.md"
+          }
+        ]
+      },
+      {
+        "id": "intermediate",
+        "title": "Intermediate",
+        "description": "Control plugins, multi-module builds, dependencies, tests, resources, and CI.",
+        "lessons": [
+          {
+            "id": "maven-plugins",
+            "title": "Maven Plugins and Goals",
+            "contentPath": "assets/content/java-build-tools/intermediate/maven-plugins.md"
+          },
+          {
+            "id": "parents-boms",
+            "title": "Parents and BOMs",
+            "contentPath": "assets/content/java-build-tools/intermediate/parents-boms.md"
+          },
+          {
+            "id": "maven-reactor",
+            "title": "Maven Reactor Modules",
+            "contentPath": "assets/content/java-build-tools/intermediate/maven-reactor.md"
+          },
+          {
+            "id": "maven-profiles",
+            "title": "Maven Profiles",
+            "contentPath": "assets/content/java-build-tools/intermediate/maven-profiles.md"
+          },
+          {
+            "id": "gradle-plugins",
+            "title": "Gradle Plugins and Conventions",
+            "contentPath": "assets/content/java-build-tools/intermediate/gradle-plugins.md"
+          },
+          {
+            "id": "version-catalogs",
+            "title": "Gradle Version Catalogs",
+            "contentPath": "assets/content/java-build-tools/intermediate/version-catalogs.md"
+          },
+          {
+            "id": "gradle-multiproject",
+            "title": "Gradle Multi-Project Builds",
+            "contentPath": "assets/content/java-build-tools/intermediate/gradle-multiproject.md"
+          },
+          {
+            "id": "tests-quality-gates",
+            "title": "Tests and Quality Gates",
+            "contentPath": "assets/content/java-build-tools/intermediate/tests-quality-gates.md"
+          },
+          {
+            "id": "resources-processors",
+            "title": "Resources and Annotation Processing",
+            "contentPath": "assets/content/java-build-tools/intermediate/resources-processors.md"
+          },
+          {
+            "id": "ant-classpath",
+            "title": "Ant Classpaths and Dependency Help",
+            "contentPath": "assets/content/java-build-tools/intermediate/ant-classpath.md"
+          },
+          {
+            "id": "ci-builds",
+            "title": "Builds in Continuous Integration",
+            "contentPath": "assets/content/java-build-tools/intermediate/ci-builds.md"
+          },
+          {
+            "id": "diagnose-dependencies",
+            "title": "Diagnose Dependency Conflicts",
+            "contentPath": "assets/content/java-build-tools/intermediate/diagnose-dependencies.md"
+          },
+          {
+            "id": "intermediate-build-checkpoint",
+            "title": "Intermediate Build Checkpoint",
+            "contentPath": "assets/content/java-build-tools/intermediate/intermediate-build-checkpoint.md"
+          }
+        ]
+      },
+      {
+        "id": "advanced",
+        "title": "Advanced",
+        "description": "Make builds reproducible, secure, fast, publishable, and maintainable.",
+        "lessons": [
+          {
+            "id": "incremental-cache",
+            "title": "Incremental Work and Build Cache",
+            "contentPath": "assets/content/java-build-tools/advanced/incremental-cache.md"
+          },
+          {
+            "id": "configuration-cache",
+            "title": "Gradle Configuration Cache",
+            "contentPath": "assets/content/java-build-tools/advanced/configuration-cache.md"
+          },
+          {
+            "id": "custom-tasks",
+            "title": "Design a Correct Custom Task",
+            "contentPath": "assets/content/java-build-tools/advanced/custom-tasks.md"
+          },
+          {
+            "id": "maven-enforcer",
+            "title": "Enforce Build Policies",
+            "contentPath": "assets/content/java-build-tools/advanced/maven-enforcer.md"
+          },
+          {
+            "id": "dependency-locking",
+            "title": "Lock Resolved Dependencies",
+            "contentPath": "assets/content/java-build-tools/advanced/dependency-locking.md"
+          },
+          {
+            "id": "sbom-provenance",
+            "title": "Supply Chain and Provenance",
+            "contentPath": "assets/content/java-build-tools/advanced/sbom-provenance.md"
+          },
+          {
+            "id": "publishing",
+            "title": "Publish Artifacts Safely",
+            "contentPath": "assets/content/java-build-tools/advanced/publishing.md"
+          },
+          {
+            "id": "release-versioning",
+            "title": "Versioning and Release Flow",
+            "contentPath": "assets/content/java-build-tools/advanced/release-versioning.md"
+          },
+          {
+            "id": "toolchains",
+            "title": "Java Toolchains Across Machines",
+            "contentPath": "assets/content/java-build-tools/advanced/toolchains.md"
+          },
+          {
+            "id": "ant-legacy-migration",
+            "title": "Modernise an Ant Build Carefully",
+            "contentPath": "assets/content/java-build-tools/advanced/ant-legacy-migration.md"
+          },
+          {
+            "id": "build-performance",
+            "title": "Profile Build Performance",
+            "contentPath": "assets/content/java-build-tools/advanced/build-performance.md"
+          },
+          {
+            "id": "build-security",
+            "title": "Treat Build Logic as Executable Code",
+            "contentPath": "assets/content/java-build-tools/advanced/build-security.md"
+          },
+          {
+            "id": "advanced-build-capstone",
+            "title": "Advanced Build Capstone",
+            "contentPath": "assets/content/java-build-tools/advanced/advanced-build-capstone.md"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "stock-market-india",
+    "title": "Stock Market in India",
+    "shortTitle": "Stock Market",
+    "categoryId": "finance-investing",
+    "description": "Learn how Indian shares and exchanges work, then assess investing, trading, costs, tax, and risk in focused five-minute lessons.",
+    "eyebrow": "India investing and trading",
+    "image": "assets/courses/stock-market-india/cover.svg",
+    "icon": "assets/course-icons/stock-market-india.jpg",
+    "visualType": "abstract",
+    "accent": "blue",
+    "modules": [
+      {
+        "id": "beginner",
+        "title": "Beginner",
+        "description": "Understand shares, exchanges, accounts, orders, risk and a first investing plan.",
+        "lessons": [
+          {
+            "id": "what-a-share-owns",
+            "title": "What a Share Really Owns",
+            "contentPath": "assets/content/stock-market-india/beginner/what-a-share-owns.md"
+          },
+          {
+            "id": "primary-secondary-markets",
+            "title": "Primary and Secondary Markets",
+            "contentPath": "assets/content/stock-market-india/beginner/primary-secondary-markets.md"
+          },
+          {
+            "id": "broker-demat-bank",
+            "title": "Broker, Demat and Bank Accounts",
+            "contentPath": "assets/content/stock-market-india/beginner/broker-demat-bank.md"
+          },
+          {
+            "id": "orders-and-spreads",
+            "title": "Orders, Bid-Ask and Liquidity",
+            "contentPath": "assets/content/stock-market-india/beginner/orders-and-spreads.md"
+          },
+          {
+            "id": "returns-and-costs",
+            "title": "Measure Return After Costs",
+            "contentPath": "assets/content/stock-market-india/beginner/returns-and-costs.md"
+          },
+          {
+            "id": "goals-horizon-risk",
+            "title": "Goal, Horizon and Risk Capacity",
+            "contentPath": "assets/content/stock-market-india/beginner/goals-horizon-risk.md"
+          },
+          {
+            "id": "diversification-basics",
+            "title": "Diversification Before Stock Picking",
+            "contentPath": "assets/content/stock-market-india/beginner/diversification-basics.md"
+          },
+          {
+            "id": "first-investment-checklist",
+            "title": "A First Investment Checklist",
+            "contentPath": "assets/content/stock-market-india/beginner/first-investment-checklist.md"
+          }
+        ]
+      },
+      {
+        "id": "intermediate",
+        "title": "Intermediate",
+        "description": "Read disclosures and charts, compare investing with trading, and plan positions.",
+        "lessons": [
+          {
+            "id": "financial-statements",
+            "title": "Read Three Financial Statements",
+            "contentPath": "assets/content/stock-market-india/intermediate/financial-statements.md"
+          },
+          {
+            "id": "valuation-and-price",
+            "title": "Good Business, Sensible Price",
+            "contentPath": "assets/content/stock-market-india/intermediate/valuation-and-price.md"
+          },
+          {
+            "id": "dividends-and-corporate-actions",
+            "title": "Dividends and Corporate Actions",
+            "contentPath": "assets/content/stock-market-india/intermediate/dividends-and-corporate-actions.md"
+          },
+          {
+            "id": "intraday-vs-swing",
+            "title": "Intraday and Swing Trading",
+            "contentPath": "assets/content/stock-market-india/intermediate/intraday-vs-swing.md"
+          },
+          {
+            "id": "candlesticks",
+            "title": "Read a Candlestick Without Prediction",
+            "contentPath": "assets/content/stock-market-india/intermediate/candlesticks.md"
+          },
+          {
+            "id": "trend-support-resistance",
+            "title": "Trends and Price Zones",
+            "contentPath": "assets/content/stock-market-india/intermediate/trend-support-resistance.md"
+          },
+          {
+            "id": "indicators-with-limits",
+            "title": "Indicators Are Calculations, Not Signals",
+            "contentPath": "assets/content/stock-market-india/intermediate/indicators-with-limits.md"
+          },
+          {
+            "id": "position-sizing",
+            "title": "Size a Position From Possible Loss",
+            "contentPath": "assets/content/stock-market-india/intermediate/position-sizing.md"
+          },
+          {
+            "id": "trading-journal",
+            "title": "Keep a Trading Journal",
+            "contentPath": "assets/content/stock-market-india/intermediate/trading-journal.md"
+          }
+        ]
+      },
+      {
+        "id": "advanced",
+        "title": "Advanced",
+        "description": "Assess derivatives, tax and transaction costs, portfolio behavior and fraud risk.",
+        "lessons": [
+          {
+            "id": "futures-options-basics",
+            "title": "Futures and Options Basics",
+            "contentPath": "assets/content/stock-market-india/advanced/futures-options-basics.md"
+          },
+          {
+            "id": "options-risk-asymmetry",
+            "title": "Options Risk Is Uneven",
+            "contentPath": "assets/content/stock-market-india/advanced/options-risk-asymmetry.md"
+          },
+          {
+            "id": "hedging-versus-speculation",
+            "title": "Hedging Versus Speculation",
+            "contentPath": "assets/content/stock-market-india/advanced/hedging-versus-speculation.md"
+          },
+          {
+            "id": "stt-and-fees",
+            "title": "STT and the Full Transaction Bill",
+            "contentPath": "assets/content/stock-market-india/advanced/stt-and-fees.md"
+          },
+          {
+            "id": "equity-tax-categories",
+            "title": "India: Classify Gains Before Tax",
+            "contentPath": "assets/content/stock-market-india/advanced/equity-tax-categories.md"
+          },
+          {
+            "id": "derivatives-tax-records",
+            "title": "Keep Derivatives Tax Records",
+            "contentPath": "assets/content/stock-market-india/advanced/derivatives-tax-records.md"
+          },
+          {
+            "id": "portfolio-rebalance",
+            "title": "Rebalance With a Policy",
+            "contentPath": "assets/content/stock-market-india/advanced/portfolio-rebalance.md"
+          },
+          {
+            "id": "backtesting-traps",
+            "title": "Backtesting Traps",
+            "contentPath": "assets/content/stock-market-india/advanced/backtesting-traps.md"
+          },
+          {
+            "id": "fraud-and-exit-plan",
+            "title": "Fraud Checks and an Exit Plan",
+            "contentPath": "assets/content/stock-market-india/advanced/fraud-and-exit-plan.md"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mutual-funds-india",
+    "title": "Mutual Funds in India",
+    "shortTitle": "Mutual Funds",
+    "categoryId": "finance-investing",
+    "description": "Choose and manage Indian mutual funds with clear lessons on goals, SIPs, fund types, costs, risk, and withdrawals.",
+    "eyebrow": "Goal-based investing",
+    "image": "assets/courses/mutual-funds-india/cover.svg",
+    "icon": "assets/course-icons/mutual-funds-india.jpg",
+    "visualType": "abstract",
+    "accent": "coral",
+    "modules": [
+      {
+        "id": "beginner",
+        "title": "Beginner",
+        "description": "Understand units, fund categories, risk and how to begin with a goal.",
+        "lessons": [
+          {
+            "id": "funds-pool-money",
+            "title": "How a Mutual Fund Works",
+            "contentPath": "assets/content/mutual-funds-india/beginner/funds-pool-money.md"
+          },
+          {
+            "id": "nav-and-units",
+            "title": "NAV and Units",
+            "contentPath": "assets/content/mutual-funds-india/beginner/nav-and-units.md"
+          },
+          {
+            "id": "equity-debt-hybrid",
+            "title": "Equity, Debt and Hybrid Funds",
+            "contentPath": "assets/content/mutual-funds-india/beginner/equity-debt-hybrid.md"
+          },
+          {
+            "id": "sip-not-guarantee",
+            "title": "SIP Is a Schedule, Not a Guarantee",
+            "contentPath": "assets/content/mutual-funds-india/beginner/sip-not-guarantee.md"
+          },
+          {
+            "id": "riskometer-and-horizon",
+            "title": "Read the Riskometer",
+            "contentPath": "assets/content/mutual-funds-india/beginner/riskometer-and-horizon.md"
+          },
+          {
+            "id": "open-accounts-safely",
+            "title": "Invest Through Verified Channels",
+            "contentPath": "assets/content/mutual-funds-india/beginner/open-accounts-safely.md"
+          },
+          {
+            "id": "first-fund-checklist",
+            "title": "Your First Fund Checklist",
+            "contentPath": "assets/content/mutual-funds-india/beginner/first-fund-checklist.md"
+          }
+        ]
+      },
+      {
+        "id": "intermediate",
+        "title": "Intermediate",
+        "description": "Compare funds and plans, understand costs, and manage contributions and withdrawals.",
+        "lessons": [
+          {
+            "id": "direct-regular",
+            "title": "Direct Versus Regular Plans",
+            "contentPath": "assets/content/mutual-funds-india/intermediate/direct-regular.md"
+          },
+          {
+            "id": "expense-ratio-compounding",
+            "title": "Expense Ratio and Compounding",
+            "contentPath": "assets/content/mutual-funds-india/intermediate/expense-ratio-compounding.md"
+          },
+          {
+            "id": "index-vs-active",
+            "title": "Index and Active Funds",
+            "contentPath": "assets/content/mutual-funds-india/intermediate/index-vs-active.md"
+          },
+          {
+            "id": "fund-factsheet",
+            "title": "Read a Fund Factsheet",
+            "contentPath": "assets/content/mutual-funds-india/intermediate/fund-factsheet.md"
+          },
+          {
+            "id": "exit-load-and-liquidity",
+            "title": "Exit Load and Liquidity",
+            "contentPath": "assets/content/mutual-funds-india/intermediate/exit-load-and-liquidity.md"
+          },
+          {
+            "id": "growth-idcw",
+            "title": "Growth Versus IDCW",
+            "contentPath": "assets/content/mutual-funds-india/intermediate/growth-idcw.md"
+          },
+          {
+            "id": "sip-stepup-review",
+            "title": "Step-Up SIPs and Review",
+            "contentPath": "assets/content/mutual-funds-india/intermediate/sip-stepup-review.md"
+          }
+        ]
+      },
+      {
+        "id": "advanced",
+        "title": "Advanced",
+        "description": "Build a portfolio, inspect risk and tax treatment, and avoid return-chasing traps.",
+        "lessons": [
+          {
+            "id": "asset-allocation",
+            "title": "Set an Asset Allocation",
+            "contentPath": "assets/content/mutual-funds-india/advanced/asset-allocation.md"
+          },
+          {
+            "id": "overlap-and-concentration",
+            "title": "Check Portfolio Overlap",
+            "contentPath": "assets/content/mutual-funds-india/advanced/overlap-and-concentration.md"
+          },
+          {
+            "id": "debt-fund-risks",
+            "title": "Debt Fund Risks",
+            "contentPath": "assets/content/mutual-funds-india/advanced/debt-fund-risks.md"
+          },
+          {
+            "id": "tracking-error",
+            "title": "Tracking Error and Index Choice",
+            "contentPath": "assets/content/mutual-funds-india/advanced/tracking-error.md"
+          },
+          {
+            "id": "withdrawal-plan",
+            "title": "Design a Withdrawal Plan",
+            "contentPath": "assets/content/mutual-funds-india/advanced/withdrawal-plan.md"
+          },
+          {
+            "id": "mf-tax-records",
+            "title": "Track Tax by Fund Type and Date",
+            "contentPath": "assets/content/mutual-funds-india/advanced/mf-tax-records.md"
+          },
+          {
+            "id": "performance-chasing",
+            "title": "Avoid Performance Chasing",
+            "contentPath": "assets/content/mutual-funds-india/advanced/performance-chasing.md"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bonds-reits-debt-india",
+    "title": "Bonds, REITs and Debt",
+    "shortTitle": "Bonds & REITs",
+    "categoryId": "finance-investing",
+    "description": "Understand government and corporate bonds, debt funds, REITs and InvITs, with attention to yield, liquidity, cash flow, and risk.",
+    "eyebrow": "Income and fixed interest",
+    "image": "assets/courses/bonds-reits-debt-india/cover.svg",
+    "icon": "assets/course-icons/bonds-reits-debt-india.jpg",
+    "visualType": "abstract",
+    "accent": "silver",
+    "modules": [
+      {
+        "id": "beginner",
+        "title": "Beginner",
+        "description": "Learn why issuers borrow, how coupons and units work, and which risks remain.",
+        "lessons": [
+          {
+            "id": "debt-vs-equity",
+            "title": "Debt Is a Loan, Equity Is Ownership",
+            "contentPath": "assets/content/bonds-reits-debt-india/beginner/debt-vs-equity.md"
+          },
+          {
+            "id": "coupon-face-maturity",
+            "title": "Coupon, Face Value and Maturity",
+            "contentPath": "assets/content/bonds-reits-debt-india/beginner/coupon-face-maturity.md"
+          },
+          {
+            "id": "government-securities",
+            "title": "Government Securities and Treasury Bills",
+            "contentPath": "assets/content/bonds-reits-debt-india/beginner/government-securities.md"
+          },
+          {
+            "id": "corporate-bonds",
+            "title": "Corporate Bonds and Debentures",
+            "contentPath": "assets/content/bonds-reits-debt-india/beginner/corporate-bonds.md"
+          },
+          {
+            "id": "what-is-reit",
+            "title": "What a REIT Owns",
+            "contentPath": "assets/content/bonds-reits-debt-india/beginner/what-is-reit.md"
+          },
+          {
+            "id": "what-is-invit",
+            "title": "InvITs and Infrastructure Cash Flows",
+            "contentPath": "assets/content/bonds-reits-debt-india/beginner/what-is-invit.md"
+          }
+        ]
+      },
+      {
+        "id": "intermediate",
+        "title": "Intermediate",
+        "description": "Compare yield, rate sensitivity, issuer strength and listed trust disclosures.",
+        "lessons": [
+          {
+            "id": "price-yield-link",
+            "title": "Why Bond Price and Yield Move Oppositely",
+            "contentPath": "assets/content/bonds-reits-debt-india/intermediate/price-yield-link.md"
+          },
+          {
+            "id": "yield-to-maturity",
+            "title": "Yield to Maturity Is an Estimate",
+            "contentPath": "assets/content/bonds-reits-debt-india/intermediate/yield-to-maturity.md"
+          },
+          {
+            "id": "credit-ratings",
+            "title": "Use Credit Ratings Carefully",
+            "contentPath": "assets/content/bonds-reits-debt-india/intermediate/credit-ratings.md"
+          },
+          {
+            "id": "duration-and-liquidity",
+            "title": "Duration, Liquidity and Exit",
+            "contentPath": "assets/content/bonds-reits-debt-india/intermediate/duration-and-liquidity.md"
+          },
+          {
+            "id": "reits-distributions",
+            "title": "Read REIT Distributions Correctly",
+            "contentPath": "assets/content/bonds-reits-debt-india/intermediate/reits-distributions.md"
+          },
+          {
+            "id": "listed-trust-metrics",
+            "title": "REIT and InvIT Operating Metrics",
+            "contentPath": "assets/content/bonds-reits-debt-india/intermediate/listed-trust-metrics.md"
+          }
+        ]
+      },
+      {
+        "id": "advanced",
+        "title": "Advanced",
+        "description": "Design a fixed-income sleeve, stress-test cash flows, and account for tax and structure.",
+        "lessons": [
+          {
+            "id": "bond-ladder",
+            "title": "Build a Maturity Ladder",
+            "contentPath": "assets/content/bonds-reits-debt-india/advanced/bond-ladder.md"
+          },
+          {
+            "id": "call-and-reinvestment",
+            "title": "Call and Reinvestment Risk",
+            "contentPath": "assets/content/bonds-reits-debt-india/advanced/call-and-reinvestment.md"
+          },
+          {
+            "id": "secured-subordinated",
+            "title": "Security and Seniority",
+            "contentPath": "assets/content/bonds-reits-debt-india/advanced/secured-subordinated.md"
+          },
+          {
+            "id": "debt-funds-vs-direct",
+            "title": "Direct Bonds Versus Debt Funds",
+            "contentPath": "assets/content/bonds-reits-debt-india/advanced/debt-funds-vs-direct.md"
+          },
+          {
+            "id": "fixed-income-tax",
+            "title": "India: Tax by Instrument and Cash Flow",
+            "contentPath": "assets/content/bonds-reits-debt-india/advanced/fixed-income-tax.md"
+          },
+          {
+            "id": "stress-test-income",
+            "title": "Stress-Test an Income Portfolio",
+            "contentPath": "assets/content/bonds-reits-debt-india/advanced/stress-test-income.md"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "loans-for-life-india",
+    "title": "Loans for Life Decisions",
+    "shortTitle": "Loans",
+    "categoryId": "finance-investing",
+    "description": "Use loans purposefully with bite-sized lessons on affordability, APR, EMIs, loan types, refinancing, and avoiding debt traps.",
+    "eyebrow": "Responsible borrowing",
+    "image": "assets/courses/loans-for-life-india/cover.svg",
+    "icon": "assets/course-icons/loans-for-life-india.jpg",
+    "visualType": "abstract",
+    "accent": "blue",
+    "modules": [
+      {
+        "id": "beginner",
+        "title": "Beginner",
+        "description": "Use borrowing to support a goal without weakening essential cash flow.",
+        "lessons": [
+          {
+            "id": "loan-as-tool",
+            "title": "A Loan Is a Tool, Not Income",
+            "contentPath": "assets/content/loans-for-life-india/beginner/loan-as-tool.md"
+          },
+          {
+            "id": "productive-vs-consumption",
+            "title": "Productive and Consumption Borrowing",
+            "contentPath": "assets/content/loans-for-life-india/beginner/productive-vs-consumption.md"
+          },
+          {
+            "id": "principal-interest-emi",
+            "title": "Principal, Interest and EMI",
+            "contentPath": "assets/content/loans-for-life-india/beginner/principal-interest-emi.md"
+          },
+          {
+            "id": "apr-and-kfs",
+            "title": "Read APR and the Key Facts Statement",
+            "contentPath": "assets/content/loans-for-life-india/beginner/apr-and-kfs.md"
+          },
+          {
+            "id": "repayment-capacity",
+            "title": "Test Repayment Capacity",
+            "contentPath": "assets/content/loans-for-life-india/beginner/repayment-capacity.md"
+          },
+          {
+            "id": "loan-types",
+            "title": "Match the Loan to the Purpose",
+            "contentPath": "assets/content/loans-for-life-india/beginner/loan-types.md"
+          }
+        ]
+      },
+      {
+        "id": "intermediate",
+        "title": "Intermediate",
+        "description": "Compare offers, apply affordability heuristics, and plan for changes in rates and income.",
+        "lessons": [
+          {
+            "id": "compare-loan-offers",
+            "title": "Compare Loans on the Same Basis",
+            "contentPath": "assets/content/loans-for-life-india/intermediate/compare-loan-offers.md"
+          },
+          {
+            "id": "down-payment-car",
+            "title": "Vehicle Down Payment and Total Cost",
+            "contentPath": "assets/content/loans-for-life-india/intermediate/down-payment-car.md"
+          },
+          {
+            "id": "twenty-eight-ten",
+            "title": "The 20/8/10 Heuristic, Carefully",
+            "contentPath": "assets/content/loans-for-life-india/intermediate/twenty-eight-ten.md"
+          },
+          {
+            "id": "floating-rate-reset",
+            "title": "Floating Rates Can Change the Plan",
+            "contentPath": "assets/content/loans-for-life-india/intermediate/floating-rate-reset.md"
+          },
+          {
+            "id": "education-loan-return",
+            "title": "Education Loan Return on Skills",
+            "contentPath": "assets/content/loans-for-life-india/intermediate/education-loan-return.md"
+          },
+          {
+            "id": "home-loan-buffer",
+            "title": "Home Loan Beyond the EMI",
+            "contentPath": "assets/content/loans-for-life-india/intermediate/home-loan-buffer.md"
+          }
+        ]
+      },
+      {
+        "id": "advanced",
+        "title": "Advanced",
+        "description": "Manage existing debt, avoid traps, and choose prepayment or refinancing with evidence.",
+        "lessons": [
+          {
+            "id": "prepayment-math",
+            "title": "Prepay or Invest: Compare Carefully",
+            "contentPath": "assets/content/loans-for-life-india/advanced/prepayment-math.md"
+          },
+          {
+            "id": "refinance-check",
+            "title": "When Refinancing Helps",
+            "contentPath": "assets/content/loans-for-life-india/advanced/refinance-check.md"
+          },
+          {
+            "id": "credit-card-trap",
+            "title": "Credit Card and Digital Loan Traps",
+            "contentPath": "assets/content/loans-for-life-india/advanced/credit-card-trap.md"
+          },
+          {
+            "id": "late-payment-plan",
+            "title": "If You Cannot Make a Payment",
+            "contentPath": "assets/content/loans-for-life-india/advanced/late-payment-plan.md"
+          },
+          {
+            "id": "debt-priority",
+            "title": "Prioritize Expensive Debt",
+            "contentPath": "assets/content/loans-for-life-india/advanced/debt-priority.md"
+          },
+          {
+            "id": "annual-debt-review",
+            "title": "An Annual Debt Review",
+            "contentPath": "assets/content/loans-for-life-india/advanced/annual-debt-review.md"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cycling",
+    "title": "Cycling",
+    "shortTitle": "Cycling",
+    "categoryId": "health-fitness",
+    "description": "Explore the bicycle's history, safe riding, health and environmental benefits, tradeoffs, and practical cycling habits in short lessons.",
+    "eyebrow": "Movement and transport",
+    "image": "assets/courses/cycling/cover.svg",
+    "icon": "assets/course-icons/cycling.jpg",
+    "visualType": "abstract",
+    "accent": "blue",
+    "modules": [
+      {
+        "id": "history-and-purpose",
+        "title": "History and Purpose",
+        "description": "Trace the bicycle from experiment to everyday transport.",
+        "lessons": [
+          {
+            "id": "early-machines",
+            "title": "Before the Modern Bicycle",
+            "contentPath": "assets/content/cycling/history-and-purpose/early-machines.md"
+          },
+          {
+            "id": "high-wheel-era",
+            "title": "Why the High Wheel Appeared",
+            "contentPath": "assets/content/cycling/history-and-purpose/high-wheel-era.md"
+          },
+          {
+            "id": "safety-bicycle",
+            "title": "The Safety Bicycle Changed Access",
+            "contentPath": "assets/content/cycling/history-and-purpose/safety-bicycle.md"
+          },
+          {
+            "id": "cycling-and-society",
+            "title": "Cycling and Everyday Freedom",
+            "contentPath": "assets/content/cycling/history-and-purpose/cycling-and-society.md"
+          }
+        ]
+      },
+      {
+        "id": "start-and-safety",
+        "title": "Getting Started Safely",
+        "description": "Choose a suitable bike, check it, and ride predictably.",
+        "lessons": [
+          {
+            "id": "choose-a-bike",
+            "title": "Choose a Bicycle for the Trip",
+            "contentPath": "assets/content/cycling/start-and-safety/choose-a-bike.md"
+          },
+          {
+            "id": "fit-and-comfort",
+            "title": "Basic Fit and Comfort",
+            "contentPath": "assets/content/cycling/start-and-safety/fit-and-comfort.md"
+          },
+          {
+            "id": "helmet-and-visibility",
+            "title": "Helmet and Visibility",
+            "contentPath": "assets/content/cycling/start-and-safety/helmet-and-visibility.md"
+          },
+          {
+            "id": "pre-ride-check",
+            "title": "A Two-Minute Bike Check",
+            "contentPath": "assets/content/cycling/start-and-safety/pre-ride-check.md"
+          },
+          {
+            "id": "predictable-riding",
+            "title": "Ride Predictably Around Traffic",
+            "contentPath": "assets/content/cycling/start-and-safety/predictable-riding.md"
+          },
+          {
+            "id": "weather-and-conditions",
+            "title": "Weather, Darkness and Air Quality",
+            "contentPath": "assets/content/cycling/start-and-safety/weather-and-conditions.md"
+          }
+        ]
+      },
+      {
+        "id": "benefits-and-tradeoffs",
+        "title": "Benefits and Tradeoffs",
+        "description": "Assess health, environment, accessibility and real-world risks.",
+        "lessons": [
+          {
+            "id": "aerobic-benefits",
+            "title": "Cycling as Aerobic Activity",
+            "contentPath": "assets/content/cycling/benefits-and-tradeoffs/aerobic-benefits.md"
+          },
+          {
+            "id": "strength-and-recovery",
+            "title": "What Cycling Does and Does Not Train",
+            "contentPath": "assets/content/cycling/benefits-and-tradeoffs/strength-and-recovery.md"
+          },
+          {
+            "id": "replace-car-trip",
+            "title": "When Cycling Reduces Emissions",
+            "contentPath": "assets/content/cycling/benefits-and-tradeoffs/replace-car-trip.md"
+          },
+          {
+            "id": "access-and-equity",
+            "title": "Who Can Benefit from Cycling?",
+            "contentPath": "assets/content/cycling/benefits-and-tradeoffs/access-and-equity.md"
+          },
+          {
+            "id": "cycling-limitations",
+            "title": "The Cons: Injury, Exposure and Cost",
+            "contentPath": "assets/content/cycling/benefits-and-tradeoffs/cycling-limitations.md"
+          }
+        ]
+      },
+      {
+        "id": "practical-cycling",
+        "title": "Practical Cycling",
+        "description": "Plan repeatable rides, transport trips and gradual progression.",
+        "lessons": [
+          {
+            "id": "first-rides",
+            "title": "Build a Repeatable First Ride",
+            "contentPath": "assets/content/cycling/practical-cycling/first-rides.md"
+          },
+          {
+            "id": "commute-plan",
+            "title": "Plan a Cycling Commute",
+            "contentPath": "assets/content/cycling/practical-cycling/commute-plan.md"
+          },
+          {
+            "id": "hills-and-effort",
+            "title": "Use Hills and Effort Wisely",
+            "contentPath": "assets/content/cycling/practical-cycling/hills-and-effort.md"
+          },
+          {
+            "id": "maintenance-rhythm",
+            "title": "Keep the Bicycle Ready",
+            "contentPath": "assets/content/cycling/practical-cycling/maintenance-rhythm.md"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "yoga",
+    "title": "Yoga",
+    "shortTitle": "Yoga",
+    "categoryId": "health-fitness",
+    "description": "Learn yoga origins, evidence, safe practice, foundational asanas, and ways to build a sustainable routine in short lessons.",
+    "eyebrow": "Movement and wellbeing",
+    "image": "assets/courses/yoga/cover.svg",
+    "icon": "assets/course-icons/yoga.jpg",
+    "visualType": "abstract",
+    "accent": "coral",
+    "modules": [
+      {
+        "id": "foundations",
+        "title": "Foundations",
+        "description": "Understand yoga, its Indian roots, evidence, and safe ways to begin.",
+        "lessons": [
+          {
+            "id": "what-yoga-is",
+            "title": "What Yoga Includes",
+            "contentPath": "assets/content/yoga/foundations/what-yoga-is.md"
+          },
+          {
+            "id": "roots-and-modern-practice",
+            "title": "Roots and Modern Practice",
+            "contentPath": "assets/content/yoga/foundations/roots-and-modern-practice.md"
+          },
+          {
+            "id": "yoga-styles",
+            "title": "Choose a Suitable Class",
+            "contentPath": "assets/content/yoga/foundations/yoga-styles.md"
+          },
+          {
+            "id": "benefits-evidence",
+            "title": "What Benefits Can Yoga Offer?",
+            "contentPath": "assets/content/yoga/foundations/benefits-evidence.md"
+          },
+          {
+            "id": "risks-and-limits",
+            "title": "Understand Risks and Limits",
+            "contentPath": "assets/content/yoga/foundations/risks-and-limits.md"
+          },
+          {
+            "id": "choose-instructor",
+            "title": "Choose an Instructor",
+            "contentPath": "assets/content/yoga/foundations/choose-instructor.md"
+          },
+          {
+            "id": "when-to-practice",
+            "title": "When and How Often to Practice",
+            "contentPath": "assets/content/yoga/foundations/when-to-practice.md"
+          },
+          {
+            "id": "prepare-space",
+            "title": "Prepare Space and Equipment",
+            "contentPath": "assets/content/yoga/foundations/prepare-space.md"
+          },
+          {
+            "id": "breath-awareness",
+            "title": "Notice the Breath",
+            "contentPath": "assets/content/yoga/foundations/breath-awareness.md"
+          }
+        ]
+      },
+      {
+        "id": "asanas",
+        "title": "Foundational Asanas",
+        "description": "See six common poses, learn gentle setup cues, and identify safe modifications.",
+        "lessons": [
+          {
+            "id": "tadasana",
+            "title": "Tadasana: Mountain Pose",
+            "contentPath": "assets/content/yoga/asanas/tadasana.md"
+          },
+          {
+            "id": "balasana",
+            "title": "Balasana: Child's Pose",
+            "contentPath": "assets/content/yoga/asanas/balasana.md"
+          },
+          {
+            "id": "downward-dog",
+            "title": "Adho Mukha Svanasana: Downward-Facing Dog",
+            "contentPath": "assets/content/yoga/asanas/downward-dog.md"
+          },
+          {
+            "id": "cobra",
+            "title": "Bhujangasana: Cobra Pose",
+            "contentPath": "assets/content/yoga/asanas/cobra.md"
+          },
+          {
+            "id": "warrior-two",
+            "title": "Virabhadrasana II: Warrior II",
+            "contentPath": "assets/content/yoga/asanas/warrior-two.md"
+          },
+          {
+            "id": "shavasana",
+            "title": "Shavasana: Resting Pose",
+            "contentPath": "assets/content/yoga/asanas/shavasana.md"
+          }
+        ]
+      },
+      {
+        "id": "practice-and-care",
+        "title": "Practice and Care",
+        "description": "Build a sustainable routine, adapt poses, and recognize when to seek advice.",
+        "lessons": [
+          {
+            "id": "first-gentle-session",
+            "title": "Build a Gentle First Session",
+            "contentPath": "assets/content/yoga/practice-and-care/first-gentle-session.md"
+          },
+          {
+            "id": "progress-without-forcing",
+            "title": "Progress Without Forcing",
+            "contentPath": "assets/content/yoga/practice-and-care/progress-without-forcing.md"
+          },
+          {
+            "id": "modify-for-pain",
+            "title": "Modify Rather Than Push Through Pain",
+            "contentPath": "assets/content/yoga/practice-and-care/modify-for-pain.md"
+          },
+          {
+            "id": "breathing-practices",
+            "title": "Breathing Practices for Beginners",
+            "contentPath": "assets/content/yoga/practice-and-care/breathing-practices.md"
+          },
+          {
+            "id": "balance-and-support",
+            "title": "Practice Balance With Support",
+            "contentPath": "assets/content/yoga/practice-and-care/balance-and-support.md"
+          },
+          {
+            "id": "pregnancy-and-yoga",
+            "title": "Yoga During Pregnancy",
+            "contentPath": "assets/content/yoga/practice-and-care/pregnancy-and-yoga.md"
+          },
+          {
+            "id": "older-adults-and-conditions",
+            "title": "Yoga With Age or Health Conditions",
+            "contentPath": "assets/content/yoga/practice-and-care/older-adults-and-conditions.md"
+          },
+          {
+            "id": "yoga-and-other-activity",
+            "title": "Yoga Alongside Other Activity",
+            "contentPath": "assets/content/yoga/practice-and-care/yoga-and-other-activity.md"
+          },
+          {
+            "id": "review-your-practice",
+            "title": "Review What Works for You",
+            "contentPath": "assets/content/yoga/practice-and-care/review-your-practice.md"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "raising-a-child",
+    "title": "Raising a Child",
+    "shortTitle": "Raising a Child",
+    "categoryId": "parenting-family",
+    "description": "Evidence-informed five-minute lessons on connection, boundaries, tantrums, habits, patience, honesty, and everyday learning.",
+    "eyebrow": "Family and child development",
+    "image": "assets/courses/raising-a-child/cover.svg",
+    "icon": "assets/course-icons/raising-a-child.jpg",
+    "visualType": "abstract",
+    "accent": "coral",
+    "modules": [
+      {
+        "id": "foundations",
+        "title": "Foundations and Connection",
+        "description": "Use developmental expectations, attention, routines, and calm boundaries.",
+        "lessons": [
+          {
+            "id": "development-first",
+            "title": "Start With Development",
+            "contentPath": "assets/content/raising-a-child/foundations/development-first.md"
+          },
+          {
+            "id": "connection-before-correction",
+            "title": "Connection Before Correction",
+            "contentPath": "assets/content/raising-a-child/foundations/connection-before-correction.md"
+          },
+          {
+            "id": "name-feelings",
+            "title": "Name Feelings Without Approving Harm",
+            "contentPath": "assets/content/raising-a-child/foundations/name-feelings.md"
+          },
+          {
+            "id": "predictable-routines",
+            "title": "Build Predictable Routines",
+            "contentPath": "assets/content/raising-a-child/foundations/predictable-routines.md"
+          },
+          {
+            "id": "specific-praise",
+            "title": "Praise the Action You Want Repeated",
+            "contentPath": "assets/content/raising-a-child/foundations/specific-praise.md"
+          },
+          {
+            "id": "model-the-behaviour",
+            "title": "Model What You Ask For",
+            "contentPath": "assets/content/raising-a-child/foundations/model-the-behaviour.md"
+          },
+          {
+            "id": "few-clear-rules",
+            "title": "Keep Rules Few and Clear",
+            "contentPath": "assets/content/raising-a-child/foundations/few-clear-rules.md"
+          },
+          {
+            "id": "caregiver-pause",
+            "title": "Pause Before Responding",
+            "contentPath": "assets/content/raising-a-child/foundations/caregiver-pause.md"
+          }
+        ]
+      },
+      {
+        "id": "tantrums-and-boundaries",
+        "title": "Tantrums and Boundaries",
+        "description": "Prevent avoidable triggers, respond safely, and teach after calm returns.",
+        "lessons": [
+          {
+            "id": "why-tantrums-happen",
+            "title": "Why Tantrums Happen",
+            "contentPath": "assets/content/raising-a-child/tantrums-and-boundaries/why-tantrums-happen.md"
+          },
+          {
+            "id": "during-a-tantrum",
+            "title": "During a Tantrum",
+            "contentPath": "assets/content/raising-a-child/tantrums-and-boundaries/during-a-tantrum.md"
+          },
+          {
+            "id": "small-choices",
+            "title": "Offer Two Acceptable Choices",
+            "contentPath": "assets/content/raising-a-child/tantrums-and-boundaries/small-choices.md"
+          },
+          {
+            "id": "after-the-storm",
+            "title": "Teach After Calm Returns",
+            "contentPath": "assets/content/raising-a-child/tantrums-and-boundaries/after-the-storm.md"
+          },
+          {
+            "id": "clear-directions",
+            "title": "Give Directions a Child Can Follow",
+            "contentPath": "assets/content/raising-a-child/tantrums-and-boundaries/clear-directions.md"
+          },
+          {
+            "id": "logical-consequences",
+            "title": "Use Calm, Related Consequences",
+            "contentPath": "assets/content/raising-a-child/tantrums-and-boundaries/logical-consequences.md"
+          },
+          {
+            "id": "minor-behaviour",
+            "title": "When to Redirect Attention",
+            "contentPath": "assets/content/raising-a-child/tantrums-and-boundaries/minor-behaviour.md"
+          },
+          {
+            "id": "when-to-seek-help",
+            "title": "When to Ask for Extra Help",
+            "contentPath": "assets/content/raising-a-child/tantrums-and-boundaries/when-to-seek-help.md"
+          }
+        ]
+      },
+      {
+        "id": "habits-and-learning",
+        "title": "Habits, Patience, and Learning",
+        "description": "Teach routines, boring tasks, waiting, chores, and safer replacements.",
+        "lessons": [
+          {
+            "id": "one-habit-at-a-time",
+            "title": "Teach One Habit at a Time",
+            "contentPath": "assets/content/raising-a-child/habits-and-learning/one-habit-at-a-time.md"
+          },
+          {
+            "id": "make-boring-tasks-doable",
+            "title": "Make Boring Tasks Doable",
+            "contentPath": "assets/content/raising-a-child/habits-and-learning/make-boring-tasks-doable.md"
+          },
+          {
+            "id": "teach-patience",
+            "title": "Teach Waiting in Small Steps",
+            "contentPath": "assets/content/raising-a-child/habits-and-learning/teach-patience.md"
+          },
+          {
+            "id": "replace-unwanted-habit",
+            "title": "Replace an Unwanted Habit",
+            "contentPath": "assets/content/raising-a-child/habits-and-learning/replace-unwanted-habit.md"
+          },
+          {
+            "id": "chores-and-contribution",
+            "title": "Give Age-Appropriate Chores",
+            "contentPath": "assets/content/raising-a-child/habits-and-learning/chores-and-contribution.md"
+          },
+          {
+            "id": "reward-charts",
+            "title": "Use Rewards Without Losing the Goal",
+            "contentPath": "assets/content/raising-a-child/habits-and-learning/reward-charts.md"
+          },
+          {
+            "id": "screens-and-alternatives",
+            "title": "Plan Screens and Alternatives",
+            "contentPath": "assets/content/raising-a-child/habits-and-learning/screens-and-alternatives.md"
+          },
+          {
+            "id": "review-the-routine",
+            "title": "Review a Habit Without Blame",
+            "contentPath": "assets/content/raising-a-child/habits-and-learning/review-the-routine.md"
+          }
+        ]
+      },
+      {
+        "id": "honesty-and-communication",
+        "title": "Honesty and Communication",
+        "description": "Teach truthfulness and respectful language while keeping conversation open.",
+        "lessons": [
+          {
+            "id": "model-honesty",
+            "title": "Model Honesty Out Loud",
+            "contentPath": "assets/content/raising-a-child/honesty-and-communication/model-honesty.md"
+          },
+          {
+            "id": "fantasy-and-truth",
+            "title": "Distinguish Fantasy From Deception",
+            "contentPath": "assets/content/raising-a-child/honesty-and-communication/fantasy-and-truth.md"
+          },
+          {
+            "id": "respond-to-a-lie",
+            "title": "Respond to a Lie Calmly",
+            "contentPath": "assets/content/raising-a-child/honesty-and-communication/respond-to-a-lie.md"
+          },
+          {
+            "id": "build-trust",
+            "title": "Build Trust After a Mistake",
+            "contentPath": "assets/content/raising-a-child/honesty-and-communication/build-trust.md"
+          },
+          {
+            "id": "why-children-swear",
+            "title": "Why Children Use Swear Words",
+            "contentPath": "assets/content/raising-a-child/honesty-and-communication/why-children-swear.md"
+          },
+          {
+            "id": "swearing-boundaries",
+            "title": "Set a Calm Language Boundary",
+            "contentPath": "assets/content/raising-a-child/honesty-and-communication/swearing-boundaries.md"
+          },
+          {
+            "id": "replace-swearing",
+            "title": "Teach Replacement Words",
+            "contentPath": "assets/content/raising-a-child/honesty-and-communication/replace-swearing.md"
+          },
+          {
+            "id": "listen-before-solving",
+            "title": "Listen Before Solving",
+            "contentPath": "assets/content/raising-a-child/honesty-and-communication/listen-before-solving.md"
+          },
+          {
+            "id": "when-communication-needs-help",
+            "title": "When Communication Needs More Support",
+            "contentPath": "assets/content/raising-a-child/honesty-and-communication/when-communication-needs-help.md"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "running",
+    "title": "Running",
+    "shortTitle": "Running",
+    "categoryId": "health-fitness",
+    "description": "Understand the history, benefits, types, and limits of running while building a safe, sustainable practice.",
+    "eyebrow": "Movement and endurance",
+    "image": "assets/courses/running/cover.svg",
+    "icon": "assets/course-icons/running.jpg",
+    "visualType": "abstract",
+    "accent": "coral",
+    "modules": [
+      {
+        "id": "foundations",
+        "title": "Foundations",
+        "description": "Learn why people run, what it can offer, and how to begin without rushing.",
+        "lessons": [
+          {
+            "id": "what-is-running",
+            "title": "What Running Is",
+            "contentPath": "assets/content/running/foundations/what-is-running.md"
+          },
+          {
+            "id": "running-history",
+            "title": "From Footraces to Modern Sport",
+            "contentPath": "assets/content/running/foundations/running-history.md"
+          },
+          {
+            "id": "heart-health",
+            "title": "Cardiorespiratory Benefits",
+            "contentPath": "assets/content/running/foundations/heart-health.md"
+          },
+          {
+            "id": "mental-health",
+            "title": "Mood, Sleep and Routine",
+            "contentPath": "assets/content/running/foundations/mental-health.md"
+          },
+          {
+            "id": "environmental-tradeoffs",
+            "title": "Running and the Environment",
+            "contentPath": "assets/content/running/foundations/environmental-tradeoffs.md"
+          },
+          {
+            "id": "first-goal",
+            "title": "Choose a Realistic First Goal",
+            "contentPath": "assets/content/running/foundations/first-goal.md"
+          },
+          {
+            "id": "walk-run",
+            "title": "Start With Walk-Run Intervals",
+            "contentPath": "assets/content/running/foundations/walk-run.md"
+          },
+          {
+            "id": "shoes-surface",
+            "title": "Shoes, Surface and Route",
+            "contentPath": "assets/content/running/foundations/shoes-surface.md"
+          }
+        ]
+      },
+      {
+        "id": "styles-and-training",
+        "title": "Styles and Training",
+        "description": "Compare jogging, sprinting, distance events, trails, and practical training sessions.",
+        "lessons": [
+          {
+            "id": "easy-jog",
+            "title": "Jogging and Easy Running",
+            "contentPath": "assets/content/running/styles-and-training/easy-jog.md"
+          },
+          {
+            "id": "sprints",
+            "title": "Sprinting Is a Different Demand",
+            "contentPath": "assets/content/running/styles-and-training/sprints.md"
+          },
+          {
+            "id": "intervals",
+            "title": "Intervals and Recovery",
+            "contentPath": "assets/content/running/styles-and-training/intervals.md"
+          },
+          {
+            "id": "middle-distance",
+            "title": "Middle Distance and Pacing",
+            "contentPath": "assets/content/running/styles-and-training/middle-distance.md"
+          },
+          {
+            "id": "five-ten-k",
+            "title": "5K and 10K Road Running",
+            "contentPath": "assets/content/running/styles-and-training/five-ten-k.md"
+          },
+          {
+            "id": "marathon",
+            "title": "Marathon Distance",
+            "contentPath": "assets/content/running/styles-and-training/marathon.md"
+          },
+          {
+            "id": "ultramarathon",
+            "title": "Ultramarathon and Ultra Running",
+            "contentPath": "assets/content/running/styles-and-training/ultramarathon.md"
+          },
+          {
+            "id": "trail-running",
+            "title": "Trails, Hills and Terrain",
+            "contentPath": "assets/content/running/styles-and-training/trail-running.md"
+          },
+          {
+            "id": "race-or-not",
+            "title": "Competition Is Optional",
+            "contentPath": "assets/content/running/styles-and-training/race-or-not.md"
+          }
+        ]
+      },
+      {
+        "id": "safety-and-longevity",
+        "title": "Safety and Longevity",
+        "description": "Manage load, recovery, weather, injuries, and long-term enjoyment.",
+        "lessons": [
+          {
+            "id": "warm-up-cool-down",
+            "title": "Warm Up and Cool Down",
+            "contentPath": "assets/content/running/safety-and-longevity/warm-up-cool-down.md"
+          },
+          {
+            "id": "form",
+            "title": "Comfortable Running Form",
+            "contentPath": "assets/content/running/safety-and-longevity/form.md"
+          },
+          {
+            "id": "progression",
+            "title": "Progress One Variable at a Time",
+            "contentPath": "assets/content/running/safety-and-longevity/progression.md"
+          },
+          {
+            "id": "strength-recovery",
+            "title": "Strength and Rest",
+            "contentPath": "assets/content/running/safety-and-longevity/strength-recovery.md"
+          },
+          {
+            "id": "hydration-fuel",
+            "title": "Food and Hydration Basics",
+            "contentPath": "assets/content/running/safety-and-longevity/hydration-fuel.md"
+          },
+          {
+            "id": "heat-air-quality",
+            "title": "Heat, Air and Visibility",
+            "contentPath": "assets/content/running/safety-and-longevity/heat-air-quality.md"
+          },
+          {
+            "id": "injury-signals",
+            "title": "Pain Is Useful Information",
+            "contentPath": "assets/content/running/safety-and-longevity/injury-signals.md"
+          },
+          {
+            "id": "first-event",
+            "title": "Plan a First Event",
+            "contentPath": "assets/content/running/safety-and-longevity/first-event.md"
+          },
+          {
+            "id": "sustainable-runner",
+            "title": "Build a Sustainable Running Life",
+            "contentPath": "assets/content/running/safety-and-longevity/sustainable-runner.md"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "calisthenics",
+    "title": "Calisthenics",
+    "shortTitle": "Calisthenics",
+    "categoryId": "health-fitness",
+    "description": "Learn bodyweight training, its history and benefits, then progress safe squat, push, pull, core, and skill work.",
+    "eyebrow": "Bodyweight strength",
+    "image": "assets/courses/calisthenics/cover.svg",
+    "icon": "assets/course-icons/calisthenics.jpg",
+    "visualType": "abstract",
+    "accent": "blue",
+    "modules": [
+      {
+        "id": "foundations",
+        "title": "Foundations",
+        "description": "Understand calisthenics, its history, benefits, limits, and a safe first plan.",
+        "lessons": [
+          {
+            "id": "what-is-calisthenics",
+            "title": "What Calisthenics Means",
+            "contentPath": "assets/content/calisthenics/foundations/what-is-calisthenics.md"
+          },
+          {
+            "id": "history",
+            "title": "A Short History of Bodyweight Training",
+            "contentPath": "assets/content/calisthenics/foundations/history.md"
+          },
+          {
+            "id": "why-train",
+            "title": "Why Train With Body Weight?",
+            "contentPath": "assets/content/calisthenics/foundations/why-train.md"
+          },
+          {
+            "id": "limits",
+            "title": "What Calisthenics Does Not Solve",
+            "contentPath": "assets/content/calisthenics/foundations/limits.md"
+          },
+          {
+            "id": "strength-guidelines",
+            "title": "Strength Fits a Wider Activity Plan",
+            "contentPath": "assets/content/calisthenics/foundations/strength-guidelines.md"
+          },
+          {
+            "id": "start-level",
+            "title": "Find Your Starting Level",
+            "contentPath": "assets/content/calisthenics/foundations/start-level.md"
+          },
+          {
+            "id": "warm-up",
+            "title": "Warm Up for the Planned Movement",
+            "contentPath": "assets/content/calisthenics/foundations/warm-up.md"
+          },
+          {
+            "id": "effort-recovery",
+            "title": "Effort and Recovery",
+            "contentPath": "assets/content/calisthenics/foundations/effort-recovery.md"
+          },
+          {
+            "id": "first-week",
+            "title": "Your First Week",
+            "contentPath": "assets/content/calisthenics/foundations/first-week.md"
+          }
+        ]
+      },
+      {
+        "id": "movement-progressions",
+        "title": "Movement Progressions",
+        "description": "Develop legs, push, pull, and core with controllable variations and measured progress.",
+        "lessons": [
+          {
+            "id": "squat-pattern",
+            "title": "Squat Pattern",
+            "contentPath": "assets/content/calisthenics/movement-progressions/squat-pattern.md"
+          },
+          {
+            "id": "lunge-step",
+            "title": "Lunges and Step-Ups",
+            "contentPath": "assets/content/calisthenics/movement-progressions/lunge-step.md"
+          },
+          {
+            "id": "hip-bridge",
+            "title": "Glute Bridge and Hip Hinge",
+            "contentPath": "assets/content/calisthenics/movement-progressions/hip-bridge.md"
+          },
+          {
+            "id": "pushup-levels",
+            "title": "Push-Up Progression",
+            "contentPath": "assets/content/calisthenics/movement-progressions/pushup-levels.md"
+          },
+          {
+            "id": "row-pattern",
+            "title": "Rows Before Pull-Ups",
+            "contentPath": "assets/content/calisthenics/movement-progressions/row-pattern.md"
+          },
+          {
+            "id": "pullup-path",
+            "title": "A Path Toward Pull-Ups",
+            "contentPath": "assets/content/calisthenics/movement-progressions/pullup-path.md"
+          },
+          {
+            "id": "plank-trunk",
+            "title": "Plank and Trunk Stability",
+            "contentPath": "assets/content/calisthenics/movement-progressions/plank-trunk.md"
+          },
+          {
+            "id": "hollow-deadbug",
+            "title": "Dead Bug and Hollow Variations",
+            "contentPath": "assets/content/calisthenics/movement-progressions/hollow-deadbug.md"
+          },
+          {
+            "id": "progression-levers",
+            "title": "Five Ways to Progress",
+            "contentPath": "assets/content/calisthenics/movement-progressions/progression-levers.md"
+          },
+          {
+            "id": "balanced-session",
+            "title": "Build a Balanced Session",
+            "contentPath": "assets/content/calisthenics/movement-progressions/balanced-session.md"
+          },
+          {
+            "id": "measure-progress",
+            "title": "Measure Progress Beyond Reps",
+            "contentPath": "assets/content/calisthenics/movement-progressions/measure-progress.md"
+          }
+        ]
+      },
+      {
+        "id": "skills-and-practice",
+        "title": "Skills and Practice",
+        "description": "Explore advanced skills, programming, pros and cons, and sustainable training.",
+        "lessons": [
+          {
+            "id": "dips",
+            "title": "Dips and Shoulder Load",
+            "contentPath": "assets/content/calisthenics/skills-and-practice/dips.md"
+          },
+          {
+            "id": "handstand",
+            "title": "Handstands Are Skills",
+            "contentPath": "assets/content/calisthenics/skills-and-practice/handstand.md"
+          },
+          {
+            "id": "static-holds",
+            "title": "Levers and Static Holds",
+            "contentPath": "assets/content/calisthenics/skills-and-practice/static-holds.md"
+          },
+          {
+            "id": "program-week",
+            "title": "Organize a Training Week",
+            "contentPath": "assets/content/calisthenics/skills-and-practice/program-week.md"
+          },
+          {
+            "id": "equipment",
+            "title": "Low Equipment Is Not Zero Risk",
+            "contentPath": "assets/content/calisthenics/skills-and-practice/equipment.md"
+          },
+          {
+            "id": "pros-cons",
+            "title": "Benefits and Tradeoffs",
+            "contentPath": "assets/content/calisthenics/skills-and-practice/pros-cons.md"
+          },
+          {
+            "id": "interesting-facts",
+            "title": "Interesting Facts Without Myths",
+            "contentPath": "assets/content/calisthenics/skills-and-practice/interesting-facts.md"
+          },
+          {
+            "id": "practice-checkpoint",
+            "title": "Calisthenics Practice Checkpoint",
+            "contentPath": "assets/content/calisthenics/skills-and-practice/practice-checkpoint.md"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "geopolitics",
+    "title": "Geopolitics: Understanding the World",
+    "shortTitle": "Geopolitics",
+    "categoryId": "society-world",
+    "description": "Learn to analyze geography, power, trade, security and global news through evidence, scenarios and four historical cases.",
+    "eyebrow": "People, places and power",
+    "image": "assets/courses/geopolitics/cover.svg",
+    "icon": "assets/course-icons/geopolitics.jpg",
+    "visualType": "abstract",
+    "accent": "blue",
+    "modules": [
+      {
+        "id": "foundations",
+        "title": "Beginner: Read the World",
+        "description": "The actors, geography, interests and institutions behind international choices",
+        "lessons": [
+          {
+            "id": "what-is-geopolitics",
+            "title": "What Is Geopolitics?",
+            "contentPath": "assets/content/geopolitics/foundations/what-is-geopolitics.md"
+          },
+          {
+            "id": "why-learn-it",
+            "title": "Why Learn Geopolitics?",
+            "contentPath": "assets/content/geopolitics/foundations/why-learn-it.md"
+          },
+          {
+            "id": "actors-beyond-states",
+            "title": "States and Other Actors",
+            "contentPath": "assets/content/geopolitics/foundations/actors-beyond-states.md"
+          },
+          {
+            "id": "map-with-questions",
+            "title": "Read Maps with Questions",
+            "contentPath": "assets/content/geopolitics/foundations/map-with-questions.md"
+          },
+          {
+            "id": "sovereignty-interdependence",
+            "title": "Sovereignty and Interdependence",
+            "contentPath": "assets/content/geopolitics/foundations/sovereignty-interdependence.md"
+          },
+          {
+            "id": "interests-values",
+            "title": "Interests, Values and Constraints",
+            "contentPath": "assets/content/geopolitics/foundations/interests-values.md"
+          }
+        ]
+      },
+      {
+        "id": "toolkit",
+        "title": "Intermediate: Tools and Evidence",
+        "description": "Build a repeatable method for analyzing claims and events",
+        "lessons": [
+          {
+            "id": "power-and-leverage",
+            "title": "Power, Influence and Leverage",
+            "contentPath": "assets/content/geopolitics/toolkit/power-and-leverage.md"
+          },
+          {
+            "id": "security-dilemma",
+            "title": "The Security Dilemma",
+            "contentPath": "assets/content/geopolitics/toolkit/security-dilemma.md"
+          },
+          {
+            "id": "international-law",
+            "title": "Law, Norms and Enforcement",
+            "contentPath": "assets/content/geopolitics/toolkit/international-law.md"
+          },
+          {
+            "id": "trade-energy-routes",
+            "title": "Trade, Energy and Chokepoints",
+            "contentPath": "assets/content/geopolitics/toolkit/trade-energy-routes.md"
+          },
+          {
+            "id": "technology-supply-chains",
+            "title": "Technology and Critical Supply Chains",
+            "contentPath": "assets/content/geopolitics/toolkit/technology-supply-chains.md"
+          },
+          {
+            "id": "verify-a-claim",
+            "title": "Verify Before Sharing",
+            "contentPath": "assets/content/geopolitics/toolkit/verify-a-claim.md"
+          }
+        ]
+      },
+      {
+        "id": "scenarios",
+        "title": "Advanced: Analyze Scenarios",
+        "description": "Use structured questions without pretending to predict the future",
+        "lessons": [
+          {
+            "id": "news-workflow",
+            "title": "A Ten-Minute News Workflow",
+            "contentPath": "assets/content/geopolitics/scenarios/news-workflow.md"
+          },
+          {
+            "id": "shipping-disruption",
+            "title": "Scenario: A Shipping Route Closes",
+            "contentPath": "assets/content/geopolitics/scenarios/shipping-disruption.md"
+          },
+          {
+            "id": "energy-shock",
+            "title": "Scenario: Fuel Supply Falls",
+            "contentPath": "assets/content/geopolitics/scenarios/energy-shock.md"
+          },
+          {
+            "id": "border-escalation",
+            "title": "Scenario: Tension at a Border",
+            "contentPath": "assets/content/geopolitics/scenarios/border-escalation.md"
+          },
+          {
+            "id": "election-and-policy",
+            "title": "Scenario: An Election Changes Policy",
+            "contentPath": "assets/content/geopolitics/scenarios/election-and-policy.md"
+          },
+          {
+            "id": "climate-migration",
+            "title": "Scenario: Climate Stress and Movement",
+            "contentPath": "assets/content/geopolitics/scenarios/climate-migration.md"
+          },
+          {
+            "id": "competing-sources",
+            "title": "When Sources Disagree",
+            "contentPath": "assets/content/geopolitics/scenarios/competing-sources.md"
+          },
+          {
+            "id": "build-a-brief",
+            "title": "Build a One-Page Geopolitical Brief",
+            "contentPath": "assets/content/geopolitics/scenarios/build-a-brief.md"
+          }
+        ]
+      },
+      {
+        "id": "history",
+        "title": "Four Historical Case Studies",
+        "description": "Four sourced cases that show geography and choices interacting",
+        "lessons": [
+          {
+            "id": "suez-1956",
+            "title": "Case 1: Suez Crisis, 1956",
+            "contentPath": "assets/content/geopolitics/history/suez-1956.md"
+          },
+          {
+            "id": "cuban-1962",
+            "title": "Case 2: Cuban Missile Crisis, 1962",
+            "contentPath": "assets/content/geopolitics/history/cuban-1962.md"
+          },
+          {
+            "id": "oil-1973",
+            "title": "Case 3: Oil Embargo, 1973-74",
+            "contentPath": "assets/content/geopolitics/history/oil-1973.md"
+          },
+          {
+            "id": "berlin-1989",
+            "title": "Case 4: Berlin Wall and European Change, 1989",
+            "contentPath": "assets/content/geopolitics/history/berlin-1989.md"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "body-language",
+    "title": "The Art of Reading Body Language",
+    "shortTitle": "Body Language",
+    "categoryId": "communication-leadership",
+    "description": "Understand nonverbal behavior through context, culture, research and practical conversation scenarios without treating gestures as mind reading.",
+    "eyebrow": "Observe, ask and listen",
+    "image": "assets/courses/body-language/cover.svg",
+    "icon": "assets/course-icons/body-language.jpg",
+    "visualType": "abstract",
+    "accent": "purple",
+    "modules": [
+      {
+        "id": "beginner",
+        "title": "Beginner: Observe Without Guessing",
+        "description": "Learn what nonverbal behavior includes and why context matters",
+        "lessons": [
+          {
+            "id": "what-body-language-is",
+            "title": "What Body Language Can Tell You",
+            "contentPath": "assets/content/body-language/beginner/what-body-language-is.md"
+          },
+          {
+            "id": "observation-vs-inference",
+            "title": "Observation Is Not Inference",
+            "contentPath": "assets/content/body-language/beginner/observation-vs-inference.md"
+          },
+          {
+            "id": "context-first",
+            "title": "Read the Situation First",
+            "contentPath": "assets/content/body-language/beginner/context-first.md"
+          },
+          {
+            "id": "culture-and-individual",
+            "title": "Culture and Personal Style",
+            "contentPath": "assets/content/body-language/beginner/culture-and-individual.md"
+          },
+          {
+            "id": "voice-and-silence",
+            "title": "Voice, Pace and Silence",
+            "contentPath": "assets/content/body-language/beginner/voice-and-silence.md"
+          },
+          {
+            "id": "consent-and-respect",
+            "title": "Respect Boundaries",
+            "contentPath": "assets/content/body-language/beginner/consent-and-respect.md"
+          }
+        ]
+      },
+      {
+        "id": "intermediate",
+        "title": "Intermediate: Signals in Conversation",
+        "description": "Notice patterns while keeping alternative explanations open",
+        "lessons": [
+          {
+            "id": "faces-in-context",
+            "title": "Faces Are Not Emotion Labels",
+            "contentPath": "assets/content/body-language/intermediate/faces-in-context.md"
+          },
+          {
+            "id": "gaze-without-myths",
+            "title": "Eye Contact Without Myths",
+            "contentPath": "assets/content/body-language/intermediate/gaze-without-myths.md"
+          },
+          {
+            "id": "hands-and-gestures",
+            "title": "Hands and Gestures",
+            "contentPath": "assets/content/body-language/intermediate/hands-and-gestures.md"
+          },
+          {
+            "id": "posture-and-movement",
+            "title": "Posture and Movement",
+            "contentPath": "assets/content/body-language/intermediate/posture-and-movement.md"
+          },
+          {
+            "id": "distance-and-space",
+            "title": "Distance and Space",
+            "contentPath": "assets/content/body-language/intermediate/distance-and-space.md"
+          },
+          {
+            "id": "turn-taking",
+            "title": "Turn-Taking Signals",
+            "contentPath": "assets/content/body-language/intermediate/turn-taking.md"
+          },
+          {
+            "id": "baseline-with-care",
+            "title": "Personal Patterns, Carefully",
+            "contentPath": "assets/content/body-language/intermediate/baseline-with-care.md"
+          }
+        ]
+      },
+      {
+        "id": "advanced",
+        "title": "Advanced: Apply and Check",
+        "description": "Use observation to improve conversations and avoid overclaiming",
+        "lessons": [
+          {
+            "id": "listen-with-your-body",
+            "title": "Show That You Are Listening",
+            "contentPath": "assets/content/body-language/advanced/listen-with-your-body.md"
+          },
+          {
+            "id": "when-signals-conflict",
+            "title": "When Words and Signals Differ",
+            "contentPath": "assets/content/body-language/advanced/when-signals-conflict.md"
+          },
+          {
+            "id": "meeting-scenario",
+            "title": "Scenario: A Quiet Teammate",
+            "contentPath": "assets/content/body-language/advanced/meeting-scenario.md"
+          },
+          {
+            "id": "conflict-scenario",
+            "title": "Scenario: Tense Conversation",
+            "contentPath": "assets/content/body-language/advanced/conflict-scenario.md"
+          },
+          {
+            "id": "interview-scenario",
+            "title": "Scenario: A Job Interview",
+            "contentPath": "assets/content/body-language/advanced/interview-scenario.md"
+          },
+          {
+            "id": "video-call-scenario",
+            "title": "Scenario: A Video Call",
+            "contentPath": "assets/content/body-language/advanced/video-call-scenario.md"
+          }
+        ]
+      },
+      {
+        "id": "research",
+        "title": "Research, History and Myths",
+        "description": "Understand where common claims came from and what evidence supports",
+        "lessons": [
+          {
+            "id": "darwin-history",
+            "title": "A History of the Question",
+            "contentPath": "assets/content/body-language/research/darwin-history.md"
+          },
+          {
+            "id": "kennedy-nixon-debate",
+            "title": "Historical Case: The First Televised Debate",
+            "contentPath": "assets/content/body-language/research/kennedy-nixon-debate.md"
+          },
+          {
+            "id": "bush-watch-debate",
+            "title": "Historical Case: A Glance at a Watch",
+            "contentPath": "assets/content/body-language/research/bush-watch-debate.md"
+          },
+          {
+            "id": "facial-research",
+            "title": "Research Case: Faces and Context",
+            "contentPath": "assets/content/body-language/research/facial-research.md"
+          },
+          {
+            "id": "lie-accuracy",
+            "title": "Research Case: Lie Judgments",
+            "contentPath": "assets/content/body-language/research/lie-accuracy.md"
+          },
+          {
+            "id": "the-7-38-55-myth",
+            "title": "Myth: Words Are Only Seven Percent",
+            "contentPath": "assets/content/body-language/research/the-7-38-55-myth.md"
+          },
+          {
+            "id": "fun-facts-with-limits",
+            "title": "Fun Facts That Need Footnotes",
+            "contentPath": "assets/content/body-language/research/fun-facts-with-limits.md"
+          },
+          {
+            "id": "ethical-reading",
+            "title": "A Responsible Reading Checklist",
+            "contentPath": "assets/content/body-language/research/ethical-reading.md"
           }
         ]
       }

@@ -32,7 +32,7 @@ const LEGAL_PAGES: Record<LegalDocumentKey, LegalPage> = {
     intro: 'These terms govern access to Vidyunnati, its courses and related learning resources. Please read them before using the platform.',
     sections: [
       { id: 'agreement', heading: '1. Agreement and scope', paragraphs: [
-        'Vidyunnati is an online learning platform operated by [FULL HUF NAME AS SHOWN ON THE HUF PAN], a Hindu Undivided Family, acting through its Karta, [FULL LEGAL NAME OF KARTA] (referred to as “Vidyunnati”, “we”, “us” or “our”).',
+        'Vidyunnati is an online learning platform operated by SA HUF, a Hindu Undivided Family, acting through its Karta, Aadhithyan B (referred to as “Vidyunnati”, “we”, “us” or “our”).',
         'By accessing or using https://vidyunnati.in, you agree to these Terms, the Acceptable Use Policy, the Disclaimer and the Privacy Policy. If you do not agree, do not use the platform.',
         'These terms apply to the website, course catalogue, lessons, exercises, videos, downloadable resources and any related services we make available.'
       ]},
@@ -91,9 +91,9 @@ const LEGAL_PAGES: Record<LegalDocumentKey, LegalPage> = {
       ]},
       { id: 'contact', heading: '12. Consumer grievances and legal notices', paragraphs: [
         'For consumer complaints about the platform, contact our Grievance Officer at ' + CONTACT_EMAIL + '. We will acknowledge receipt within forty-eight hours and take steps to redress the complaint within one month of receipt, in accordance with the Consumer Protection (E-Commerce) Rules, 2020, where those Rules apply.',
-        'Grievance Officer: [NAME AND DESIGNATION TO BE INSERTED]. Business address: [BUSINESS ADDRESS].',
+        'Grievance Officer: Aadhithyan B, Karta. Business address: 61, B-1, Kasthuri’s RRK Enclave, Kalasethra Road, Thiruvanmiyur, Chennai - 600041.',
         'For other questions, permissions or legal notices, contact us at ' + CONTACT_EMAIL + '.',
-        'The Vidyunnati business is carried on by [FULL HUF NAME AS SHOWN ON THE HUF PAN], represented by its Karta, [FULL LEGAL NAME OF KARTA].'
+        'The Vidyunnati business is carried on by SA HUF, represented by its Karta, Aadhithyan B.'
       ]}
     ]
   },
@@ -142,7 +142,7 @@ const LEGAL_PAGES: Record<LegalDocumentKey, LegalPage> = {
         'We will consider the circumstances and applicable law. This policy does not authorise action that would otherwise be unlawful.'
       ]},
       { id: 'operator', heading: '8. Operator and contact', paragraphs: [
-        'Vidyunnati is operated by [FULL HUF NAME AS SHOWN ON THE HUF PAN], acting through its Karta, [FULL LEGAL NAME OF KARTA]. For policy or abuse reports, write to ' + CONTACT_EMAIL + '. Business address: [BUSINESS ADDRESS].'
+        'Vidyunnati is operated by SA HUF, acting through its Karta, Aadhithyan B. For policy or abuse reports, write to ' + CONTACT_EMAIL + '. Business address: 61, B-1, Kasthuri’s RRK Enclave, Kalasethra Road, Thiruvanmiyur, Chennai - 600041.'
       ]}
     ]
   },
@@ -199,7 +199,7 @@ const LEGAL_PAGES: Record<LegalDocumentKey, LegalPage> = {
         'You remain responsible for using appropriate professional judgement, verifying information and taking reasonable precautions before applying course material.'
       ]},
       { id: 'contact', heading: '8. Operator and contact', paragraphs: [
-        'Vidyunnati is operated by [FULL HUF NAME AS SHOWN ON THE HUF PAN], acting through its Karta, [FULL LEGAL NAME OF KARTA]. Questions about this Disclaimer may be sent to ' + CONTACT_EMAIL + '. Business address: [BUSINESS ADDRESS].'
+        'Vidyunnati is operated by SA HUF, acting through its Karta, Aadhithyan B. Questions about this Disclaimer may be sent to ' + CONTACT_EMAIL + '. Business address: 61, B-1, Kasthuri’s RRK Enclave, Kalasethra Road, Thiruvanmiyur, Chennai - 600041.'
       ]}
     ]
   },
@@ -210,8 +210,8 @@ const LEGAL_PAGES: Record<LegalDocumentKey, LegalPage> = {
     intro: 'This Policy explains what information the current Vidyunnati website handles, where it is stored and how to contact us about privacy. It describes the implementation included in the current website release.',
     sections: [
       { id: 'operator-purpose', heading: '1. Who operates the platform', paragraphs: [
-        'Vidyunnati is operated by [FULL HUF NAME AS SHOWN ON THE HUF PAN], a Hindu Undivided Family, acting through its Karta, [FULL LEGAL NAME OF KARTA] (“Vidyunnati”, “we”, “us” or “our”).',
-        'For privacy questions, requests or grievances, contact ' + CONTACT_EMAIL + '. Business address: [BUSINESS ADDRESS].'
+        'Vidyunnati is operated by SA HUF, a Hindu Undivided Family, acting through its Karta, Aadhithyan B (“Vidyunnati”, “we”, “us” or “our”).',
+        'For privacy questions, requests or grievances, contact ' + CONTACT_EMAIL + '. Business address: 61, B-1, Kasthuri’s RRK Enclave, Kalasethra Road, Thiruvanmiyur, Chennai - 600041.'
       ]},
       { id: 'data-we-handle', heading: '2. Information handled by the current release', paragraphs: [
         'When you first sign in with Google, Firebase Authentication creates an account for Vidyunnati. The website has no integrated checkout or payment gateway.',
@@ -268,8 +268,8 @@ const LEGAL_PAGES: Record<LegalDocumentKey, LegalPage> = {
       ]},
       { id: 'grievance', heading: '13. Privacy and consumer grievance contact', paragraphs: [
         'Privacy contact: ' + CONTACT_EMAIL + '.',
-        'Consumer Grievance Officer: [NAME AND DESIGNATION TO BE INSERTED]. Consumer complaints will be acknowledged within forty-eight hours and redressed within one month of receipt, in accordance with the Consumer Protection (E-Commerce) Rules, 2020, where those Rules apply.',
-        'The Vidyunnati business is carried on by [FULL HUF NAME AS SHOWN ON THE HUF PAN], represented by its Karta, [FULL LEGAL NAME OF KARTA]. Business address: [BUSINESS ADDRESS].'
+        'Consumer Grievance Officer: Aadhithyan B, Karta. Consumer complaints will be acknowledged within forty-eight hours and redressed within one month of receipt, in accordance with the Consumer Protection (E-Commerce) Rules, 2020, where those Rules apply.',
+        'The Vidyunnati business is carried on by SA HUF, represented by its Karta, Aadhithyan B. Business address: 61, B-1, Kasthuri’s RRK Enclave, Kalasethra Road, Thiruvanmiyur, Chennai - 600041.'
       ]}
     ]
   }

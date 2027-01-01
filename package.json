@@ -9,6 +9,8 @@
   "scripts": {
     "test:ui": "node --test --test-isolation=none tools/ui-requirements.test.mjs",
     "test:angular": "ng test --no-watch",
+    "test:rules": "firebase emulators:exec --only firestore --project demo-vidyunnati \"node --test tests/firestore.rules.test.mjs\"",
+    "sync:course-catalog": "node tools/sync-course-catalog.mjs",
     "index:search": "node tools/build-search-index.mjs",
     "prestart": "npm run index:search",
     "start": "ng serve --host 0.0.0.0",
@@ -41,7 +43,9 @@
     "@angular/build": "22.3.0",
     "@angular/cli": "22.3.0",
     "@angular/compiler-cli": "22.3.0",
+    "@firebase/rules-unit-testing": "^6.0.0",
     "@types/three": "^0.188.0",
+    "firebase-tools": "^16.0.1",
     "jsdom": "^31.3.0",
     "typescript": "~6.0.0",
     "vitest": "^5.1.2"
