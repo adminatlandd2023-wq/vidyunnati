@@ -29,12 +29,13 @@ export class CourseOverviewComponent implements OnInit {
   readonly error = signal('');
 
   ngOnInit(): void {
-    this.route.paramMap.pipe(switchMap((params) => this.courseService.getCourse(params.get('courseId') ?? '')), takeUntilDestroyed(this.destroyRef)).subscribe({ next: (course) => {
+    this.route.paramMap.pipe(switchMap((params) => this.courseService.getCourse(params.get('courseId') ?? '')), takeUntilDestroyed(this.destroyRef)).subscribe({ next: async (course) => {
       this.course = course;
       if (!course) return;
       const username = this.auth.currentUser()?.username ?? '';
+      await this.progress.load(username).catch(() => undefined);
       this.progressValue = this.progress.getCourseProgress(username, course);
-      this.progress.touchCourse(username, course.id);
+      await this.progress.touchCourse(username, course.id).catch(() => undefined);
       this.expandedModules.clear();
     }, error: () => this.error.set('This course could not be loaded. Please try again.') });
   }

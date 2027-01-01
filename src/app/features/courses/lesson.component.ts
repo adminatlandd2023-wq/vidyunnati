@@ -53,7 +53,7 @@ export class LessonComponent implements OnInit, OnDestroy {
     this.routeSubscription = this.route.paramMap.pipe(
       switchMap(params => this.courseService.getCourse(params.get('courseId') ?? '').pipe(map(course => ({ course, params }))))
     ).subscribe({
-      next: ({ course, params }) => {
+      next: async ({ course, params }) => {
         const moduleId = params.get('moduleId') ?? ''; const lessonId = params.get('lessonId') ?? '';
         const module = course?.modules.find(item => item.id === moduleId); const lesson = module?.lessons.find(item => item.id === lessonId);
         if (course && !lesson) {
@@ -64,7 +64,7 @@ export class LessonComponent implements OnInit, OnDestroy {
         this.course = course; this.lessonError = ''; this.currentModule = module; this.lesson = lesson; this.exerciseAnimation = EXERCISE_ANIMATIONS[lesson.id]; this.markdownUrl = lesson.contentPath;
         this.loading = false; this.completeMessage = false; this.tocItems = []; this.activeHeadingId = ''; this.leftOpen = false; this.rightOpen = false; this.expandedModules = new Set([module.id]);
         const username = this.auth.currentUser()?.username ?? ''; const location: LessonLocation = { courseId: course.id, moduleId: module.id, lessonId: lesson.id };
-        this.progress.visitLesson(username, location); this.isAlreadyComplete = this.progress.isLessonComplete(username, course.id, lesson.id); this.setAdjacentLessons(course, location); window.scrollTo({ top: 0, behavior: 'auto' }); this.changeDetector.markForCheck();
+        await this.progress.load(username).catch(() => undefined); await this.progress.visitLesson(username, location).catch(() => undefined); this.isAlreadyComplete = this.progress.isLessonComplete(username, course.id, lesson.id); this.setAdjacentLessons(course, location); window.scrollTo({ top: 0, behavior: 'auto' }); this.changeDetector.markForCheck();
       }, error: () => { this.loading = false; this.lessonError = 'The lesson could not be loaded. Check your connection and try again.'; this.changeDetector.markForCheck(); }
     });
   }
@@ -82,7 +82,7 @@ export class LessonComponent implements OnInit, OnDestroy {
     let active = headings[0]?.id ?? ''; for (const heading of headings) { if (heading.getBoundingClientRect().top <= 150) active = heading.id; else break; } this.activeHeadingId = active;
   }
   scrollToHeading(id: string): void { const heading = this.markdownHost?.nativeElement.querySelector<HTMLElement>(`#${CSS.escape(id)}`); if (!heading) return; window.scrollTo({ top: heading.getBoundingClientRect().top + window.scrollY - 110, behavior: 'smooth' }); this.activeHeadingId = id; this.rightOpen = false; }
-  markComplete(): void { if (!this.course || !this.lesson) return; const username = this.auth.currentUser()?.username ?? ''; this.progress.markLessonComplete(username, this.course.id, this.lesson.id); this.isAlreadyComplete = true; const state = this.progress.getCourseProgress(username, this.course); if (state.totalLessons > 0 && state.completedLessons === state.totalLessons) { void this.router.navigate(['/courses', this.course.id, 'complete']); return; } if (this.next) this.goTo(this.next); else this.completeMessage = true; }
+  async markComplete(): Promise<void> { if (!this.course || !this.lesson) return; const username = this.auth.currentUser()?.username ?? ''; await this.progress.markLessonComplete(username, this.course.id, this.lesson.id); this.isAlreadyComplete = true; const state = this.progress.getCourseProgress(username, this.course); if (state.totalLessons > 0 && state.completedLessons === state.totalLessons) { void this.router.navigate(['/courses', this.course.id, 'complete']); return; } if (this.next) this.goTo(this.next); else this.completeMessage = true; }
   isCourseComplete(): boolean { if (!this.course) return false; const state = this.progress.getCourseProgress(this.auth.currentUser()?.username ?? '', this.course); return state.totalLessons > 0 && state.completedLessons === state.totalLessons; }
   viewCourseCompletion(): void { if (this.course && this.isCourseComplete()) void this.router.navigate(['/courses', this.course.id, 'complete']); }
   goTo(pointer?: LessonPointer): void { if (this.course && pointer) void this.router.navigate(['/courses', this.course.id, pointer.module.id, pointer.lesson.id]); }

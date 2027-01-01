@@ -47,6 +47,7 @@ export interface PlatformUsersPage {
   users: PlatformUser[];
   nextPageToken: string | null;
 }
+export interface LearningAnalytics { learnersWithProgress: number; activeThisWeek: number; lessonsCompletedThisWeek: number; coursesCompletedThisWeek: number; courses: Array<{ courseId: string; title: string; learnersStarted: number; learnersCompleted: number; completionPercentage: number }> }
 
 @Injectable({ providedIn: 'root' })
 export class AdminUsersService {
@@ -61,6 +62,10 @@ export class AdminUsersService {
   }
 
   async listMembershipRequests(): Promise<MembershipRequest[]> { return this.membership.listRequests(); }
+  async learningAnalytics(): Promise<LearningAnalytics> {
+    const callable = httpsCallable<Record<string, never>, LearningAnalytics>(getFunctions(getApp(), 'asia-south1'), 'getLearningAnalytics', { timeout: 30000 });
+    return (await callable({})).data;
+  }
   async approveMembership(email: string): Promise<void> { return this.membership.approve(email); }
   async rejectMembership(email: string): Promise<void> {
     const callable = httpsCallable<{ email: string }, { ok: boolean }>(getFunctions(getApp(), 'asia-south1'), 'rejectMembershipRequest');

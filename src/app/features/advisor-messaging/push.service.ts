@@ -63,12 +63,13 @@ export class PushService implements OnDestroy {
       const data = payload.data || {};
       const connectRequest = data['kind'] === 'virtual-connect';
       const adminReview = data['kind'] === 'jen-admin-review';
-      const body = connectRequest ? `${data['userName'] || 'A learner'} wants to connect` : adminReview ? 'Jen could not answer a learner. Please review the chat.' : 'You have a new message in your inbox.';
+      const lessonDigest = data['kind'] === 'lesson-digest';
+      const body = lessonDigest ? (data['body'] || 'A new lesson is ready.') : connectRequest ? `${data['userName'] || 'A learner'} wants to connect` : adminReview ? 'Jen could not answer a learner. Please review the chat.' : 'You have a new message in your inbox.';
       this.status.set(connectRequest ? body : 'A new message has arrived. Check your inbox.');
       void worker.showNotification('Vidyunnati', {
         body,
-        tag: connectRequest ? 'vidyunnati-virtual-connect' : (data['conversationId'] || 'vidyunnati-message'),
-        data: { url: new URL(connectRequest ? './#/dashboard' : './#/messages', document.baseURI).href }
+        tag: lessonDigest ? `vidyunnati-lesson-${data['lessonId']}` : connectRequest ? 'vidyunnati-virtual-connect' : (data['conversationId'] || 'vidyunnati-message'),
+        data: { url: lessonDigest ? new URL(`./#/courses/${data['courseId']}/${data['moduleId']}/${data['lessonId']}`, document.baseURI).href : new URL(connectRequest ? './#/dashboard' : './#/messages', document.baseURI).href }
       });
     });
   }

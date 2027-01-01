@@ -11,7 +11,7 @@ This document describes the repository implementation as inspected on 2027-01-01
 - **Authenticated experience:** dashboard, catalogue, course overview, Markdown lessons, progress UI, Chat with Jen, advisor messaging, and Admin area.
 - **Course catalogue:** metadata and lesson/module ordering are static JSON in `src/assets/data/courses.json`. Lesson Markdown is served from `src/assets/content/<course>/<module>/<lesson>.md`; visuals are under `src/assets/courses/` and shared asset folders. `CourseService` loads bundled JSON locally; this is not a Firestore course CMS.
 - **Search:** client-side search over the generated static search index. It does not call an AI model.
-- **Progress:** course progress/recently accessed state is browser-local, not a Firestore learner-progress record.
+- **Progress:** `ProgressService` reads and updates the server-backed `learnerProgress/{uid}` record through callable Functions. It stores completed lesson keys, last visited lesson by course, recently accessed courses, completed course timestamps and aggregate counters for the current India-local week. Browser storage is only a migration/resilience cache; detailed progress history is not retained.
 - **Theme:** shared theme service persists light/dark selection in browser storage and applies a root `data-theme` value.
 
 ## Authentication, roles, and access
@@ -59,6 +59,7 @@ Firestore is the server-side store for membership, billing, messages, push regis
 | `pushDevices`, `adminPushDevices` | Registered push tokens and admin recipient index. |
 | `virtualConnectRequests` | Learner requests for an offline advisor connection. |
 | `platformAccessEvents` | At most one signed-in access event per user per India-local calendar day. |
+| `learnerProgress` | Server-backed lesson completion, resume locations, recent courses, completed course timestamps and current-week aggregate learning counters. |
 | `membershipRequestRates`, `messageLimits` | Server-side rate-limit state. |
 
 Exact fields and transitions should be read from `functions/` policy/callable modules; the table is a guide, not a schema contract. Firestore rules deny writes by browser clients globally. Conversation reads are limited to participants (or Admin); course advisor assignment reads require sign-in. Trusted Cloud Functions use Admin SDK and enforce authorization in code. Do not broaden client rules to bypass callable workflows.
@@ -72,9 +73,11 @@ Current callable/trigger responsibilities include:
 - Membership request/status, identity sync, admin directory, approve/reject/revoke/restore, role/tier administration.
 - Customer/subscription pricing, billing master data, business settings, invoice preview/test delivery, production invoice generation and retry, invoice register, and manual payment recording.
 - Course advisor assignment, conversation creation, message sending, push-device registration, and virtual-connect requests.
+- Learner progress reads/updates, aggregate learning analytics and the scheduled daily lesson notification.
 - Jen conversation creation, model-backed learner requests, answer reporting, AI usage accounting, and chat audit logging.
 - Platform access event recording and Admin access-event listing.
 - `notifyNewMessage`, a Firestore-created-message trigger that sends push notifications.
+- `sendDailyLessonNotification`, a 09:00 Asia/Kolkata scheduled function that sends an opted-in lesson digest with a lesson deep link.
 - `scheduledInvoiceRun`, created by the production invoice module, for scheduled invoice processing. Confirm deployed scheduler configuration and runtime state in Google Cloud/Firebase before relying on a run.
 
 Callable functions receive Firebase Auth context and explicitly check identity and role. Several Admin operations re-read the current Auth account before proceeding. Firestore Admin SDK bypasses Security Rules, so each callable must validate every input and authorize every operation. Messaging and membership operations apply rate limits where implemented. Firebase App Check is not currently enforced by the general callable configuration.

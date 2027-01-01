@@ -21,6 +21,13 @@
     <p class="activity-empty" *ngIf="!accessEvents().length && !activityError()">No access events recorded yet. Events start after this feature is deployed.</p>
   </section>
 
+  <section class="access-chart learning-analytics" aria-labelledby="learning-analytics-title">
+    <div class="access-chart__heading"><div><h2 id="learning-analytics-title">Learning analytics</h2><p>Aggregate learner progress and activity for the current week.</p></div></div>
+    <p class="activity-error" *ngIf="learningAnalyticsError()" role="status">{{ learningAnalyticsError() }}</p>
+    <div class="summary-grid" *ngIf="learningAnalytics() as analytics"><div><strong>{{ analytics.learnersWithProgress }}</strong><span>Learners with progress</span></div><div><strong>{{ analytics.activeThisWeek }}</strong><span>Active this week</span></div><div><strong>{{ analytics.lessonsCompletedThisWeek }}</strong><span>Lessons completed this week</span></div><div><strong>{{ analytics.coursesCompletedThisWeek }}</strong><span>Courses completed this week</span></div></div>
+    <div class="table-scroll" *ngIf="learningAnalytics()?.courses?.length"><table><thead><tr><th>Course</th><th>Started</th><th>Completed</th><th>Current average</th></tr></thead><tbody><tr *ngFor="let course of learningAnalytics()?.courses"><td>{{ course.title }}</td><td>{{ course.learnersStarted }}</td><td>{{ course.learnersCompleted }}</td><td>{{ course.completionPercentage }}%</td></tr></tbody></table></div>
+  </section>
+
   <section class="users-directory membership-requests" aria-label="Membership access requests" [attr.aria-busy]="loading()">
     <div class="directory-tools"><div><h2>Membership requests</h2><p>Approval starts access and monthly billing in arrears. Confirm the request details before approving.</p></div></div>
     <div class="feedback feedback--error" *ngIf="membershipError()" role="alert">{{ membershipError() }}</div>
@@ -130,6 +137,6 @@
   </section>
   <details class="users-notice">
     <summary>About course enrollment</summary>
-    <p>The platform does not currently store course enrollments or learning progress on the server. Lesson progress is kept in each learner’s browser, so it cannot be shown here.</p>
+    <p>Course progress is stored in Firebase and summarized above. Detailed progress history is intentionally not retained.</p>
   </details>
 </section>

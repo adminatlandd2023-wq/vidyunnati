@@ -4,10 +4,20 @@
     <div class="welcome-aside"><img class="welcome-mark" src="assets/vidyunnati-mark.svg" alt="" width="43" height="43"/><span>LEARN <i>·</i> GROW <i>·</i> ELEVATE</span></div>
   </section>
 
+  <section class="dashboard-section learning-summary">
+    <div class="section-head"><div><p class="eyebrow">THIS WEEK</p><h2>Your learning summary</h2></div></div>
+    <div class="summary-grid"><div><strong>{{ weeklySummary().lessonsCompleted }}</strong><span>Lessons completed</span></div><div><strong>{{ weeklySummary().lessonVisits }}</strong><span>Lessons opened</span></div><div><strong>{{ weeklySummary().coursesCompleted }}</strong><span>Courses completed</span></div></div>
+  </section>
+
+  <section class="dashboard-section" *ngIf="recentlyCompletedCourses.length">
+    <div class="section-head"><div><p class="eyebrow">A MOMENT TO KEEP</p><h2>Recently completed</h2></div></div>
+    <div class="completed-grid"><a class="completed-card" *ngFor="let course of recentlyCompletedCourses" [routerLink]="['/courses', course.id, 'complete']"><strong>{{ course.title }}</strong><span>View completion · →</span></a></div>
+  </section>
+
   <section class="dashboard-section recent-section">
     <div class="section-head"><div><p class="eyebrow">PICK UP WHERE YOU LEFT OFF</p><h2>Recently accessed</h2></div><a routerLink="/catalogue">View all courses <span>↗</span></a></div>
     <div class="recent-grid" *ngIf="recentCourses.length; else emptyRecent">
-      <a class="recent-card" *ngFor="let course of recentCourses; let i = index" [routerLink]="['/courses',course.id]">
+      <a class="recent-card" *ngFor="let course of recentCourses; let i = index" [routerLink]="['/courses',course.id]" (click)="continueCourse(course); $event.preventDefault()">
         <img [src]="course.image" [alt]="course.title" width="640" height="360" [attr.loading]="i === 0 ? 'eager' : 'lazy'" [attr.fetchpriority]="i === 0 ? 'high' : null" decoding="async"/>
         <div class="recent-overlay"><span>{{ course.eyebrow }}</span><strong>{{ course.title }}</strong><span class="recent-action">Continue <b>→</b></span></div>
       </a>

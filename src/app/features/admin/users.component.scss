@@ -39,3 +39,4 @@
 :host .user-cell small{font-size:12px}
 :host .user-actions{align-items:flex-start}
 @media(max-width:767px){:host .users-heading{align-items:flex-start}:host table{table-layout:auto;min-width:0}:host th:first-child,:host td:first-child,:host th:last-child,:host td:last-child{width:auto}:host .directory-tools{padding:18px}:host .access-chart{padding:16px}:host .access-chart__heading{flex-wrap:wrap}:host .user-cell small{font-size:12px}}
+.summary-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}.summary-grid>div{padding:16px;border:1px solid var(--border-color);border-radius:8px;background:var(--surface)}.summary-grid strong{display:block;color:var(--accent);font:700 24px Manrope,sans-serif}.summary-grid span{display:block;margin-top:4px;color:var(--muted);font-size:11px}@media(max-width:767px){.summary-grid{grid-template-columns:repeat(2,1fr)}}

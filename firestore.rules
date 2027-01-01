@@ -18,6 +18,7 @@ service cloud.firestore {
     match /chat_audit/{requestId} { allow read, write: if false; }
     match /aiDailyUsage/{usageId} { allow read, write: if false; }
     match /aiGlobalDailyUsage/{usageId} { allow read, write: if false; }
+    match /learnerProgress/{uid} { allow read, write: if false; }
     match /{document=**} { allow read, write: if false; }
   }
 }

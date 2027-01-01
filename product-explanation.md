@@ -11,8 +11,8 @@ Vidyunnati is a web learning membership for adults who want to elevate their liv
 - Let visitors explore the public landing page, course catalogue/overview, membership information, contact information, and legal pages.
 - Let approved members sign in using Google through Firebase Authentication.
 - Present a visual course bookshelf/catalogue, course overview, searchable lessons, Markdown learning content, diagrams, code examples, and selected course media.
-- Track course completion and recently accessed courses locally in the browser. This progress is not currently a cross-device Firestore record.
-- Let learners start conversations with the advisor assigned to a course, read/send messages, and request an offline virtual connection. Admins can assign advisors and receive push notifications on opted-in devices.
+- Track per-lesson completion, course progress, recently accessed/completed courses, resume location and current-week learning summary in Firebase. A local cache supports resilience while the server record is authoritative.
+- Let learners start conversations with the advisor assigned to a course, read/send messages, and request an offline virtual connection. Admins can assign advisors and receive push notifications on opted-in devices. Learners can opt in to a daily lesson notification that deep-links to the featured lesson.
 - Let approved learners use Chat with Jen, an AI-first course support conversation. Jen uses the learner’s question, relevant lesson content, recent chat history and any admin-maintained work context available for that learner. An Admin can join a Jen conversation, answer in the same thread, or review a reported answer.
 - Let Admins manage access requests and accounts, billing/customer/subscription data, billing masters, business settings, invoices, invoice test sends, and manual payment recording through server functions.
 - Support trial and monthly membership tiers. Admin access is role based and excluded from customer billing/invoices; Advisors are a distinct role and can respond to messages.
@@ -35,7 +35,7 @@ Conversation messages and responses are stored in the learner’s Firebase conve
 - Jen does not browse the internet, call tools, or answer from general model knowledge in the current release. If supplied course and saved learner context do not support an answer, Jen should state that information is insufficient; responses can still be inaccurate.
 - It does not process membership payments or automatically verify external payments. Admin approval and payment recording are manual workflows; invoice/payment features do not constitute an integrated payment gateway.
 - It does not automatically revoke monthly access for non-payment; an Admin handles access changes.
-- It does not currently sync learner lesson progress across devices or provide a server-backed learning analytics profile.
+- It does not retain detailed progress history, offer streaks, or provide learner-specific recommendations yet. Admins can view aggregate learning analytics.
 - It does not make course files confidential: lessons are delivered as static assets. Client-side authentication gates the user experience, but URLs for static assets may be directly retrievable.
 - Course advisor messaging and virtual-connect requests remain separate from Chat with Jen. A virtual-connect request notifies admins/advisors to follow up offline; it does not itself schedule or launch a Zoom call. Human review of Jen conversations is an Admin standby process, without a 24/7 human-response promise.
 - Push notifications depend on device/browser support, user permission, and token registration; delivery is not guaranteed.

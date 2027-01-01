@@ -216,15 +216,15 @@ const LEGAL_PAGES: Record<LegalDocumentKey, LegalPage> = {
       { id: 'data-we-handle', heading: '2. Information handled by the current release', paragraphs: [
         'When you first sign in with Google, Firebase Authentication creates an account for Vidyunnati. The website has no integrated checkout or payment gateway.',
         'The application uses your Firebase user ID, display name, email address, account creation date and role to identify you and display the appropriate navigation. Google handles your Google password.',
-        'The browser stores completed lessons, recently accessed courses and the last lesson visited under your Firebase user ID. This progress does not sync across devices.',
+        'Firebase stores completed lessons, recently accessed courses, your last lesson and aggregate current-week learning counts under your Firebase user ID. Detailed progress history is not retained.',
         'If you use advisor messaging, Firebase stores your course conversations, message text, sender identity and timestamps. Assigned advisors and administrators can access those conversations. If you enable browser notifications, a device notification token is stored so a new-message alert can be sent without message text.',
         'If you use Chat with Jen, the message and recent chat history are processed by a Firebase function together with relevant course material and any saved work context associated with your account. The function sends this information to Google Gemini to generate a response. Chat messages and responses are stored in your conversation in Firebase. A separate audit record stores operational details such as request status, routing, token usage and timing; it is used to operate, troubleshoot and monitor the service. Administrators may access chat records for support, safety, service quality or troubleshooting.',
         'Saved work context is maintained by Vidyunnati administrators in Firebase and may contain information about a learner’s work or learning situation. Please share only information you are authorised to provide and avoid sensitive personal or confidential information.',
         'If you email us, we receive the email address and the contents and attachments you choose to send. The hosting provider and other service providers may also process technical information needed to deliver, secure and operate the website.'
-      ], note: { label: 'Account records', text: 'Signing out ends your session. It does not delete your Firebase account or the learning progress saved on this browser.' }},
+      ], note: { label: 'Account records', text: 'Signing out ends your session. It does not delete your Firebase account or learner progress stored in Firebase.' }},
       { id: 'purposes', heading: '3. Why information is handled', bullets: [
         'To display the website and deliver course pages and learning resources.',
-        'To sign you in, display your account and role, and preserve learning progress within the browser.',
+        'To sign you in, display your account and role, and preserve learner progress in Firebase.',
         'To respond to messages and support requests that you send to us.',
         'To route course questions to assigned advisors and, if you opt in, alert your device when a new message arrives.',
         'To provide AI-assisted course support, maintain the conversation, enforce usage limits, review reported answers and diagnose service issues.',
@@ -232,7 +232,7 @@ const LEGAL_PAGES: Record<LegalDocumentKey, LegalPage> = {
         'To meet legal obligations and establish, exercise or defend legal claims where necessary.'
       ]},
       { id: 'browser-storage', heading: '4. Browser storage and cookies', paragraphs: [
-        'Firebase Authentication keeps you signed in on this device across browser tabs and restarts for up to seven days, unless you sign out sooner. Learning progress remains in local storage until you or your browser clear it.',
+        'Firebase Authentication keeps you signed in on this device across browser tabs and restarts for up to seven days, unless you sign out sooner. A local cache may remain on the device, while authoritative learner progress is stored in Firebase.',
         'The current source code does not include an advertising-cookie system or analytics tracker. It uses browser storage for the functions described above. Browser settings may allow you to clear or restrict storage, although some features may stop working.'
       ]},
       { id: 'service-providers', heading: '5. Hosting and third-party services', paragraphs: [
@@ -245,13 +245,13 @@ const LEGAL_PAGES: Record<LegalDocumentKey, LegalPage> = {
         'We will take reasonable steps to limit disclosures to what is necessary for the relevant purpose and to use appropriate contractual or other safeguards where required by law.'
       ]},
       { id: 'retention', heading: '7. Retention and deletion', paragraphs: [
-        'Sign-in information remains on this device until you sign out or the seven-day application session expires. Learning progress stored in local storage may remain on your device until you clear the website’s local storage or it is otherwise removed.',
+        'Sign-in information remains on this device until you sign out or the seven-day application session expires. Learner progress is stored in Firebase and may also have a local cache on the device.',
         'Advisor conversations, Chat with Jen conversations, related operational audit records and notification device records are stored in Firebase. Signing out does not delete them. Contact us to request access to or deletion of your conversation data. We retain records for as long as reasonably needed to provide and secure the service, investigate issues, meet legal obligations and resolve disputes. Browser notification permission can be changed in your browser settings.',
         'Emails and related correspondence may be retained for as long as needed to respond, maintain business records, resolve disputes or meet legal obligations. Hosting and service-provider logs are handled according to the relevant provider’s retention practices.'
       ]},
       { id: 'security', heading: '8. Security', paragraphs: [
         'We use reasonable measures appropriate to the current service to protect information under our control. No online system or storage method can be guaranteed completely secure.',
-        'Course files are publicly accessible by URL. On a shared device, sign out and clear site data to remove locally saved progress.'
+        'Course files are publicly accessible by URL. On a shared device, sign out and clear site data to remove the local progress cache.'
       ]},
       { id: 'rights', heading: '9. Your requests and rights', paragraphs: [
         'Depending on the law applicable to the processing and the stage at which the relevant provisions are in force, you may be able to request information about personal data, correction, updating, erasure, withdrawal of consent or grievance redressal.',

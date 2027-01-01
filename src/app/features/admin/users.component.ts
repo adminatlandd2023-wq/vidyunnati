@@ -1,6 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, OnInit, computed, inject, signal } from '@angular/core';
-import { AdminUsersService, PlatformUser } from './admin-users.service';
+import { AdminUsersService, LearningAnalytics, PlatformUser } from './admin-users.service';
 import { AccessTier, MembershipRequest } from '../../core/services/membership.service';
 import { AccessEvent } from '../../core/services/access-activity.service';
 
@@ -33,6 +33,8 @@ export class UsersComponent implements OnInit {
   readonly selectedUid = signal<string | null>(null);
   readonly accessEvents = signal<AccessEvent[]>([]);
   readonly activityError = signal('');
+  readonly learningAnalytics = signal<LearningAnalytics | null>(null);
+  readonly learningAnalyticsError = signal('');
 
   readonly directoryUsers = computed(() => this.users().filter(user => user.role !== 'Learner' || user.membershipStatus === 'approved'));
 
@@ -61,6 +63,7 @@ export class UsersComponent implements OnInit {
     this.loading.set(true);
     void this.loadPage(undefined, generation);
     void this.loadActivity();
+    void this.loadLearningAnalytics();
   }
 
   async approveMembership(request: MembershipRequest): Promise<void> {
@@ -120,6 +123,10 @@ export class UsersComponent implements OnInit {
   private async loadActivity(): Promise<void> {
     try { this.accessEvents.set(await this.usersService.listAccessEvents()); this.activityError.set(''); }
     catch { this.activityError.set('Access history could not be loaded.'); }
+  }
+  private async loadLearningAnalytics(): Promise<void> {
+    try { this.learningAnalytics.set(await this.usersService.learningAnalytics()); this.learningAnalyticsError.set(''); }
+    catch { this.learningAnalyticsError.set('Learning analytics could not be loaded.'); }
   }
 
   eventsFor(uid: string): AccessEvent[] { return this.accessEvents().filter(event => event.uid === uid).sort((a, b) => a.day.localeCompare(b.day)); }

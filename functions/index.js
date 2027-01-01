@@ -4,6 +4,7 @@ import { FieldValue, getFirestore } from 'firebase-admin/firestore';
 import { getMessaging } from 'firebase-admin/messaging';
 import { onCall, HttpsError } from 'firebase-functions/v2/https';
 import { onDocumentCreated } from 'firebase-functions/v2/firestore';
+import { onSchedule } from 'firebase-functions/v2/scheduler';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { EMAIL_PATTERN, EMAIL_REQUEST_LIMIT, IP_REQUEST_LIMIT, nextWindow } from './membership-policy.js';
@@ -408,6 +409,12 @@ export const setUserTier = onCall(membershipAdminOptions, async request => {
 });
 const todoFeatures = [
   { id: 'payment-integration', title: 'Payment integration and verification', status: 'deferred', requirementsVersion: 1, requirements: ['Show the member price and expected review time before requesting access.', 'Show billing and payment verification details and require deliberate confirmation before approval.'] },
+  { id: 'learner-onboarding-pathways', title: 'Learner onboarding and learning pathways', status: 'deferred', description: 'Capture learner goals, role, level and available time after approval, then recommend a calm starting pathway.' },
+  { id: 'jen-feedback-loop', title: 'Jen answer feedback and review queue', status: 'deferred', description: 'Add helpfulness feedback, source links and an Admin workflow for resolving reported answers and improving lessons.' },
+  { id: 'advisor-workspace', title: 'Advisor workspace', status: 'deferred', description: 'Give Advisors an assigned learner/course workspace with unread conversations, learner progress and Jen escalations.' },
+  { id: 'automated-membership-billing', title: 'Automated membership billing controls', status: 'deferred', description: 'Add payment webhooks, renewal reminders, failed-payment grace periods and automatic access suspension/restoration.' },
+  { id: 'advisor-scheduling', title: 'Advisor scheduling', status: 'deferred', description: 'Replace offline connection requests with availability, time-zone-aware booking, calendar invites and meeting links.' },
+  { id: 'course-cms-plan', title: 'Course CMS implementation plan', status: 'planned', description: 'Phase 1: preserve Markdown as an exportable source and define course/lesson version schemas. Phase 2: add Admin draft editing, preview, ordering, tags and media metadata. Phase 3: publish immutable versions and trigger course-summary sync. Phase 4: add rollback, scheduled publishing and audit history. Start only after progress, analytics and billing workflows are stable.' },
   { id: 'customer-billing-editing', title: 'Customer billing detail editing', status: 'deferred' },
   { id: 'test-account-creation-email', title: 'Test account-creation email', status: 'implemented' },
   { id: 'test-access-approval-email', title: 'Test access-approval email', status: 'implemented' },
@@ -528,6 +535,107 @@ export const { startJenConversation, sendJenMessage, reportJenAnswer } = createJ
   db, getAuth, identity, admin, courses, options, membershipRef, customerIndexRef,
   membershipState, subscriptionAccessStatus, key, FieldValue
 });
+
+const progressRef = uid => db.doc('learnerProgress/' + uid);
+const progressState = data => ({
+  exists: !!data,
+  completedLessons: Array.isArray(data?.completedLessons) ? data.completedLessons : [],
+  lastVisited: data?.lastVisited && typeof data.lastVisited === 'object' ? data.lastVisited : {},
+  recentlyAccessed: Array.isArray(data?.recentlyAccessed) ? data.recentlyAccessed : [],
+  completedCourses: data?.completedCourses && typeof data.completedCourses === 'object' ? data.completedCourses : {},
+  weeklySummary: data?.weeklySummary || { weekStart: '', lessonVisits: 0, lessonsCompleted: 0, coursesCompleted: 0 }
+});
+function localDate(at = new Date()) {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit' }).format(at);
+}
+function weekStart(at = new Date()) {
+  const date = new Date(new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Kolkata' }).format(at));
+  const day = date.getDay();
+  date.setDate(date.getDate() - (day === 0 ? 6 : day - 1));
+  return date.toISOString().slice(0, 10);
+}
+function lessonFor(courseId, moduleId, lessonId) {
+  const course = courseFor(courseId);
+  const module = course.modules.find(item => item.id === moduleId) || course.modules.find(item => item.lessons.some(lesson => lesson.id === lessonId));
+  const lesson = module?.lessons.find(item => item.id === lessonId);
+  if (!module || !lesson) throw new HttpsError('invalid-argument', 'Unknown lesson.');
+  return { course, module, lesson };
+}
+function progressPayload(data) { return progressState(data); }
+
+export const getLearnerProgress = onCall(options, async request => {
+  const caller = identity(request);
+  const snapshot = await progressRef(caller.uid).get();
+  return progressPayload(snapshot.exists ? snapshot.data() : null);
+});
+
+export const updateLearnerProgress = onCall(options, async request => {
+  const caller = identity(request);
+  const action = field(request.data?.action, 20);
+  if (!['visit', 'complete', 'touch'].includes(action)) throw new HttpsError('invalid-argument', 'Invalid progress action.');
+  const courseId = field(request.data?.courseId, 120);
+  const course = courseFor(courseId);
+  const location = action === 'touch' ? null : lessonFor(courseId, field(request.data?.moduleId, 120), field(request.data?.lessonId, 120));
+  const ref = progressRef(caller.uid);
+  let result;
+  await db.runTransaction(async tx => {
+    const snapshot = await tx.get(ref);
+    const current = progressState(snapshot.exists ? snapshot.data() : null);
+    const completedLessons = [...current.completedLessons];
+    const lastVisited = { ...current.lastVisited };
+    const recentlyAccessed = [...current.recentlyAccessed];
+    const completedCourses = { ...current.completedCourses };
+    const summary = current.weeklySummary?.weekStart === weekStart() ? { ...current.weeklySummary } : { weekStart: weekStart(), lessonVisits: 0, lessonsCompleted: 0, coursesCompleted: 0 };
+    recentlyAccessed.splice(0, recentlyAccessed.length, courseId, ...recentlyAccessed.filter(id => id !== courseId));
+    recentlyAccessed.splice(10);
+    if (location) lastVisited[courseId] = { courseId, moduleId: location.module.id, lessonId: location.lesson.id };
+    if (action === 'visit') summary.lessonVisits++;
+    if (action === 'complete' && location) {
+      const lessonKey = `${courseId}/${location.lesson.id}`;
+      const wasComplete = completedLessons.includes(lessonKey);
+      if (!wasComplete) { completedLessons.push(lessonKey); summary.lessonsCompleted++; }
+      const allLessons = course.modules.flatMap(item => item.lessons).map(item => `${courseId}/${item.id}`);
+      if (allLessons.every(item => completedLessons.includes(item)) && !completedCourses[courseId]) {
+        completedCourses[courseId] = { completedAt: Date.now() };
+        summary.coursesCompleted++;
+      }
+    }
+    const data = { uid: caller.uid, completedLessons, lastVisited, recentlyAccessed, completedCourses, weeklySummary: summary, updatedAt: FieldValue.serverTimestamp() };
+    tx.set(ref, data, { merge: true });
+    result = progressPayload(data);
+  });
+  return result;
+});
+
+export const getLearningAnalytics = onCall(options, async request => {
+  const caller = identity(request);
+  if (!admin(caller.token)) throw new HttpsError('permission-denied', 'Admin access required.');
+  const snapshots = await db.collection('learnerProgress').get();
+  const currentWeek = weekStart();
+  const courseStats = new Map();
+  let activeThisWeek = 0, lessonsCompletedThisWeek = 0, coursesCompletedThisWeek = 0;
+  for (const snapshot of snapshots.docs) {
+    const data = progressState(snapshot.data());
+    if (data.weeklySummary?.weekStart === currentWeek) {
+      activeThisWeek++;
+      lessonsCompletedThisWeek += Number(data.weeklySummary.lessonsCompleted || 0);
+      coursesCompletedThisWeek += Number(data.weeklySummary.coursesCompleted || 0);
+    }
+    for (const course of courses) {
+      const completed = data.completedLessons.filter(id => id.startsWith(`${course.id}/`)).length;
+      const total = course.modules.reduce((sum, module) => sum + module.lessons.length, 0);
+      const stats = courseStats.get(course.id) || { courseId: course.id, title: course.title, learnersStarted: 0, learnersCompleted: 0, completionPercentage: 0, totalPercentage: 0, learnerCount: 0 };
+      if (completed) stats.learnersStarted++;
+      if (data.completedCourses?.[course.id]) stats.learnersCompleted++;
+      stats.totalPercentage += total ? completed / total * 100 : 0;
+      stats.learnerCount++;
+      stats.completionPercentage = stats.learnerCount ? Math.round(stats.totalPercentage / stats.learnerCount) : 0;
+      courseStats.set(course.id, stats);
+    }
+  }
+  return { learnersWithProgress: snapshots.size, activeThisWeek, lessonsCompletedThisWeek, coursesCompletedThisWeek, courses: [...courseStats.values()].map(({ totalPercentage, learnerCount, ...course }) => course) };
+});
+
 export const startConversation = onCall(options, async request => {
   const caller = identity(request);
   const course = courseFor(field(request.data?.courseId));
@@ -577,6 +685,32 @@ export const registerPushDevice = onCall(options, async request => {
   if (data.isAdmin) await db.doc('adminPushDevices/' + key(token)).set(data);
   else await db.doc('adminPushDevices/' + key(token)).delete();
   return { ok: true };
+});
+
+function dailyLesson(at = new Date()) {
+  const all = courses.flatMap(course => course.modules.flatMap(module => module.lessons.map(lesson => ({ course, module, lesson }))));
+  const seed = Number(localDate(at).replaceAll('-', ''));
+  return all[seed % all.length];
+}
+
+export const sendDailyLessonNotification = onSchedule({ region: 'asia-south1', schedule: '0 9 * * *', timeZone: 'Asia/Kolkata' }, async () => {
+  const selected = dailyLesson();
+  if (!selected) return;
+  const devices = (await db.collection('pushDevices').where('isAdmin', '==', false).limit(10000).get()).docs;
+  const unique = [...new Map(devices.map(device => [device.data().token, device])).values()];
+  const body = `Five-minute idea: ${selected.lesson.title}. Open today's lesson to learn the concept.`;
+  for (let offset = 0; offset < unique.length; offset += 500) {
+    const batch = unique.slice(offset, offset + 500);
+    const result = await getMessaging().sendEachForMulticast({
+      tokens: batch.map(device => device.data().token),
+      data: { kind: 'lesson-digest', courseId: selected.course.id, moduleId: selected.module.id, lessonId: selected.lesson.id, body },
+      webpush: { headers: { TTL: '86400' } }
+    });
+    await Promise.all(result.responses.map((response, index) =>
+      ['messaging/registration-token-not-registered', 'messaging/invalid-registration-token'].includes(response.error?.code)
+        ? batch[index].ref.delete() : Promise.resolve()));
+  }
+  console.info('daily lesson notification sent', { lessonId: selected.lesson.id, devices: unique.length });
 });
 export const requestVirtualConnect = onCall(options, async request => {
   const caller = identity(request);
