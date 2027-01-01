@@ -7,7 +7,7 @@
     "node": "^22.22.3 || ^24.15.0 || ^26.0.0"
   },
   "scripts": {
-    "test:ui": "node --test --test-isolation=none tools/ui-requirements.test.mjs",
+    "test:ui": "node --test tools/ui-requirements.test.mjs",
     "test:angular": "ng test --no-watch",
     "test:rules": "firebase emulators:exec --only firestore --project demo-vidyunnati \"node --test tests/firestore.rules.test.mjs\"",
     "sync:course-catalog": "node tools/sync-course-catalog.mjs",
@@ -35,7 +35,6 @@
     "ngx-markdown": "22.1.1",
     "prismjs": "^1.30.0",
     "rxjs": "^7.8.2",
-    "three": "^0.188.0",
     "tslib": "^2.8.1",
     "zone.js": "^0.16.0"
   },
