@@ -14,6 +14,7 @@ import {
   signal,
 } from '@angular/core';
 import type * as ThreeTypes from 'three';
+import * as Three from 'three';
 import { Course } from '../../core/models';
 
 interface ShelfBox {
@@ -36,7 +37,7 @@ interface ShelfBox {
   selector: 'app-course-shelf-3d',
   standalone: true,
   imports: [CommonModule],
-  template: '<canvas #canvas class="course-shelf-3d__canvas" aria-hidden="true"></canvas><div *ngIf="!hasWebGl() && courses[selectedIndex] as course" class="course-shelf-3d__fallback" aria-hidden="true"><img [src]="course.icon || course.image" alt=""></div><p *ngIf="webGlFailed()" class="course-shelf-3d__fallback-note" role="status">The 3D shelf is unavailable here. Use the course arrows below to browse, then choose Open this course.</p>',
+  template: '<canvas #canvas class="course-shelf-3d__canvas" aria-hidden="true"></canvas><div *ngIf="!hasWebGl() && courses[selectedIndex] as course" class="course-shelf-3d__fallback" aria-hidden="true"><img [src]="course.icon || course.image" alt=""></div>',
   styleUrl: './course-shelf-3d.component.scss',
 })
 export class CourseShelf3dComponent implements AfterViewInit, OnChanges, OnDestroy {
@@ -49,7 +50,7 @@ export class CourseShelf3dComponent implements AfterViewInit, OnChanges, OnDestr
   @Output() readonly courseClicked = new EventEmitter<number>();
   @ViewChild('canvas', { static: true }) private canvasRef!: ElementRef<HTMLCanvasElement>;
 
-  private three?: typeof import('three');
+  private three?: typeof Three;
   private scene?: ThreeTypes.Scene;
   private camera?: ThreeTypes.PerspectiveCamera;
   private renderer?: ThreeTypes.WebGLRenderer;
@@ -192,9 +193,8 @@ export class CourseShelf3dComponent implements AfterViewInit, OnChanges, OnDestr
 
   private async initializeScene(): Promise<void> {
     const canvas = this.canvasRef.nativeElement;
-    let THREE: typeof import('three');
+    const THREE = Three;
     try {
-      THREE = await import('three');
       if (this.isDestroyed) return;
       this.three = THREE;
       this.raycaster = new THREE.Raycaster();
